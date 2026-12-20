@@ -1489,6 +1489,18 @@
         "republic",
         "clone-wars"
       ]
+    },
+    "jek-porkins": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
+    },
+    "dutch-vander": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     }
   }
 }

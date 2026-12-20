@@ -5,7 +5,21 @@
   "exclude": [
     "darth-sidious",
     "darth-vader",
-    "anakin-skywalker"
+    "anakin-skywalker",
+    "count-dooku",
+    "general-grievous",
+    "savage-opress",
+    "mother-talzin",
+    "jango-fett",
+    "rako-hardeen",
+    "fives",
+    "tup",
+    "hardcase",
+    "clone-99",
+    "colt",
+    "havoc",
+    "denal",
+    "mixer"
   ],
   "winAt": 2,
   "rounds": [

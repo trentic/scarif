@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:33:52.000Z",
+  "updatedAt": "2026-12-20T20:42:47.000Z",
   "entries": [
     {
       "id": "0-0-0",
@@ -998,6 +998,17 @@
       "canon": true
     },
     {
+      "id": "dutch-vander",
+      "name": "Dutch Vander",
+      "side": "pilot",
+      "power": 58,
+      "image": "media/characters/dutch-vander-5f2359c5.webp",
+      "createdAt": "2026-12-20T20:42:47.000Z",
+      "updatedAt": "2026-12-20T20:42:47.000Z",
+      "wiki": "Jon Vander",
+      "canon": true
+    },
+    {
       "id": "e-xd-series-infiltrator-droid",
       "name": "E-XD-series infiltrator droid",
       "side": "droid",
@@ -1528,6 +1539,17 @@
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
       "wiki": "Jek",
+      "canon": true
+    },
+    {
+      "id": "jek-porkins",
+      "name": "Jek Porkins",
+      "side": "pilot",
+      "power": 51,
+      "image": "media/characters/jek-porkins-11eb3ebf.webp",
+      "createdAt": "2026-12-20T20:42:47.000Z",
+      "updatedAt": "2026-12-20T20:42:47.000Z",
+      "wiki": "Jek Tono Porkins",
       "canon": true
     },
     {

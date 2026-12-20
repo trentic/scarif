@@ -4,7 +4,25 @@
   "era": "empire",
   "exclude": [
     "darth-vader",
-    "darth-sidious"
+    "darth-sidious",
+    "yoda",
+    "kanan-jarrus",
+    "cere-junda",
+    "jocasta-nu",
+    "darth-maul",
+    "second-sister",
+    "the-grand-inquisitor",
+    "fifth-brother",
+    "seventh-sister",
+    "eighth-brother",
+    "asajj-ventress",
+    "tech",
+    "mayday",
+    "1-jac",
+    "chio-fain",
+    "greedo",
+    "k-2so",
+    "bodhi-rook"
   ],
   "winAt": 2,
   "rounds": [
