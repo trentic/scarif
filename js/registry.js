@@ -134,6 +134,7 @@ export const SIDES = {
   hunter: { label: 'Bounty Hunter', plural: 'Bounty Hunters', short: 'Hunter', shortPlural: 'Hunters', rank: 3, strength: [35, 80] },
   clone: { label: 'Clone Trooper', plural: 'Clone Troopers', short: 'Clone', shortPlural: 'Clones', rank: 1, strength: [15, 58] },
   droid: { label: 'Combat Droid', plural: 'Combat Droids', short: 'Droid', shortPlural: 'Droids', rank: 2, strength: [10, 58] },
+  pilot: { label: 'Pilot', plural: 'Pilots', rank: -1, strength: [25, 72] },
 };
 export const SIDE_IDS = Object.keys(SIDES);
 

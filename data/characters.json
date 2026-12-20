@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:28:30.000Z",
+  "updatedAt": "2026-12-20T20:33:52.000Z",
   "entries": [
     {
       "id": "0-0-0",
@@ -44,6 +44,17 @@
       "image": "media/characters/aayla-secura-a3dad0fc.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-09-30T04:03:23.841Z",
+      "canon": true
+    },
+    {
+      "id": "agen-kolar",
+      "name": "Agen Kolar",
+      "side": "jedi",
+      "power": 53,
+      "image": "media/characters/agen-kolar-e5300d82.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Agen Kolar",
       "canon": true
     },
     {
@@ -155,6 +166,18 @@
       "canon": true
     },
     {
+      "id": "b1-battle-droid",
+      "name": "B1 battle droid",
+      "side": "droid",
+      "power": 81,
+      "strength": 12,
+      "image": "media/characters/b1-battle-droid-0afc13ea.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "B1-series battle droid",
+      "canon": true
+    },
+    {
       "id": "baash",
       "name": "Baash",
       "side": "hunter",
@@ -211,6 +234,17 @@
       "canon": true
     },
     {
+      "id": "biggs-darklighter",
+      "name": "Biggs Darklighter",
+      "side": "pilot",
+      "power": 62,
+      "image": "media/characters/biggs-darklighter-ff23a80b.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Biggs Darklighter",
+      "canon": true
+    },
+    {
       "id": "blackout",
       "name": "Blackout",
       "side": "clone",
@@ -233,6 +267,17 @@
       "canon": true
     },
     {
+      "id": "bo-katan-kryze",
+      "name": "Bo-Katan Kryze",
+      "side": "hunter",
+      "power": 85,
+      "image": "media/characters/bo-katan-kryze-48f8cb75.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Bo-Katan Kryze",
+      "canon": true
+    },
+    {
       "id": "boba-fett",
       "name": "Boba Fett",
       "side": "hunter",
@@ -241,6 +286,17 @@
       "createdAt": "2026-10-18T20:48:06.000Z",
       "updatedAt": "2026-10-18T20:53:23.723Z",
       "wiki": "Boba Fett",
+      "canon": true
+    },
+    {
+      "id": "bodhi-rook",
+      "name": "Bodhi Rook",
+      "side": "pilot",
+      "power": 67,
+      "image": "media/characters/bodhi-rook-98bb710d.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Bodhi Rook",
       "canon": true
     },
     {
@@ -297,6 +353,18 @@
       "createdAt": "2026-12-20T20:28:19.000Z",
       "updatedAt": "2026-12-20T20:28:19.000Z",
       "wiki": "BT-1",
+      "canon": true
+    },
+    {
+      "id": "bx-commando-droid",
+      "name": "BX commando droid",
+      "side": "droid",
+      "power": 70,
+      "strength": 50,
+      "image": "media/characters/bx-commando-droid-0c69878f.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "BX-series droid commando",
       "canon": true
     },
     {
@@ -376,6 +444,17 @@
       "canon": true
     },
     {
+      "id": "chewbacca",
+      "name": "Chewbacca",
+      "side": "pilot",
+      "power": 93,
+      "image": "media/characters/chewbacca-a7090e49.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Chewbacca",
+      "canon": true
+    },
+    {
       "id": "chio-fain",
       "name": "Chio Fain",
       "side": "hunter",
@@ -410,6 +489,17 @@
       "canon": true
     },
     {
+      "id": "cin-drallig",
+      "name": "Cin Drallig",
+      "side": "jedi",
+      "power": 49,
+      "image": "media/characters/cin-drallig-e50ce18f.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Cin Drallig",
+      "canon": true
+    },
+    {
       "id": "clone-99",
       "name": "Clone 99",
       "side": "clone",
@@ -418,6 +508,17 @@
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
       "wiki": "Clone 99",
+      "canon": true
+    },
+    {
+      "id": "cody",
+      "name": "Cody",
+      "side": "clone",
+      "power": 79,
+      "image": "media/characters/cody-1ac76f49.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Cody",
       "canon": true
     },
     {
@@ -464,6 +565,17 @@
       "canon": true
     },
     {
+      "id": "crosshair",
+      "name": "Crosshair",
+      "side": "clone",
+      "power": 80,
+      "image": "media/characters/crosshair-3a265027.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Crosshair",
+      "canon": true
+    },
+    {
       "id": "crys",
       "name": "Crys",
       "side": "clone",
@@ -494,6 +606,18 @@
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
       "wiki": "Cutup",
+      "canon": true
+    },
+    {
+      "id": "dark-trooper",
+      "name": "Dark Trooper",
+      "side": "droid",
+      "power": 57,
+      "strength": 58,
+      "image": "media/characters/dark-trooper-dfaea646.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Phase-III Dark Trooper",
       "canon": true
     },
     {
@@ -763,6 +887,39 @@
       "canon": true
     },
     {
+      "id": "dengar",
+      "name": "Dengar",
+      "side": "hunter",
+      "power": 73,
+      "image": "media/characters/dengar-093dfffa.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Dengar",
+      "canon": true
+    },
+    {
+      "id": "depa-billaba",
+      "name": "Depa Billaba",
+      "side": "jedi",
+      "power": 74,
+      "image": "media/characters/depa-billaba-094a44ae.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Depa Billaba",
+      "canon": true
+    },
+    {
+      "id": "din-djarin",
+      "name": "Din Djarin",
+      "side": "hunter",
+      "power": 95,
+      "image": "media/characters/din-djarin-a1fbba98.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Din Djarin",
+      "canon": true
+    },
+    {
       "id": "dogma",
       "name": "Dogma",
       "side": "clone",
@@ -874,6 +1031,17 @@
       "canon": false
     },
     {
+      "id": "eighth-brother",
+      "name": "Eighth Brother",
+      "side": "sith",
+      "power": 55,
+      "image": "media/characters/eighth-brother-22930c9a.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Eighth Brother",
+      "canon": true
+    },
+    {
       "id": "embo",
       "name": "Embo",
       "side": "hunter",
@@ -941,6 +1109,17 @@
       "canon": true
     },
     {
+      "id": "fifth-brother",
+      "name": "Fifth Brother",
+      "side": "sith",
+      "power": 73,
+      "image": "media/characters/fifth-brother-f0351fe5.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Fifth Brother",
+      "canon": true
+    },
+    {
       "id": "fives",
       "name": "Fives",
       "side": "clone",
@@ -949,6 +1128,17 @@
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
       "wiki": "Fives",
+      "canon": true
+    },
+    {
+      "id": "fourth-sister",
+      "name": "Fourth Sister",
+      "side": "sith",
+      "power": 60,
+      "image": "media/characters/fourth-sister-a96c1b25.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Fourth Sister",
       "canon": true
     },
     {
@@ -1009,6 +1199,17 @@
       "canon": true
     },
     {
+      "id": "gree",
+      "name": "Gree",
+      "side": "clone",
+      "power": 64,
+      "image": "media/characters/gree-4d5830be.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Gree (clone trooper)",
+      "canon": true
+    },
+    {
       "id": "greedo",
       "name": "Greedo",
       "side": "hunter",
@@ -1052,6 +1253,18 @@
       "canon": true
     },
     {
+      "id": "gungi",
+      "name": "Gungi",
+      "side": "jedi",
+      "power": 59,
+      "strength": 35,
+      "image": "media/characters/gungi-e261ad68.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Gungi",
+      "canon": true
+    },
+    {
       "id": "h-tar",
       "name": "H'Tar",
       "side": "hunter",
@@ -1071,6 +1284,17 @@
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
       "wiki": "Hammer (ARC trooper)",
+      "canon": true
+    },
+    {
+      "id": "han-solo",
+      "name": "Han Solo",
+      "side": "pilot",
+      "power": 95,
+      "image": "media/characters/han-solo-1a974f91.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Han Solo",
       "canon": true
     },
     {
@@ -1129,6 +1353,17 @@
       "canon": true
     },
     {
+      "id": "hera-syndulla",
+      "name": "Hera Syndulla",
+      "side": "pilot",
+      "power": 95,
+      "image": "media/characters/hera-syndulla-cc8090f6.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Hera Syndulla",
+      "canon": true
+    },
+    {
       "id": "hevy",
       "name": "Hevy",
       "side": "clone",
@@ -1137,6 +1372,39 @@
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
       "wiki": "Hevy",
+      "canon": true
+    },
+    {
+      "id": "hondo-ohnaka",
+      "name": "Hondo Ohnaka",
+      "side": "hunter",
+      "power": 84,
+      "image": "media/characters/hondo-ohnaka-eafd58b6.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Hondo Ohnaka",
+      "canon": true
+    },
+    {
+      "id": "howzer",
+      "name": "Howzer",
+      "side": "clone",
+      "power": 66,
+      "image": "media/characters/howzer-2a0d7b5f.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Howzer",
+      "canon": true
+    },
+    {
+      "id": "hunter-clone-force-99",
+      "name": "Hunter",
+      "side": "clone",
+      "power": 82,
+      "image": "media/characters/hunter-clone-force-99-431f1e83.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Hunter",
       "canon": true
     },
     {
@@ -1149,6 +1417,17 @@
       "createdAt": "2026-12-20T20:28:19.000Z",
       "updatedAt": "2026-12-20T20:28:19.000Z",
       "wiki": "Huyang",
+      "canon": true
+    },
+    {
+      "id": "iden-versio",
+      "name": "Iden Versio",
+      "side": "pilot",
+      "power": 72,
+      "image": "media/characters/iden-versio-2506f67c.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Iden Versio",
       "canon": true
     },
     {
@@ -1171,6 +1450,17 @@
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
       "wiki": "IG-100 MagnaGuard",
+      "canon": true
+    },
+    {
+      "id": "ig-11",
+      "name": "IG-11",
+      "side": "droid",
+      "power": 69,
+      "image": "media/characters/ig-11-aa1ab950.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "IG-11",
       "canon": true
     },
     {
@@ -1252,6 +1542,18 @@
       "canon": true
     },
     {
+      "id": "jocasta-nu",
+      "name": "Jocasta Nu",
+      "side": "jedi",
+      "power": 67,
+      "strength": 55,
+      "image": "media/characters/jocasta-nu-cdb7ecfc.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Jocasta Nu",
+      "canon": true
+    },
+    {
       "id": "k-2so",
       "name": "K-2SO",
       "side": "droid",
@@ -1284,6 +1586,18 @@
       "updatedAt": "2026-10-02T03:26:09.023Z",
       "wiki": "Kane Starkiller",
       "canon": false
+    },
+    {
+      "id": "katooni",
+      "name": "Katooni",
+      "side": "jedi",
+      "power": 52,
+      "strength": 35,
+      "image": "media/characters/katooni-d00b38c0.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Katooni",
+      "canon": true
     },
     {
       "id": "kendoh-voss",
@@ -1418,6 +1732,29 @@
       "canon": true
     },
     {
+      "id": "lando-calrissian",
+      "name": "Lando Calrissian",
+      "side": "pilot",
+      "power": 89,
+      "image": "media/characters/lando-calrissian-c2dad515.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Landonis Balthazar Calrissian",
+      "canon": true
+    },
+    {
+      "id": "leia-organa",
+      "name": "Leia Organa",
+      "side": "jedi",
+      "power": 95,
+      "strength": 66,
+      "image": "media/characters/leia-organa-8f1b08b3.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Leia Skywalker Organa Solo",
+      "canon": true
+    },
+    {
       "id": "lr-57-combat-retail-droid",
       "name": "LR-57 combat/retail droid",
       "side": "droid",
@@ -1493,6 +1830,17 @@
       "canon": false
     },
     {
+      "id": "mayday",
+      "name": "Mayday",
+      "side": "clone",
+      "power": 55,
+      "image": "media/characters/mayday-d52b4ca6.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Mayday",
+      "canon": true
+    },
+    {
       "id": "mayze-vice",
       "name": "Mayze Vice",
       "side": "hunter",
@@ -1523,6 +1871,17 @@
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
       "wiki": "Mixer",
+      "canon": true
+    },
+    {
+      "id": "mother-talzin",
+      "name": "Mother Talzin",
+      "side": "sith",
+      "power": 76,
+      "image": "media/characters/mother-talzin-69cb4044.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Talzin",
       "canon": true
     },
     {
@@ -1570,6 +1929,17 @@
       "canon": true
     },
     {
+      "id": "ninth-sister",
+      "name": "Ninth Sister",
+      "side": "sith",
+      "power": 69,
+      "image": "media/characters/ninth-sister-2d3a1c31.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Ninth Sister",
+      "canon": true
+    },
+    {
       "id": "obi-wan-kenobi",
       "name": "Obi-Wan Kenobi",
       "side": "jedi",
@@ -1577,6 +1947,18 @@
       "image": "media/characters/obi-wan-kenobi-cee5acac.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-18T21:55:05.183Z",
+      "canon": true
+    },
+    {
+      "id": "omega",
+      "name": "Omega",
+      "side": "clone",
+      "power": 95,
+      "strength": 15,
+      "image": "media/characters/omega-4f604102.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Omega",
       "canon": true
     },
     {
@@ -1598,6 +1980,17 @@
       "image": "media/characters/plo-koon-4c5b8c72.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-09-30T04:13:50.018Z",
+      "canon": true
+    },
+    {
+      "id": "poe-dameron",
+      "name": "Poe Dameron",
+      "side": "pilot",
+      "power": 87,
+      "image": "media/characters/poe-dameron-c652f367.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Poe Dameron",
       "canon": true
     },
     {
@@ -1689,6 +2082,17 @@
       "canon": false
     },
     {
+      "id": "reva",
+      "name": "Reva",
+      "side": "sith",
+      "power": 72,
+      "image": "media/characters/reva-b155964c.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Reva Sevander",
+      "canon": true
+    },
+    {
       "id": "rex",
       "name": "Rex",
       "side": "clone",
@@ -1773,6 +2177,17 @@
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
       "wiki": "Sabine Wren",
+      "canon": true
+    },
+    {
+      "id": "saesee-tiin",
+      "name": "Saesee Tiin",
+      "side": "jedi",
+      "power": 68,
+      "image": "media/characters/saesee-tiin-1ff5cab5.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Saesee Tiin",
       "canon": true
     },
     {
@@ -1863,6 +2278,17 @@
       "canon": true
     },
     {
+      "id": "seventh-sister",
+      "name": "Seventh Sister",
+      "side": "sith",
+      "power": 67,
+      "image": "media/characters/seventh-sister-1c19663c.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Seventh Sister",
+      "canon": true
+    },
+    {
       "id": "shaak-ti",
       "name": "Shaak Ti",
       "side": "jedi",
@@ -1893,6 +2319,17 @@
       "updatedAt": "2026-10-02T03:26:02.871Z",
       "wiki": "Shar Dakhan",
       "canon": false
+    },
+    {
+      "id": "shara-bey",
+      "name": "Shara Bey",
+      "side": "pilot",
+      "power": 73,
+      "image": "media/characters/shara-bey-ec733408.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Shara Bey",
+      "canon": true
     },
     {
       "id": "sister",
@@ -1949,6 +2386,17 @@
       "canon": false
     },
     {
+      "id": "stass-allie",
+      "name": "Stass Allie",
+      "side": "jedi",
+      "power": 58,
+      "image": "media/characters/stass-allie-7894b7c1.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Stass Allie",
+      "canon": true
+    },
+    {
       "id": "sterling",
       "name": "Sterling",
       "side": "clone",
@@ -1971,6 +2419,18 @@
       "canon": true
     },
     {
+      "id": "super-battle-droid",
+      "name": "Super battle droid",
+      "side": "droid",
+      "power": 67,
+      "strength": 30,
+      "image": "media/characters/super-battle-droid-60b82036.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "B2-series super battle droid",
+      "canon": true
+    },
+    {
       "id": "sy-snootles",
       "name": "Sy Snootles",
       "side": "hunter",
@@ -1990,6 +2450,28 @@
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
       "wiki": "Tam Posla",
+      "canon": true
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "side": "clone",
+      "power": 86,
+      "image": "media/characters/tech-117979ad.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Tech",
+      "canon": true
+    },
+    {
+      "id": "tera-sinube",
+      "name": "Tera Sinube",
+      "side": "jedi",
+      "power": 59,
+      "image": "media/characters/tera-sinube-2808b7db.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Tera Sinube",
       "canon": true
     },
     {
@@ -2169,6 +2651,17 @@
       "canon": true
     },
     {
+      "id": "wedge-antilles",
+      "name": "Wedge Antilles",
+      "side": "pilot",
+      "power": 81,
+      "image": "media/characters/wedge-antilles-ac297edd.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Wedge Antilles",
+      "canon": true
+    },
+    {
       "id": "wildfire",
       "name": "Wildfire",
       "side": "clone",
@@ -2180,6 +2673,17 @@
       "canon": true
     },
     {
+      "id": "wolffe",
+      "name": "Wolffe",
+      "side": "clone",
+      "power": 73,
+      "image": "media/characters/wolffe-8bb9deae.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Wolffe",
+      "canon": true
+    },
+    {
       "id": "wooley",
       "name": "Wooley",
       "side": "clone",
@@ -2188,6 +2692,17 @@
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
       "wiki": "Wooley",
+      "canon": true
+    },
+    {
+      "id": "wrecker",
+      "name": "Wrecker",
+      "side": "clone",
+      "power": 75,
+      "image": "media/characters/wrecker-68ab8d03.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Wrecker",
       "canon": true
     },
     {
@@ -2220,6 +2735,29 @@
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
       "wiki": "Zam Wesell",
+      "canon": true
+    },
+    {
+      "id": "zett-jukassa",
+      "name": "Zett Jukassa",
+      "side": "jedi",
+      "power": 52,
+      "strength": 45,
+      "image": "media/characters/zett-jukassa-447db982.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Zett Jukassa",
+      "canon": true
+    },
+    {
+      "id": "zuckuss",
+      "name": "Zuckuss",
+      "side": "hunter",
+      "power": 67,
+      "image": "media/characters/zuckuss-b7479a50.webp",
+      "createdAt": "2026-12-20T20:33:52.000Z",
+      "updatedAt": "2026-12-20T20:33:52.000Z",
+      "wiki": "Zuckuss",
       "canon": true
     }
   ]

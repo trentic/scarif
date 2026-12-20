@@ -1042,6 +1042,7 @@ body {
 .wv-screen .hud .pill { white-space: nowrap; flex: none; }
 .wv-side.clone { box-shadow: inset 0 0 0 2px #e8eef6; }
 .wv-side.droid { box-shadow: inset 0 0 0 2px #ff9a52; }
+.wv-side.pilot { box-shadow: inset 0 0 0 2px #7ff0c8; }
 .wv-modes .wv-only-title { margin-top: 26px; }
 .wv-modes .seg.wv-only button { min-height: 64px; font-size: 28px; padding: 0 22px; }
 /* Who Would Win?'s lobby has two rows of modes: tighten it so Start stays above the bottom safe zone */

@@ -91,7 +91,7 @@ Guess the 5-letter Star Wars word in 6 tries: green = right letter and spot, yel
 
 ## Characters (Jedi & Sith)
 
-Debug mode has two tabs: **Blasters** and **Characters**. Characters live in their own archive (`data/characters.json`, pictures in `media/characters/`) with a name, group (Jedi, Sith, Bounty Hunter, Clone Trooper or Combat Droid), a **fan power** (1–100, how popular and strong they are within their group) and a picture. It starts with 20 Jedi and 20 Sith; characters appear in games once they have a picture.
+Debug mode has two tabs: **Blasters** and **Characters**. Characters live in their own archive (`data/characters.json`, pictures in `media/characters/`) with a name, group (Jedi, Sith, Bounty Hunter, Clone Trooper, Combat Droid or Pilot), a **fan power** (1–100, how popular and strong they are within their group) and a picture. It starts with 20 Jedi and 20 Sith; characters appear in games once they have a picture.
 
 **Quick pictures:** hover a character card and press **Ctrl+V** (or click **📋 Paste**). It uses whatever you last copied — an image address (right-click → *Copy image address*) or the image itself (right-click → *Copy image*). You can also drop an image file on a card. If a site blocks copying its images, the address is linked instead.
 
@@ -178,7 +178,7 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 - `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
 - New characters that are not listed get `defaultTier` (C).
 - `eras` on an entry lists the eras it belongs to, e.g. `"rex": { "tier": "S", "eras": ["clone-wars", "empire"] }`. Era names are the keys of the top-level `eras` (`old`, `republic`, `clone-wars`, `empire`, `new-republic`, `first-order`). Characters with no `eras` are left out of lore-accurate drafts. New imports have none until you add them.
-- `roles` controls which archive groups fill each row. The Pilot row uses an `include` list of ids; add pilots there.
+- `roles` controls which archive groups fill each row: `groups` (archive groups) plus `include` (extra character ids, e.g. Tech and Din Djarin can fly) minus `exclude`. The Pilot row uses the **Pilot** group (Han, Hera, Wedge, Lando, Chewbacca, Poe…) plus its `include` list.
 - **Admin panel:** on the game screen, press **~** (or **`**) to search characters and set their tier. Changes apply at once in your browser. **Save to site** commits them to `tiers.json` using the debug password. You can also download the file instead.
 
 ### Adding a scenario

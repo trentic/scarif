@@ -23,7 +23,9 @@ const ICONS = [
   // Combat droids
   'Droideka|Destroyer droid', 'B1-series battle droid|B1 battle droid|Battle droid', 'B2-series super battle droid|Super battle droid',
   'IG-100 MagnaGuard|MagnaGuard', 'General Grievous|Grievous', 'HK-47', 'IG-11', 'BX-series droid commando|BX commando droid', 'K-2SO',
-  'Dark trooper',
+  'Dark trooper', 'R2-D2', 'C-3PO', 'Chopper (C1-10P)|C1-10P', 'IG-88|IG-88B', 'BB-8',
+  // Pilots
+  'Han Solo', 'Chewbacca', 'Lando Calrissian|Landonis Balthazar Calrissian', 'Hera Syndulla', 'Poe Dameron', 'Wedge Antilles',
 ];
 
 const norm = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

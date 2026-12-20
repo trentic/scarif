@@ -51,7 +51,9 @@
     },
     "pilot": {
       "label": "Pilot",
-      "groups": [],
+      "groups": [
+        "pilot"
+      ],
       "include": [
         "anakin-skywalker",
         "luke-skywalker",
@@ -74,7 +76,13 @@
         "ketsu-onyo",
         "hawk",
         "warthog",
-        "droid-starfighter"
+        "droid-starfighter",
+        "din-djarin",
+        "hondo-ohnaka",
+        "tech",
+        "davijaan",
+        "chopper-c1-10p",
+        "r2-d2"
       ],
       "exclude": []
     },
@@ -521,7 +529,8 @@
     "gregor": {
       "tier": "B",
       "eras": [
-        "clone-wars"
+        "clone-wars",
+        "empire"
       ]
     },
     "grogu": {
@@ -1156,6 +1165,329 @@
       "eras": [
         "empire",
         "new-republic"
+      ]
+    },
+    "cody": {
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "wolffe": {
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "hunter-clone-force-99": {
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "wrecker": {
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "tech": {
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "crosshair": {
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "omega": {
+      "tier": "D",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "gree": {
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "howzer": {
+      "tier": "C",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "mayday": {
+      "tier": "D",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "han-solo": {
+      "tier": "S",
+      "eras": [
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "hera-syndulla": {
+      "tier": "S",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
+    },
+    "poe-dameron": {
+      "tier": "S",
+      "eras": [
+        "first-order"
+      ]
+    },
+    "wedge-antilles": {
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "lando-calrissian": {
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "chewbacca": {
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "iden-versio": {
+      "tier": "B",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
+    },
+    "biggs-darklighter": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "shara-bey": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "bodhi-rook": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
+    },
+    "leia-organa": {
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "depa-billaba": {
+      "tier": "B",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "cin-drallig": {
+      "tier": "B",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "saesee-tiin": {
+      "tier": "B",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "stass-allie": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "agen-kolar": {
+      "tier": "C",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "tera-sinube": {
+      "tier": "C",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "jocasta-nu": {
+      "tier": "D",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "zett-jukassa": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "gungi": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "katooni": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "reva": {
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
+    },
+    "fifth-brother": {
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
+    },
+    "seventh-sister": {
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
+    },
+    "ninth-sister": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "fourth-sister": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "eighth-brother": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
+    },
+    "mother-talzin": {
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "din-djarin": {
+      "tier": "S",
+      "eras": [
+        "new-republic"
+      ]
+    },
+    "bo-katan-kryze": {
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire",
+        "new-republic"
+      ]
+    },
+    "dengar": {
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "hondo-ohnaka": {
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "zuckuss": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "dark-trooper": {
+      "tier": "S",
+      "eras": [
+        "new-republic"
+      ]
+    },
+    "ig-11": {
+      "tier": "A",
+      "eras": [
+        "new-republic"
+      ]
+    },
+    "bx-commando-droid": {
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "super-battle-droid": {
+      "tier": "C",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
+    },
+    "b1-battle-droid": {
+      "tier": "D",
+      "eras": [
+        "republic",
+        "clone-wars"
       ]
     }
   }

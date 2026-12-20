@@ -470,6 +470,8 @@ dialog.wiki-dialog { width: min(1100px, calc(100vw - 32px)); padding: 20px 20px 
 .side-badge.droid { color: #ffb47f; border: 1px solid #ff9a52; background: rgba(255, 154, 82, 0.12); }
 .side-pick .side-btn[aria-pressed='true'].clone { border-color: #c9d3df; color: #f2f6fb; background: rgba(232, 238, 246, 0.12); }
 .side-pick .side-btn[aria-pressed='true'].droid { border-color: #ff9a52; color: #ffb47f; background: rgba(255, 154, 82, 0.12); }
+.side-badge.pilot { color: #a6f5da; border: 1px solid #7ff0c8; background: rgba(127, 240, 200, 0.12); }
+.side-pick .side-btn[aria-pressed='true'].pilot { border-color: #7ff0c8; color: #a6f5da; background: rgba(127, 240, 200, 0.12); }
 .char-icon { color: var(--gold); }
 .wiki-flag.fill { color: var(--gold); border-color: var(--gold); }
 .strength-input { width: 140px; min-height: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: inherit; }
