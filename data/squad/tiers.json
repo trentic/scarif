@@ -1038,6 +1038,125 @@
       "eras": [
         "republic"
       ]
+    },
+    "r2-d2": {
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "k-2so": {
+      "tier": "S",
+      "eras": [
+        "empire"
+      ]
+    },
+    "ig-88": {
+      "tier": "S",
+      "eras": [
+        "empire"
+      ]
+    },
+    "0-0-0": {
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
+    },
+    "bt-1": {
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
+    },
+    "4-lom": {
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
+    },
+    "l3-37": {
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
+    },
+    "kx-series-security-droid": {
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
+    },
+    "bd-1": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "huyang": {
+      "tier": "C",
+      "eras": [
+        "old",
+        "clone-wars",
+        "empire",
+        "new-republic"
+      ]
+    },
+    "ap-5": {
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
+    },
+    "ev-9d9": {
+      "tier": "C",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
+    },
+    "c-3po": {
+      "tier": "D",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "gnk-power-droid": {
+      "tier": "D",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
+    },
+    "viper-probe-droid": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
+    },
+    "dt-series-sentry-droid": {
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
+    },
+    "chopper-c1-10p": {
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     }
   }
 }

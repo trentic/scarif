@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-10-18T21:55:05.189Z",
+  "updatedAt": "2026-12-20T20:28:30.000Z",
   "entries": [
+    {
+      "id": "0-0-0",
+      "name": "0-0-0",
+      "side": "droid",
+      "power": 88,
+      "strength": 40,
+      "image": "media/characters/0-0-0-f63b2822.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "0-0-0",
+      "canon": true
+    },
     {
       "id": "1-jac",
       "name": "1-JAC",
@@ -10,6 +22,18 @@
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
       "wiki": "1-JAC",
+      "canon": true
+    },
+    {
+      "id": "4-lom",
+      "name": "4-LOM",
+      "side": "droid",
+      "power": 67,
+      "strength": 50,
+      "image": "media/characters/4-lom-126b78a8.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "4-LOM",
       "canon": true
     },
     {
@@ -76,6 +100,18 @@
       "canon": false
     },
     {
+      "id": "ap-5",
+      "name": "AP-5",
+      "side": "droid",
+      "power": 68,
+      "strength": 8,
+      "image": "media/characters/ap-5-1a1a294a.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "AP-5",
+      "canon": true
+    },
+    {
       "id": "aq-series-battle-droid",
       "name": "AQ-series battle droid",
       "side": "droid",
@@ -128,6 +164,18 @@
       "updatedAt": "2026-10-10T04:47:38.944Z",
       "wiki": "Baash",
       "canon": false
+    },
+    {
+      "id": "bd-1",
+      "name": "BD-1",
+      "side": "droid",
+      "power": 64,
+      "strength": 12,
+      "image": "media/characters/bd-1-428aab56.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "BD-1",
+      "canon": true
     },
     {
       "id": "beedo",
@@ -240,6 +288,30 @@
       "canon": true
     },
     {
+      "id": "bt-1",
+      "name": "BT-1",
+      "side": "droid",
+      "power": 71,
+      "strength": 50,
+      "image": "media/characters/bt-1-691e17dc.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "BT-1",
+      "canon": true
+    },
+    {
+      "id": "c-3po",
+      "name": "C-3PO",
+      "side": "droid",
+      "power": 91,
+      "strength": 3,
+      "image": "media/characters/c-3po-b12a8d5f.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "C-3PO",
+      "canon": true
+    },
+    {
       "id": "cad-bane",
       "name": "Cad Bane",
       "side": "hunter",
@@ -323,6 +395,18 @@
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
       "wiki": "Chopper (clone trooper)",
+      "canon": true
+    },
+    {
+      "id": "chopper-c1-10p",
+      "name": "Chopper (C1-10P)",
+      "side": "droid",
+      "power": 93,
+      "strength": 25,
+      "image": "media/characters/chopper-c1-10p-4ca2dd2e.webp",
+      "createdAt": "2026-12-20T20:28:30.000Z",
+      "updatedAt": "2026-12-20T20:28:30.000Z",
+      "wiki": "C1-10P",
       "canon": true
     },
     {
@@ -734,6 +818,18 @@
       "canon": true
     },
     {
+      "id": "dt-series-sentry-droid",
+      "name": "DT-series sentry droid",
+      "side": "droid",
+      "power": 60,
+      "strength": 40,
+      "image": "media/characters/dt-series-sentry-droid-1cbe8ee2.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "DT-series sentry droid",
+      "canon": true
+    },
+    {
       "id": "durge",
       "name": "Durge",
       "side": "hunter",
@@ -786,6 +882,18 @@
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
       "wiki": "Embo",
+      "canon": true
+    },
+    {
+      "id": "ev-9d9",
+      "name": "EV-9D9",
+      "side": "droid",
+      "power": 78,
+      "strength": 15,
+      "image": "media/characters/ev-9d9-094ab465.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "EV-9D9",
       "canon": true
     },
     {
@@ -875,6 +983,18 @@
       "updatedAt": "2026-10-18T20:53:23.723Z",
       "wiki": "Grievous",
       "strength": 84,
+      "canon": true
+    },
+    {
+      "id": "gnk-power-droid",
+      "name": "GNK power droid",
+      "side": "droid",
+      "power": 54,
+      "strength": 2,
+      "image": "media/characters/gnk-power-droid-a08c7477.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "GNK-series power droid",
       "canon": true
     },
     {
@@ -1020,6 +1140,18 @@
       "canon": true
     },
     {
+      "id": "huyang",
+      "name": "Huyang",
+      "side": "droid",
+      "power": 64,
+      "strength": 10,
+      "image": "media/characters/huyang-2bec4b68.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "Huyang",
+      "canon": true
+    },
+    {
       "id": "ig-lancer-droid",
       "name": "IG lancer droid",
       "side": "droid",
@@ -1039,6 +1171,18 @@
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
       "wiki": "IG-100 MagnaGuard",
+      "canon": true
+    },
+    {
+      "id": "ig-88",
+      "name": "IG-88",
+      "side": "droid",
+      "power": 73,
+      "strength": 58,
+      "image": "media/characters/ig-88-e0b232be.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "IG-88B",
       "canon": true
     },
     {
@@ -1105,6 +1249,18 @@
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
       "wiki": "Jesse",
+      "canon": true
+    },
+    {
+      "id": "k-2so",
+      "name": "K-2SO",
+      "side": "droid",
+      "power": 72,
+      "strength": 55,
+      "image": "media/characters/k-2so-30fc99b7.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "K-2SO",
       "canon": true
     },
     {
@@ -1216,6 +1372,18 @@
       "canon": true
     },
     {
+      "id": "kx-series-security-droid",
+      "name": "KX-series security droid",
+      "side": "droid",
+      "power": 66,
+      "strength": 45,
+      "image": "media/characters/kx-series-security-droid-2d833364.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "KX-series security droid",
+      "canon": true
+    },
+    {
       "id": "kylo-ren",
       "name": "Kylo Ren",
       "side": "sith",
@@ -1236,6 +1404,18 @@
       "updatedAt": "2026-10-02T03:25:43.708Z",
       "wiki": "Kyp Durron",
       "canon": false
+    },
+    {
+      "id": "l3-37",
+      "name": "L3-37",
+      "side": "droid",
+      "power": 70,
+      "strength": 25,
+      "image": "media/characters/l3-37-86ab3f25.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "L3-37",
+      "canon": true
     },
     {
       "id": "lr-57-combat-retail-droid",
@@ -1451,6 +1631,18 @@
       "updatedAt": "2026-10-02T03:25:56.534Z",
       "wiki": "Quorlac Fornayh",
       "canon": false
+    },
+    {
+      "id": "r2-d2",
+      "name": "R2-D2",
+      "side": "droid",
+      "power": 94,
+      "strength": 30,
+      "image": "media/characters/r2-d2-1b23d822.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "R2-D2",
+      "canon": true
     },
     {
       "id": "raam",
@@ -1918,6 +2110,18 @@
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
       "wiki": "Vanzell Mar-Klar",
+      "canon": true
+    },
+    {
+      "id": "viper-probe-droid",
+      "name": "Viper probe droid",
+      "side": "droid",
+      "power": 57,
+      "strength": 20,
+      "image": "media/characters/viper-probe-droid-7977ce61.webp",
+      "createdAt": "2026-12-20T20:28:19.000Z",
+      "updatedAt": "2026-12-20T20:28:19.000Z",
+      "wiki": "Viper probe droid",
       "canon": true
     },
     {
