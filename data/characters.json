@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:42:47.000Z",
+  "updatedAt": "2026-12-20T21:12:39.000Z",
   "entries": [
     {
       "id": "0-0-0",
@@ -163,6 +163,18 @@
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
       "wiki": "Aurra Sing",
+      "canon": true
+    },
+    {
+      "id": "azi-3",
+      "name": "AZI-3",
+      "side": "droid",
+      "power": 60,
+      "strength": 5,
+      "image": "media/characters/azi-3-929ee201.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "AZI-345211896246498721347",
       "canon": true
     },
     {
@@ -1276,6 +1288,17 @@
       "canon": true
     },
     {
+      "id": "gwarm",
+      "name": "Gwarm",
+      "side": "hunter",
+      "power": 40,
+      "image": "media/characters/gwarm-ecd5c15c.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Gwarm",
+      "canon": true
+    },
+    {
       "id": "h-tar",
       "name": "H'Tar",
       "side": "hunter",
@@ -1383,6 +1406,17 @@
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
       "wiki": "Hevy",
+      "canon": true
+    },
+    {
+      "id": "highsinger",
+      "name": "Highsinger",
+      "side": "hunter",
+      "power": 59,
+      "image": "media/characters/highsinger-66003d68.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "C-21 Highsinger",
       "canon": true
     },
     {
@@ -1765,6 +1799,17 @@
       "canon": true
     },
     {
+      "id": "latts-razzi",
+      "name": "Latts Razzi",
+      "side": "hunter",
+      "power": 60,
+      "image": "media/characters/latts-razzi-40d80d4e.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Latts Razzi",
+      "canon": true
+    },
+    {
       "id": "leia-organa",
       "name": "Leia Organa",
       "side": "jedi",
@@ -1896,6 +1941,17 @@
       "canon": true
     },
     {
+      "id": "moralo-eval",
+      "name": "Moralo Eval",
+      "side": "hunter",
+      "power": 73,
+      "image": "media/characters/moralo-eval-ed69fe05.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Moralo Eval",
+      "canon": true
+    },
+    {
       "id": "mother-talzin",
       "name": "Mother Talzin",
       "side": "sith",
@@ -1995,6 +2051,18 @@
       "canon": true
     },
     {
+      "id": "pit-droid",
+      "name": "Pit droid",
+      "side": "droid",
+      "power": 57,
+      "strength": 5,
+      "image": "media/characters/pit-droid-77b533dd.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "DUM-series pit droid",
+      "canon": true
+    },
+    {
       "id": "plo-koon",
       "name": "Plo Koon",
       "side": "jedi",
@@ -2013,6 +2081,17 @@
       "createdAt": "2026-12-20T20:33:52.000Z",
       "updatedAt": "2026-12-20T20:33:52.000Z",
       "wiki": "Poe Dameron",
+      "canon": true
+    },
+    {
+      "id": "pre-vizsla",
+      "name": "Pre Vizsla",
+      "side": "hunter",
+      "power": 83,
+      "image": "media/characters/pre-vizsla-2969809c.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Pre Vizsla",
       "canon": true
     },
     {
@@ -2060,6 +2139,54 @@
       "canon": true
     },
     {
+      "id": "r2-kt",
+      "name": "R2-KT",
+      "side": "droid",
+      "power": 60,
+      "strength": 12,
+      "image": "media/characters/r2-kt-cf9eee81.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "R2-KT",
+      "canon": true
+    },
+    {
+      "id": "r3-s6",
+      "name": "R3-S6",
+      "side": "droid",
+      "power": 48,
+      "strength": 10,
+      "image": "media/characters/r3-s6-d21fdad9.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "R3-S6",
+      "canon": true
+    },
+    {
+      "id": "r4-p17",
+      "name": "R4-P17",
+      "side": "droid",
+      "power": 52,
+      "strength": 12,
+      "image": "media/characters/r4-p17-3ce93e2f.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "R4-P17",
+      "canon": true
+    },
+    {
+      "id": "r7-a7",
+      "name": "R7-A7",
+      "side": "droid",
+      "power": 59,
+      "strength": 15,
+      "image": "media/characters/r7-a7-e2de7239.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "R7-A7",
+      "canon": true
+    },
+    {
       "id": "raam",
       "name": "Raam",
       "side": "hunter",
@@ -2069,6 +2196,17 @@
       "updatedAt": "2026-10-10T04:47:38.944Z",
       "wiki": "Raam",
       "canon": false
+    },
+    {
+      "id": "rafa-martez",
+      "name": "Rafa Martez",
+      "side": "pilot",
+      "power": 65,
+      "image": "media/characters/rafa-martez-fc46fb04.webp",
+      "createdAt": "2026-12-20T21:12:39.000Z",
+      "updatedAt": "2026-12-20T21:12:39.000Z",
+      "wiki": "Rafa Martez",
+      "canon": true
     },
     {
       "id": "rako-hardeen",
@@ -2144,6 +2282,17 @@
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
       "wiki": "Ridge",
+      "canon": true
+    },
+    {
+      "id": "robonino",
+      "name": "Robonino",
+      "side": "hunter",
+      "power": 41,
+      "image": "media/characters/robonino-75153b95.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Robonino",
       "canon": true
     },
     {
@@ -2562,6 +2711,17 @@
       "canon": true
     },
     {
+      "id": "trace-martez",
+      "name": "Trace Martez",
+      "side": "pilot",
+      "power": 65,
+      "image": "media/characters/trace-martez-a85020de.webp",
+      "createdAt": "2026-12-20T21:12:39.000Z",
+      "updatedAt": "2026-12-20T21:12:39.000Z",
+      "wiki": "Trace Martez",
+      "canon": true
+    },
+    {
       "id": "trick",
       "name": "Trick",
       "side": "clone",
@@ -2592,6 +2752,17 @@
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
       "wiki": "Tup",
+      "canon": true
+    },
+    {
+      "id": "twazzi",
+      "name": "Twazzi",
+      "side": "hunter",
+      "power": 48,
+      "image": "media/characters/twazzi-f4cd2270.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "Twazzi",
       "canon": true
     },
     {
@@ -2631,13 +2802,14 @@
     {
       "id": "vivert-stag",
       "name": "Vivert Stag",
-      "side": "hunter",
+      "side": "jedi",
       "power": 74,
       "image": "media/characters/vivert-stag-310961db.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
       "wiki": "Vivert Stag",
-      "canon": true
+      "canon": true,
+      "strength": 35
     },
     {
       "id": "vukorah",
@@ -2648,6 +2820,18 @@
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
       "wiki": "Vukorah",
+      "canon": true
+    },
+    {
+      "id": "wac-47",
+      "name": "WAC-47",
+      "side": "droid",
+      "power": 52,
+      "strength": 8,
+      "image": "media/characters/wac-47-99b7364d.webp",
+      "createdAt": "2026-12-20T21:11:42.000Z",
+      "updatedAt": "2026-12-20T21:11:42.000Z",
+      "wiki": "WAC-47",
       "canon": true
     },
     {

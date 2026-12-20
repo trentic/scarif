@@ -214,6 +214,8 @@ Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt
 - `winAt` is the number of rounds you must win to survive.
 - `era` (one era name or a list) sets which characters *Lore accurate* mode drafts.
 - `exclude` keeps characters out of the draft for that scenario, e.g. Vader in "Vader boards your ship".
+- `excludeGroups` keeps whole archive groups out, e.g. `["clone"]` in Order 66, where every clone is an enemy.
+- `roles` changes who fills a row for this scenario only, on top of `tiers.json`: e.g. Order 66 uses `"gunner": { "groups": ["hunter"] }` and a `droid` `include` list of friendly astromechs. Each role takes `groups`, `include` and `exclude`.
 - Text placeholders: `{name}` in `win`/`lose`, plus `{price}` and `{seconds}` in `recap`. `recap` can be a single string or `{ "win", "lose" }`.
 - Shipped scenarios: [`vader-boards.json`](data/squad/scenarios/vader-boards.json), [`order-66.json`](data/squad/scenarios/order-66.json) and [`death-star.json`](data/squad/scenarios/death-star.json).
 

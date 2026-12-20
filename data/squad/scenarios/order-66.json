@@ -12,15 +12,102 @@
     "mother-talzin",
     "jango-fett",
     "rako-hardeen",
-    "fives",
-    "tup",
-    "hardcase",
-    "clone-99",
-    "colt",
-    "havoc",
-    "denal",
-    "mixer"
+    "0-0-0",
+    "4-lom",
+    "ap-5",
+    "aq-series-battle-droid",
+    "b1-battle-droid",
+    "bd-1",
+    "bt-1",
+    "bx-commando-droid",
+    "corvax-sentinel",
+    "dark-trooper",
+    "droid-laser-turret",
+    "droid-starfighter",
+    "droid-tank",
+    "droideka",
+    "dt-series-sentry-droid",
+    "e-xd-series-infiltrator-droid",
+    "ev-9d9",
+    "ig-100-magnaguard",
+    "ig-11",
+    "ig-88",
+    "ig-lancer-droid",
+    "k-2so",
+    "kx-series-security-droid",
+    "l3-37",
+    "lr-57-combat-retail-droid",
+    "neimoidian-battle-droid",
+    "raxus-droid",
+    "scorpenek-annihilator-droid",
+    "super-battle-droid",
+    "viper-probe-droid"
   ],
+  "excludeGroups": [
+    "clone"
+  ],
+  "roles": {
+    "gunner": {
+      "groups": [
+        "hunter"
+      ],
+      "include": []
+    },
+    "droid": {
+      "groups": [],
+      "include": [
+        "r2-d2",
+        "chopper-c1-10p",
+        "r7-a7",
+        "r4-p17",
+        "r2-kt",
+        "huyang",
+        "r3-s6",
+        "wac-47",
+        "c-3po",
+        "gnk-power-droid",
+        "azi-3",
+        "pit-droid"
+      ]
+    },
+    "pilot": {
+      "exclude": [
+        "r2-d2",
+        "chopper-c1-10p"
+      ],
+      "include": [
+        "anakin-skywalker",
+        "luke-skywalker",
+        "darth-vader",
+        "plo-koon",
+        "ahsoka-tano",
+        "obi-wan-kenobi",
+        "kylo-ren",
+        "rey",
+        "ezra-bridger",
+        "darth-maul",
+        "the-grand-inquisitor",
+        "count-dooku",
+        "boba-fett",
+        "jango-fett",
+        "bossk",
+        "cad-bane",
+        "sabine-wren",
+        "sana-starros",
+        "ketsu-onyo",
+        "hawk",
+        "warthog",
+        "droid-starfighter",
+        "din-djarin",
+        "hondo-ohnaka",
+        "tech",
+        "davijaan",
+        "chopper-c1-10p",
+        "r2-d2",
+        "saesee-tiin"
+      ]
+    }
+  },
   "winAt": 2,
   "rounds": [
     {
@@ -38,14 +125,14 @@
           }
         },
         {
-          "label": "Talk the gunner down",
+          "label": "Return fire",
           "role": "gunner",
-          "odds": 35,
-          "win": "{name} fights the chip and lowers the rifle.",
-          "lose": "{name} follows the order. Good soldiers do.",
+          "odds": 40,
+          "win": "{name} drops the front rank and opens a gap.",
+          "lose": "{name} is outnumbered by a whole platoon.",
           "recap": {
-            "win": "Your {price} {name} refused Order 66.",
-            "lose": "Your {price} {name} followed Order 66 after {seconds} seconds of doubt."
+            "win": "Your {price} {name} out-shot a platoon of clone troopers.",
+            "lose": "Your {price} {name} held off a platoon for {seconds} seconds."
           }
         },
         {

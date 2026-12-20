@@ -130,7 +130,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   const randomScenario = rng.pick(data.scenarios);
   const scenario = data.scenarios.find((s) => s.file === store.get(SCEN_KEY)) || randomScenario;
   const eras = lore ? scenarioEras(scenario) : [];
-  const grid = buildGrid(data, rng, blind, scenario.exclude || [], eras.length ? eras : null);
+  const grid = buildGrid(data, rng, blind, scenario, eras.length ? eras : null);
   const short = grid.find((row) => row.options.length < 5);
   if (short) {
     show(frame('sq-loading', h('div', { class: 'sq-center-msg' }, `Not enough ${eras.length ? 'lore-accurate' : 'canon'} characters for the ${short.label} row. Tag more with this era in data/squad/tiers.json.`)));

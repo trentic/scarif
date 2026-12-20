@@ -1163,6 +1163,7 @@
     "chopper-c1-10p": {
       "tier": "A",
       "eras": [
+        "clone-wars",
         "empire",
         "new-republic"
       ]
@@ -1499,6 +1500,107 @@
     "dutch-vander": {
       "tier": "D",
       "eras": [
+        "empire"
+      ]
+    },
+    "r7-a7": {
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "r4-p17": {
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "r2-kt": {
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "r3-s6": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "wac-47": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "azi-3": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "pit-droid": {
+      "tier": "D",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "pre-vizsla": {
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "highsinger": {
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "latts-razzi": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "twazzi": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "moralo-eval": {
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "robonino": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "gwarm": {
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
+    },
+    "trace-martez": {
+      "tier": "D",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
+    },
+    "rafa-martez": {
+      "tier": "C",
+      "eras": [
+        "clone-wars",
         "empire"
       ]
     }

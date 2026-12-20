@@ -1,5 +1,5 @@
 {
-  "v": "c069bc7ea4",
+  "v": "7592bde4d2",
   "files": {
     "config.js": "cc8ebd2a9c",
     "css/app.css": "dff5175432",
@@ -31,8 +31,8 @@
     "js/games/sound.js": "8c736d1760",
     "js/games/speed.js": "33fd67a1d9",
     "js/games/squad/admin.js": "ad28242a83",
-    "js/games/squad/data.js": "173b90a758",
-    "js/games/squad/index.js": "f4622b6699",
+    "js/games/squad/data.js": "7b89e96b35",
+    "js/games/squad/index.js": "40b2d3b97a",
     "js/games/squad/rng.js": "cfc3a62226",
     "js/games/whowouldwin.js": "103fa44cd3",
     "js/games/wordle.js": "ca36eda20f",

@@ -79,14 +79,20 @@ function eligible(role, c) {
 // Rows with the fewest candidates are filled first so they get first pick;
 // a character only appears once in the grid. If a role has nobody at some
 // tier, anyone canon at that tier fills the gap.
-// `exclude`: character ids that can't be drafted (e.g. the scenario's villain).
+// From the scenario: `exclude` (character ids that can't be drafted, e.g. the
+// villain), `excludeGroups` (whole archive groups, e.g. clones in Order 66) and
+// `roles` (per-row overrides of tiers.json's roles, e.g. who fills Gunner).
 // `eras`: lore-accurate mode, only characters tagged with one of these eras.
-export function buildGrid(data, rng, blind, exclude = [], eras = null) {
+export function buildGrid(data, rng, blind, scenario = {}, eras = null) {
   const { config, characters } = data;
   const local = localTiers();
-  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id) && (!eras || inEra(config, c.id, eras)));
-  const roles = ROW_ORDER.filter((r) => config.roles[r]);
-  const pools = Object.fromEntries(roles.map((r) => [r, canon.filter((c) => eligible(config.roles[r], c))]));
+  const exclude = scenario.exclude || [];
+  const noGroups = scenario.excludeGroups || [];
+  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id) && !noGroups.includes(c.side)
+    && (!eras || inEra(config, c.id, eras)));
+  const roleDefs = Object.fromEntries(Object.entries(config.roles).map(([r, def]) => [r, { ...def, ...scenario.roles?.[r] }]));
+  const roles = ROW_ORDER.filter((r) => roleDefs[r]);
+  const pools = Object.fromEntries(roles.map((r) => [r, canon.filter((c) => eligible(roleDefs[r], c))]));
   const used = new Set();
   const rows = {};
   for (const r of [...roles].sort((a, b) => pools[a].length - pools[b].length)) {
@@ -101,7 +107,7 @@ export function buildGrid(data, rng, blind, exclude = [], eras = null) {
     // Normal: cheapest first. Blind: shuffled, so position gives nothing away.
     rows[r] = blind ? rng.shuffle(options) : options.sort((a, b) => a.price - b.price);
   }
-  return roles.map((r) => ({ role: r, label: config.roles[r].label, options: rows[r] }));
+  return roles.map((r) => ({ role: r, label: roleDefs[r].label, options: rows[r] }));
 }
 
 function card(config, c, tier, role) {
