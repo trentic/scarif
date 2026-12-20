@@ -1,0 +1,128 @@
+{
+  "title": "Escape the Death Star",
+  "intro": "That's no moon. A tractor beam locks on and drags your ship into a Death Star hangar.",
+  "era": "empire",
+  "exclude": [
+    "darth-vader",
+    "darth-sidious"
+  ],
+  "winAt": 2,
+  "rounds": [
+    {
+      "text": "A boarding party marches up the ramp.",
+      "choices": [
+        {
+          "label": "Hide in the smuggling holds",
+          "role": "hunter",
+          "odds": 50,
+          "win": "{name} gets everyone under the deck plates just in time.",
+          "lose": "{name} is found by a scanner crew.",
+          "recap": {
+            "win": "Your {price} {name} hid the whole squad from a Death Star scanner crew.",
+            "lose": "Your {price} {name} stayed hidden for {seconds} seconds."
+          }
+        },
+        {
+          "label": "Ambush the boarding party",
+          "role": "gunner",
+          "odds": 45,
+          "win": "{name} drops the troopers before they can call it in.",
+          "lose": "{name} is pinned down at the top of the ramp.",
+          "recap": {
+            "win": "Your {price} {name} wiped out a boarding party single-handed.",
+            "lose": "Your {price} {name} held the ramp for {seconds} seconds."
+          }
+        },
+        {
+          "label": "Bluff the control room",
+          "role": "leader",
+          "odds": 35,
+          "win": "{name}: \"Everything's under control. Situation normal.\" They buy it.",
+          "lose": "{name}: \"Uh, we had a slight weapons malfunction…\" They don't buy it.",
+          "recap": {
+            "win": "Your {price} {name} talked their way past the Death Star control room.",
+            "lose": "Your {price} {name} said \"situation normal\". It wasn't."
+          }
+        }
+      ]
+    },
+    {
+      "text": "The tractor beam has to go down, or nobody leaves.",
+      "choices": [
+        {
+          "label": "Plug into the network",
+          "role": "droid",
+          "odds": 50,
+          "win": "{name} finds the tractor beam controls in seconds.",
+          "lose": "{name} trips an alarm on every deck.",
+          "recap": {
+            "win": "Your {price} {name} hacked the Death Star.",
+            "lose": "Your {price} {name} set off every alarm on the Death Star."
+          }
+        },
+        {
+          "label": "Shut it down yourself",
+          "role": "leader",
+          "odds": 40,
+          "win": "{name} cuts the power and slips away unseen.",
+          "lose": "{name} is spotted on the catwalk.",
+          "recap": {
+            "win": "Your {price} {name} switched off the Death Star's tractor beam.",
+            "lose": "Your {price} {name} made it {seconds} metres along the catwalk."
+          }
+        },
+        {
+          "label": "Steal some armour",
+          "role": "hunter",
+          "odds": 45,
+          "win": "{name} walks the squad through in stolen stormtrooper armour.",
+          "lose": "{name} is \"a little short for a stormtrooper\".",
+          "recap": {
+            "win": "Your {price} {name} walked through the Death Star in stolen armour.",
+            "lose": "Your {price} {name} was a little short for a stormtrooper."
+          }
+        }
+      ]
+    },
+    {
+      "text": "TIE fighters scramble as you blast out of the hangar.",
+      "choices": [
+        {
+          "label": "Man the quad guns",
+          "role": "gunner",
+          "odds": 45,
+          "win": "{name} shoots down the last TIE. \"Don't get cocky.\"",
+          "lose": "{name}'s turret takes a direct hit.",
+          "recap": {
+            "win": "Your {price} {name} shot down four TIE fighters.",
+            "lose": "Your {price} {name} lasted {seconds} seconds in the gun well."
+          }
+        },
+        {
+          "label": "Outrun them",
+          "role": "pilot",
+          "odds": 45,
+          "win": "{name} makes the jump to lightspeed.",
+          "lose": "{name} can't shake the TIEs.",
+          "recap": {
+            "win": "Your {price} {name} outran a whole TIE squadron.",
+            "lose": "Your {price} {name} was caught {seconds} seconds from lightspeed."
+          }
+        },
+        {
+          "label": "Hold the hangar door",
+          "role": "leader",
+          "odds": 30,
+          "win": "{name} holds the blast door until the ship is clear, then leaps aboard.",
+          "lose": "{name} stays behind so the others can go.",
+          "recap": {
+            "win": "Your {price} {name} held the hangar and still made the ship.",
+            "lose": "Your {price} {name} stayed behind on the Death Star."
+          }
+        }
+      ]
+    }
+  ],
+  "survived": "You're clear of the Death Star. But they let you go a little too easily.",
+  "wiped": "Your squad never leaves the battle station."
+}

@@ -215,7 +215,7 @@ Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt
 - `era` (one era name or a list) sets which characters *Lore accurate* mode drafts.
 - `exclude` keeps characters out of the draft for that scenario, e.g. Vader in "Vader boards your ship".
 - Text placeholders: `{name}` in `win`/`lose`, plus `{price}` and `{seconds}` in `recap`. `recap` can be a single string or `{ "win", "lose" }`.
-- Shipped scenarios: [`vader-boards.json`](data/squad/scenarios/vader-boards.json) and [`order-66.json`](data/squad/scenarios/order-66.json).
+- Shipped scenarios: [`vader-boards.json`](data/squad/scenarios/vader-boards.json), [`order-66.json`](data/squad/scenarios/order-66.json) and [`death-star.json`](data/squad/scenarios/death-star.json).
 
 ## Screen formats (Shorts vs long-form)
 
