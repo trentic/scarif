@@ -80,7 +80,8 @@ function eligible(role, c) {
 // a character only appears once in the grid. If a role has nobody at some
 // tier, anyone canon at that tier fills the gap.
 // From the scenario: `exclude` (character ids that can't be drafted, e.g. the
-// villain), `excludeGroups` (whole archive groups, e.g. clones in Order 66) and
+// villain), `excludeGroups` (whole archive groups, e.g. clones in Order 66),
+// `allow` (characters let back in from those groups) and
 // `roles` (per-row overrides of tiers.json's roles, e.g. who fills Gunner).
 // `eras`: lore-accurate mode, only characters tagged with one of these eras.
 export function buildGrid(data, rng, blind, scenario = {}, eras = null) {
@@ -88,7 +89,8 @@ export function buildGrid(data, rng, blind, scenario = {}, eras = null) {
   const local = localTiers();
   const exclude = scenario.exclude || [];
   const noGroups = scenario.excludeGroups || [];
-  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id) && !noGroups.includes(c.side)
+  const allow = scenario.allow || []; // exceptions to excludeGroups (e.g. Rex in Order 66)
+  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id) && (!noGroups.includes(c.side) || allow.includes(c.id))
     && (!eras || inEra(config, c.id, eras)));
   const roleDefs = Object.fromEntries(Object.entries(config.roles).map(([r, def]) => [r, { ...def, ...scenario.roles?.[r] }]));
   const roles = ROW_ORDER.filter((r) => roleDefs[r]);

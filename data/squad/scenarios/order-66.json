@@ -46,12 +46,27 @@
   "excludeGroups": [
     "clone"
   ],
+  "allow": [
+    "rex",
+    "hunter-clone-force-99",
+    "wrecker",
+    "tech",
+    "echo",
+    "omega"
+  ],
   "roles": {
     "gunner": {
       "groups": [
         "hunter"
       ],
-      "include": []
+      "include": [
+        "rex",
+        "hunter-clone-force-99",
+        "wrecker",
+        "tech",
+        "echo",
+        "omega"
+      ]
     },
     "droid": {
       "groups": [],
