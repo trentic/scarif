@@ -156,7 +156,8 @@ The shared engine (`js/engine.js`) already handles the countdown, answers, timer
 
 Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), then survive 3 rounds of an attack. Each round you choose one of 3 calls, and a d100 roll decides it. A full run takes about 30 seconds and fits the 9:16 frame. The bottom-right corner is left clear for a face cam.
 
-- **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically. No Wookieepedia images are used; each entry has an optional `render` slot instead (see below).
+- **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically.
+- **Draft, one row per screen:** Leader → Pilot → Gunner → Bounty Hunter → Droid, five big picture cards each (keys 1–5 also pick). The squad slots at the top fill in as you go. Cards show the archive picture, or your own `render` if you set one; set `"useArchiveImages": false` in `tiers.json` to show only renders (initials otherwise).
 - **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
 - **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
 

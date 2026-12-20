@@ -1,10 +1,10 @@
 {
-  "v": "fa9291d878",
+  "v": "aca35f7514",
   "files": {
     "config.js": "cc8ebd2a9c",
     "css/app.css": "f5eecf3bf1",
     "css/landscape.css": "72bd37a897",
-    "css/squad.css": "c5dbfea548",
+    "css/squad.css": "06600ac916",
     "css/theme.css": "d5d4bcf719",
     "debug/character-store.js": "fa9f2b4807",
     "debug/characters.js": "f1100bc667",
@@ -31,8 +31,8 @@
     "js/games/sound.js": "8c736d1760",
     "js/games/speed.js": "33fd67a1d9",
     "js/games/squad/admin.js": "ad28242a83",
-    "js/games/squad/data.js": "d009a25ec8",
-    "js/games/squad/index.js": "036efd1503",
+    "js/games/squad/data.js": "aa1d7fe173",
+    "js/games/squad/index.js": "476f77772a",
     "js/games/squad/rng.js": "cfc3a62226",
     "js/games/whowouldwin.js": "103fa44cd3",
     "js/games/wordle.js": "ca36eda20f",

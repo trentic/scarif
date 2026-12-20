@@ -95,6 +95,9 @@ function card(config, c, tier, role) {
     price: priceOf(config, tier),
     bonus: bonusOf(config, tier),
     render: config.entries?.[c.id]?.render || null, // your own artwork, optional
+    // Picture shown on the card: your render if set, else the archive picture
+    // (turn that off with "useArchiveImages": false in tiers.json).
+    image: config.entries?.[c.id]?.render || (config.useArchiveImages !== false ? c.image || null : null),
   };
 }
 

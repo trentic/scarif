@@ -83,7 +83,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
     h('div', { class: 'sq-seed-tag' }, `${blind ? '🙈 BLIND · ' : ''}SEED ${seed}`),
     ...children,
-    h('div', { class: 'sq-credit' }, 'Character names: Wookieepedia (CC BY-SA)'),
+    h('div', { class: 'sq-credit' }, 'Names & pictures: Wookieepedia (CC BY-SA)'),
     settings.safeZones ? h('div', { class: 'sq-facecam' }, 'FACE CAM') : null,
   );
   const show = (el) => { if (alive) showScreen(stage, el); };
@@ -109,6 +109,8 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     show(frame('sq-loading', h('div', { class: 'sq-center-msg' }, `Not enough canon characters for the ${short.label} row.`)));
     return;
   }
+  // Warm the picture cache so each row appears complete.
+  grid.forEach((row) => row.options.forEach((o) => { if (o.image) new Image().src = o.image; }));
   draft();
 
   // --- 1. draft ------------------------------------------------------------------------------
@@ -123,56 +125,69 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     // option in every other empty row.
     const maxFor = (role) => left() - (grid.filter((r) => r.role !== role && !picks[r.role]).length * minPrice);
 
+    // One row per screen: the header and squad slots stay, the cards swap.
+    let current = 0;
+    let busy = false;
     const budgetEl = h('b', {}, money(budget));
     const toast = h('div', { class: 'sq-toast' });
-    const cardEls = new Map();
-    const rows = grid.map((row) => h('div', { class: 'sq-row' },
-      h('div', { class: 'sq-row-label' }, row.label),
-      h('div', { class: 'sq-cards' }, row.options.map((opt) => {
-        const el = h('button', { class: `sq-card tier-${opt.tier} ${blind ? 'blind' : ''}`, onclick: () => pick(row, opt) },
-          opt.render ? h('img', { class: 'sq-render', src: opt.render, alt: '' }) : null,
-          h('div', { class: 'sq-name' }, opt.name),
-          h('div', { class: 'sq-meta' },
-            h('span', { class: 'sq-price' }, blind ? '$?' : money(opt.price)),
-            h('span', { class: 'sq-tier' }, blind ? '?' : opt.tier)),
-        );
-        cardEls.set(opt, el);
-        return el;
-      })),
-    ));
-    const hint = h('div', { class: 'sq-hint' }, `Pick one per row · ${money(budget)} total`);
+    const hint = h('div', { class: 'sq-hint' });
+    const slots = grid.map((row) => h('div', { class: 'sq-slot' }, h('small', {}, row.label), h('b', {}, '—')));
+    const rowHead = h('div', { class: 'sq-row-head' });
+    const board = h('div', { class: 'sq-board' });
     show(frame('sq-draft',
       h('div', { class: 'sq-head' },
         h('div', { class: 'sq-title' }, h('span', {}, '$15 SQUAD'), h('small', {}, 'SURVIVE')),
         h('div', { class: 'sq-budget' }, budgetEl, h('small', {}, 'LEFT')),
       ),
-      h('div', { class: 'sq-grid' }, rows),
+      h('div', { class: 'sq-slots' }, slots),
+      rowHead,
+      board,
       hint,
       toast,
     ));
-    refreshLocks();
-    keyHandler = (e) => { if (e.key === 'Escape') exit(); };
+    showRow();
+    keyHandler = (e) => {
+      if (e.key === 'Escape') return exit();
+      const n = Number(e.key);
+      const row = grid[current];
+      if (row && n >= 1 && n <= row.options.length) pick(row, row.options[n - 1], board.children[n - 1]);
+    };
 
-    function refreshLocks() {
-      budgetEl.textContent = money(left());
-      budgetEl.parentElement.classList.toggle('low', left() <= 3);
-      for (const row of grid) {
-        for (const opt of row.options) {
-          const el = cardEls.get(opt);
-          const taken = picks[row.role];
-          el.classList.toggle('picked', taken === opt);
-          el.classList.toggle('out', Boolean(taken) && taken !== opt);
-          // Normal mode shows which picks the budget blocks; Blind keeps it hidden.
-          el.classList.toggle('locked', !taken && !blind && opt.price > maxFor(row.role));
-        }
-      }
-      const n = Object.keys(picks).length;
-      hint.textContent = n < grid.length ? `Pick one per row · ${grid.length - n} to go` : 'Squad locked in';
+    function showRow() {
+      const row = grid[current];
+      busy = false;
+      rowHead.replaceChildren(
+        h('small', {}, `PICK ${current + 1} OF ${grid.length}`),
+        h('b', {}, row.label),
+      );
+      board.replaceChildren(...row.options.map((opt, i) => {
+        const el = h('button', { class: `sq-card tier-${opt.tier} ${blind ? 'blind' : ''}`, style: `animation-delay:${i * 60}ms`, onclick: () => pick(row, opt, el) },
+          h('div', { class: 'sq-pic' },
+            opt.image
+              ? h('img', { src: opt.image, alt: '', loading: 'eager', onerror: (e) => e.target.replaceWith(initials(opt.name)) })
+              : initials(opt.name)),
+          h('div', { class: 'sq-name' }, opt.name),
+          h('div', { class: 'sq-meta' },
+            h('span', { class: 'sq-price' }, blind ? '$?' : money(opt.price)),
+            h('span', { class: 'sq-tier' }, blind ? '?' : opt.tier)),
+        );
+        // Normal mode shows which picks the budget blocks; Blind keeps it hidden.
+        if (!blind && opt.price > maxFor(row.role)) el.classList.add('locked');
+        return el;
+      }));
+      slots.forEach((s, i) => s.classList.toggle('current', i === current));
+      refresh();
     }
 
-    function pick(row, opt) {
-      if (picks[row.role] || Object.keys(picks).length === grid.length) return;
-      const el = cardEls.get(opt);
+    function refresh() {
+      budgetEl.textContent = money(left());
+      budgetEl.parentElement.classList.toggle('low', left() <= 3);
+      const n = Object.keys(picks).length;
+      hint.textContent = n < grid.length ? `Tap a card · ${grid.length - n} to go` : 'Squad locked in';
+    }
+
+    function pick(row, opt, el) {
+      if (busy || picks[row.role]) return;
       if (opt.price > maxFor(row.role)) {
         // Over budget (or it would leave too little for the other rows).
         el.classList.remove('shake');
@@ -182,6 +197,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         sfx.wrong();
         return;
       }
+      busy = true;
       picks[row.role] = opt;
       if (blind) {
         // Locked in: now reveal what it cost.
@@ -189,9 +205,22 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         el.querySelector('.sq-tier').textContent = opt.tier;
         el.classList.add('revealed');
       }
+      el.classList.add('picked');
+      for (const other of board.children) if (other !== el) other.classList.add('out');
+      const slot = slots[current];
+      slot.className = `sq-slot filled tier-${opt.tier}`;
+      slot.replaceChildren(
+        h('small', {}, row.label),
+        h('b', {}, opt.name),
+        h('span', {}, `${money(opt.price)} · ${opt.tier}`),
+      );
       sfx.choose();
-      refreshLocks();
-      if (Object.keys(picks).length === grid.length) later(() => intro(grid.map((r) => picks[r.role])), 900);
+      refresh();
+      if (Object.keys(picks).length === grid.length) {
+        later(() => intro(grid.map((r) => picks[r.role])), 1000);
+      } else {
+        later(() => { current += 1; showRow(); }, blind ? 1000 : 650);
+      }
     }
 
     function say(text) {
@@ -200,6 +229,11 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
       clearTimeout(toast.t);
       toast.t = setTimeout(() => toast.classList.remove('show'), 1300);
     }
+  }
+
+  function initials(name) {
+    const letters = name.replace(/[^A-Za-z0-9 -]/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+    return h('div', { class: 'sq-initials' }, letters || '?');
   }
 
   // --- 2. scenario intro -------------------------------------------------------------------

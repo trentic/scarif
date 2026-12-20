@@ -2,6 +2,7 @@
   "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png).",
   "budget": 15,
   "defaultTier": "C",
+  "useArchiveImages": true,
   "tiers": {
     "S": {
       "price": 5,
