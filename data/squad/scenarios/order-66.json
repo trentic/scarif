@@ -1,0 +1,129 @@
+{
+  "title": "Survive Order 66",
+  "intro": "A hologram flickers on every helmet: \"Execute Order 66.\" The clones around you raise their rifles.",
+  "era": "clone-wars",
+  "exclude": [
+    "darth-sidious",
+    "darth-vader",
+    "anakin-skywalker"
+  ],
+  "winAt": 2,
+  "rounds": [
+    {
+      "text": "Your own troopers turn their rifles on you.",
+      "choices": [
+        {
+          "label": "Deflect and run",
+          "role": "leader",
+          "odds": 40,
+          "win": "{name} sends the bolts straight back and breaks through.",
+          "lose": "{name} is cut down in the crossfire.",
+          "recap": {
+            "win": "Your {price} {name} deflected a whole platoon and ran.",
+            "lose": "Your {price} {name} deflected bolts for {seconds} seconds."
+          }
+        },
+        {
+          "label": "Talk the gunner down",
+          "role": "gunner",
+          "odds": 35,
+          "win": "{name} fights the chip and lowers the rifle.",
+          "lose": "{name} follows the order. Good soldiers do.",
+          "recap": {
+            "win": "Your {price} {name} refused Order 66.",
+            "lose": "Your {price} {name} followed Order 66 after {seconds} seconds of doubt."
+          }
+        },
+        {
+          "label": "Jam the broadcast",
+          "role": "droid",
+          "odds": 50,
+          "win": "{name} cuts the signal before the next squad hears it.",
+          "lose": "{name} is shot off the comm relay.",
+          "recap": {
+            "win": "Your {price} {name} jammed Order 66 for the whole sector.",
+            "lose": "Your {price} {name} jammed Order 66 for {seconds} seconds."
+          }
+        }
+      ]
+    },
+    {
+      "text": "The Temple is burning. You need a way off Coruscant.",
+      "choices": [
+        {
+          "label": "Find a smuggler",
+          "role": "hunter",
+          "odds": 50,
+          "win": "{name} knows a freighter captain who asks no questions.",
+          "lose": "{name} sells your location to the Empire.",
+          "recap": {
+            "win": "Your {price} {name} got you a ride off Coruscant.",
+            "lose": "Your {price} {name} sold you out for the bounty."
+          }
+        },
+        {
+          "label": "Steal a gunship",
+          "role": "pilot",
+          "odds": 45,
+          "win": "{name} lifts a gunship straight off the landing platform.",
+          "lose": "{name} is shot down over the Senate district.",
+          "recap": {
+            "win": "Your {price} {name} stole a Republic gunship mid-purge.",
+            "lose": "Your {price} {name} flew for {seconds} seconds before the AA guns found them."
+          }
+        },
+        {
+          "label": "Hide in the undercity",
+          "role": "leader",
+          "odds": 40,
+          "win": "{name} leads the squad down into the dark levels.",
+          "lose": "{name} is spotted by a clone patrol.",
+          "recap": {
+            "win": "Your {price} {name} vanished into the undercity.",
+            "lose": "Your {price} {name} hid for {seconds} seconds."
+          }
+        }
+      ]
+    },
+    {
+      "text": "The 501st is sealing the hangar. One shot at getting out.",
+      "choices": [
+        {
+          "label": "Punch it",
+          "role": "pilot",
+          "odds": 45,
+          "win": "{name} threads the closing doors and hits the sky.",
+          "lose": "{name} clips the hangar door.",
+          "recap": {
+            "win": "Your {price} {name} cleared the hangar doors by {seconds} metres.",
+            "lose": "Your {price} {name} didn't make the doors."
+          }
+        },
+        {
+          "label": "Hold the hangar",
+          "role": "gunner",
+          "odds": 35,
+          "win": "{name} keeps the 501st pinned while you board.",
+          "lose": "{name} is overrun by the 501st.",
+          "recap": {
+            "win": "Your {price} {name} held off the 501st alone.",
+            "lose": "Your {price} {name} held off the 501st for {seconds} seconds."
+          }
+        },
+        {
+          "label": "Fake the recall beacon",
+          "role": "droid",
+          "odds": 45,
+          "win": "{name} tells every Jedi to stay away, and the troopers buy it.",
+          "lose": "{name} is caught in the beacon room.",
+          "recap": {
+            "win": "Your {price} {name} rewired the Temple beacon and saved who knows how many Jedi.",
+            "lose": "Your {price} {name} was caught rewiring the Temple beacon."
+          }
+        }
+      ]
+    }
+  ],
+  "survived": "You make it off Coruscant. The Jedi Order doesn't.",
+  "wiped": "Another squad lost to Order 66. The Empire is born."
+}

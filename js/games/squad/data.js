@@ -25,6 +25,18 @@ export function setLocalTiers(map) {
   } catch {}
 }
 
+// Just the scenario titles, for the lobby's picker: [{ file, title, era }].
+let scenarioList = null;
+export function loadScenarioList() {
+  scenarioList ||= getJson('data/squad/scenarios/index.json')
+    .then((index) => Promise.all(index.scenarios.map((file) => getJson(`data/squad/scenarios/${file}`)
+      .then((s) => (validScenario(s) ? { file, title: s.title, era: s.era } : null))
+      .catch(() => null))))
+    .then((list) => list.filter(Boolean))
+    .catch(() => { scenarioList = null; return []; });
+  return scenarioList;
+}
+
 export async function loadSquadData() {
   const [archive, config, index] = await Promise.all([
     loadArchive('characters'),
@@ -52,6 +64,12 @@ export function tierOf(config, id, local = localTiers()) {
 export const priceOf = (config, tier) => config.tiers[tier]?.price ?? 1;
 export const bonusOf = (config, tier) => config.tiers[tier]?.bonus ?? 0;
 
+// Lore-accurate mode. A scenario's `era` (a string or a list) names the eras
+// from tiers.json it is set in; a character fits if any of its `eras` match.
+export const scenarioEras = (scenario) => [].concat(scenario?.era || []).filter(Boolean);
+export const inEra = (config, id, eras) => (config.entries?.[id]?.eras || []).some((e) => eras.includes(e));
+export const eraLabel = (config, eras) => eras.map((e) => config.eras?.[e] || e).join(' / ');
+
 function eligible(role, c) {
   if (role.exclude?.includes(c.id)) return false;
   return role.groups?.includes(c.side) || role.include?.includes(c.id);
@@ -62,10 +80,11 @@ function eligible(role, c) {
 // a character only appears once in the grid. If a role has nobody at some
 // tier, anyone canon at that tier fills the gap.
 // `exclude`: character ids that can't be drafted (e.g. the scenario's villain).
-export function buildGrid(data, rng, blind, exclude = []) {
+// `eras`: lore-accurate mode, only characters tagged with one of these eras.
+export function buildGrid(data, rng, blind, exclude = [], eras = null) {
   const { config, characters } = data;
   const local = localTiers();
-  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id));
+  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id) && (!eras || inEra(config, c.id, eras)));
   const roles = ROW_ORDER.filter((r) => config.roles[r]);
   const pools = Object.fromEntries(roles.map((r) => [r, canon.filter((c) => eligible(config.roles[r], c))]));
   const used = new Set();

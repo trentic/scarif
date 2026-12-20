@@ -1,5 +1,6 @@
 {
   "scenarios": [
+    "order-66.json",
     "vader-boards.json"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "title": "Vader boards your ship",
   "intro": "A boarding tube clamps onto the hull. Through the smoke: a black helmet, and that breathing.",
+  "era": "empire",
   "exclude": [
     "darth-vader"
   ],

@@ -158,6 +158,8 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 
 - **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically.
 - **Draft, one row per screen:** Leader → Pilot → Gunner → Bounty Hunter → Droid, five big picture cards each (keys 1–5 also pick). The squad slots at the top fill in as you go. Cards show the archive picture, or your own `render` if you set one; set `"useArchiveImages": false` in `tiers.json` to show only renders (initials otherwise).
+- **Scenario (lobby):** *Random*, or pick one to record it on purpose.
+- **Characters (lobby):** *Any era* drafts anyone canon. *📜 Lore accurate* drafts only characters from the scenario's era (Clone Wars for Order 66, Empire for Vader). If a row has nobody in that era at some price, it borrows an in-era character from another group at that price.
 - **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
 - **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
 
@@ -175,29 +177,31 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 - Edit `tiers` to retune the price and bonus of each tier. `emptySeatPenalty` is subtracted when the squad member a choice needs has died.
 - `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
 - New characters that are not listed get `defaultTier` (C).
+- `eras` on an entry lists the eras it belongs to, e.g. `"rex": { "tier": "S", "eras": ["clone-wars", "empire"] }`. Era names are the keys of the top-level `eras` (`old`, `republic`, `clone-wars`, `empire`, `new-republic`, `first-order`). Characters with no `eras` are left out of lore-accurate drafts. New imports have none until you add them.
 - `roles` controls which archive groups fill each row. The Pilot row uses an `include` list of ids; add pilots there.
 - **Admin panel:** on the game screen, press **~** (or **`**) to search characters and set their tier. Changes apply at once in your browser. **Save to site** commits them to `tiers.json` using the debug password. You can also download the file instead.
 
 ### Adding a scenario
 
-Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt by the pre-commit hook or `npm run stamp`. If you add the file through GitHub's web editor, also add its filename to `index.json`. Each run picks a random scenario.
+Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt by the pre-commit hook or `npm run stamp`. If you add the file through GitHub's web editor, also add its filename to `index.json`. It appears in the lobby's scenario picker, and *Random* can pick it.
 
 ```json
 {
-  "title": "Survive Order 66",
-  "intro": "The clones turn. Execute Order 66.",
-  "exclude": ["palpatine"],
+  "title": "Escape the Death Star",
+  "era": "empire",
+  "intro": "The tractor beam has you. The Death Star's hangar doors close behind your ship.",
+  "exclude": ["darth-vader"],
   "winAt": 2,
-  "survived": "You slipped off Coruscant.",
-  "wiped": "The Republic is no more. Neither is your squad.",
+  "survived": "You blast clear of the Death Star.",
+  "wiped": "Your squad never leaves the battle station.",
   "rounds": [
     {
-      "text": "Your own troopers raise their rifles.",
+      "text": "Stormtroopers are sweeping the hangar.",
       "choices": [
         { "label": "Deflect and run", "role": "leader", "odds": 40,
           "win": "{name} cuts a path out.", "lose": "{name} is cut down.",
           "recap": { "win": "Your {price} {name} cut a path out", "lose": "Your {price} {name} lasted {seconds} seconds" } },
-        { "label": "Hack the inhibitor chips", "role": "droid", "odds": 35, "win": "...", "lose": "...", "recap": "..." },
+        { "label": "Plug into the network", "role": "droid", "odds": 45, "win": "...", "lose": "...", "recap": "..." },
         { "label": "Pay a smuggler", "role": "hunter", "odds": 50, "win": "...", "lose": "...", "recap": "..." }
       ]
     }
@@ -208,9 +212,10 @@ Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt
 - Use exactly 3 rounds with 3 choices each.
 - `role` is one of `leader`, `pilot`, `gunner`, `hunter`, `droid`. That squad member's tier bonus is added to `odds`. If the roll succeeds, the member lives; if it fails, the member dies.
 - `winAt` is the number of rounds you must win to survive.
+- `era` (one era name or a list) sets which characters *Lore accurate* mode drafts.
 - `exclude` keeps characters out of the draft for that scenario, e.g. Vader in "Vader boards your ship".
 - Text placeholders: `{name}` in `win`/`lose`, plus `{price}` and `{seconds}` in `recap`. `recap` can be a single string or `{ "win", "lose" }`.
-- The shipped example is [`data/squad/scenarios/vader-boards.json`](data/squad/scenarios/vader-boards.json).
+- Shipped scenarios: [`vader-boards.json`](data/squad/scenarios/vader-boards.json) and [`order-66.json`](data/squad/scenarios/order-66.json).
 
 ## Screen formats (Shorts vs long-form)
 

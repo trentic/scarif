@@ -17,11 +17,13 @@ import { showScreen } from '../../engine.js';
 import { sfx } from '../../sfx.js';
 import { h, iconButton, wait } from '../../ui.js';
 import { installAdmin } from './admin.js';
-import { buildGrid, dieFor, loadSquadData, oddsFor } from './data.js';
+import { buildGrid, dieFor, eraLabel, loadScenarioList, loadSquadData, oddsFor, scenarioEras } from './data.js';
 import { cleanSeed, makeRng, randomSeed } from './rng.js';
 
 const MODE_KEY = 'scarif.squad.mode';
 const SEED_KEY = 'scarif.squad.seed';
+const SCEN_KEY = 'scarif.squad.scenario'; // scenario file, or '' for random
+const LORE_KEY = 'scarif.squad.lore'; // 'on' = lore-accurate draft
 const store = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -33,7 +35,21 @@ installAdmin(); // press ~ on this game's screens
 
 // --- lobby -----------------------------------------------------------------------------------
 
+let lobbyScenarios = null; // [{ file, title, era }] once loaded
+
 export function lobby({ refresh }) {
+  if (!lobbyScenarios) loadScenarioList().then((list) => { lobbyScenarios = list; refresh(); });
+  const list = lobbyScenarios || [];
+  const scenFile = list.some((s) => s.file === store.get(SCEN_KEY)) ? store.get(SCEN_KEY) : '';
+  const scen = list.find((s) => s.file === scenFile);
+  const lore = store.get(LORE_KEY) === 'on';
+  const pickBtn = (key, value, current, label) => h('button', {
+    'aria-pressed': String(value === current),
+    onclick: () => { store.set(key, value); refresh(); },
+  }, label);
+  const eraNote = !lore ? 'Anyone canon can be drafted, from any era.'
+    : scen ? (scen.era ? `Only characters from the ${scen.era.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} era.` : 'This scenario has no era set, so anyone canon can be drafted.')
+      : "Only characters from the era of whichever scenario comes up.";
   const mode = store.get(MODE_KEY) === 'blind' ? 'blind' : 'normal';
   const seed = cleanSeed(store.get(SEED_KEY));
   const seg = (id, label) => h('button', {
@@ -48,6 +64,13 @@ export function lobby({ refresh }) {
   return {
     ready: true,
     extra: h('div', { class: 'hl-choose sq-lobby' },
+      h('div', { class: 'title' }, 'Scenario'),
+      h('div', { class: 'seg sq-scen-pick' },
+        pickBtn(SCEN_KEY, '', scenFile, '🎲 Random'),
+        list.map((s) => pickBtn(SCEN_KEY, s.file, scenFile, s.title))),
+      h('div', { class: 'title' }, 'Characters'),
+      h('div', { class: 'seg' }, pickBtn(LORE_KEY, '', lore ? 'on' : '', '🌌 Any era'), pickBtn(LORE_KEY, 'on', lore ? 'on' : '', '📜 Lore accurate')),
+      h('div', { class: 'sq-lobby-hint' }, eraNote),
       h('div', { class: 'title' }, 'Draft'),
       h('div', { class: 'seg' }, seg('normal', '💲 Normal'), seg('blind', '🙈 Blind')),
       h('div', { class: 'title' }, 'Seed'),
@@ -55,7 +78,7 @@ export function lobby({ refresh }) {
         seed ? h('button', { class: 'btn ghost sq-seed-clear', onclick: () => { store.set(SEED_KEY, ''); refresh(); } }, 'Random') : null),
       h('div', { class: 'sq-lobby-hint' }, seed ? 'Same seed + same picks = the same run, for re-takes.' : 'Leave empty for a new run every time. Type one to repeat a run.'),
     ),
-    facts: `${mode === 'blind' ? 'Blind draft' : 'Normal draft'} · $15 budget · 3 play calls${seed ? ` · seed ${seed}` : ''}`,
+    facts: `${scen ? scen.title : 'Random scenario'} · ${lore ? 'lore accurate' : 'any era'} · ${mode === 'blind' ? 'blind draft' : 'normal draft'}${seed ? ` · seed ${seed}` : ''}`,
   };
 }
 
@@ -74,6 +97,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   const replay = () => { stop(); onReplay(); };
 
   const blind = store.get(MODE_KEY) === 'blind';
+  const lore = store.get(LORE_KEY) === 'on';
   const seed = cleanSeed(store.get(SEED_KEY)) || randomSeed();
   const rng = makeRng(seed);
 
@@ -81,7 +105,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   // and (with the safe-zone overlay on) the face-cam area.
   const frame = (cls, ...children) => h('div', { class: `screen sq-screen ${cls}` },
     h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
-    h('div', { class: 'sq-seed-tag' }, `${blind ? '🙈 BLIND · ' : ''}SEED ${seed}`),
+    h('div', { class: 'sq-seed-tag' }, `${blind ? '🙈 BLIND · ' : ''}${lore ? '📜 LORE · ' : ''}SEED ${seed}`),
     ...children,
     h('div', { class: 'sq-credit' }, 'Character names: Wookieepedia (CC BY-SA)'),
     settings.safeZones ? h('div', { class: 'sq-facecam' }, 'FACE CAM') : null,
@@ -102,11 +126,14 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     return;
   }
   // The scenario is picked first, so its villain can be kept out of the draft.
-  const scenario = rng.pick(data.scenarios);
-  const grid = buildGrid(data, rng, blind, scenario.exclude || []);
+  // (The random pick always runs, so a seed draws the same grid either way.)
+  const randomScenario = rng.pick(data.scenarios);
+  const scenario = data.scenarios.find((s) => s.file === store.get(SCEN_KEY)) || randomScenario;
+  const eras = lore ? scenarioEras(scenario) : [];
+  const grid = buildGrid(data, rng, blind, scenario.exclude || [], eras.length ? eras : null);
   const short = grid.find((row) => row.options.length < 5);
   if (short) {
-    show(frame('sq-loading', h('div', { class: 'sq-center-msg' }, `Not enough canon characters for the ${short.label} row.`)));
+    show(frame('sq-loading', h('div', { class: 'sq-center-msg' }, `Not enough ${eras.length ? 'lore-accurate' : 'canon'} characters for the ${short.label} row. Tag more with this era in data/squad/tiers.json.`)));
     return;
   }
   // Warm the picture cache so each row appears complete.
@@ -245,6 +272,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     show(frame('sq-intro',
       h('div', { class: 'sq-intro-card', onclick: go },
         h('div', { class: 'sq-kicker' }, '⚠ INCOMING'),
+        scenarioEras(scenario).length ? h('div', { class: 'sq-scen-era' }, `${eraLabel(data.config, scenarioEras(scenario))} era`) : null,
         h('div', { class: 'sq-scen-title' }, scenario.title),
         h('div', { class: 'sq-scen-text' }, scenario.intro),
       ),

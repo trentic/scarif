@@ -142,6 +142,7 @@
 .sq-kicker { font-family: var(--font-display); font-size: 40px; letter-spacing: 0.4em; color: var(--red); animation: sq-blink 0.8s steps(2) infinite; }
 @keyframes sq-blink { 50% { opacity: 0.35; } }
 .sq-scen-title { font-family: var(--font-display); font-size: 96px; font-weight: 900; line-height: 1.02; text-transform: uppercase; }
+.sq-scen-era { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 .sq-scen-text { font-size: 44px; color: #d6dde8; line-height: 1.25; }
 
 /* --- rounds ------------------------------------------------------------------------------ */
@@ -210,9 +211,13 @@
   font-family: var(--font-display); font-size: 40px; letter-spacing: 0.2em; text-align: center; text-transform: uppercase;
 }
 .sq-seed-clear { min-height: 80px; font-size: 30px; padding: 0 26px; }
+.sq-scen-pick { max-width: 900px; margin: 0 auto; }
 .sq-lobby-hint { margin-top: 12px; font-size: 26px; color: var(--dim); }
-.lobby:has(.sq-lobby) .glyph { width: 220px; height: 220px; font-size: 110px; margin-top: 40px; }
-.lobby:has(.sq-lobby) h1 { margin-top: 50px; }
+.lobby:has(.sq-lobby) .glyph { width: 150px; height: 150px; font-size: 76px; margin-top: 0; }
+.lobby:has(.sq-lobby) h1 { margin-top: 20px; }
+.lobby:has(.sq-lobby) .tagline { display: none; }
+.sq-lobby .seg button { min-height: 76px; padding: 0 26px; font-size: 30px; }
+.sq-lobby .title { margin-top: 10px; }
 
 /* --- 4:3: show the portrait game scaled down in the middle -------------------------------- */
 .layout-43 .sq-screen { width: 1080px; height: 1920px; left: 416px; top: 0; right: auto; bottom: auto; scale: 0.5625; transform-origin: 0 0; }

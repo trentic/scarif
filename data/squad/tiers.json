@@ -1,8 +1,9 @@
 {
-  "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png).",
+  "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png). Lore-accurate mode: each entry's 'eras' lists the eras it belongs to (keys of 'eras'); a scenario's 'era' picks who can be drafted. Entries with no eras are left out of lore-accurate drafts.",
   "budget": 15,
   "defaultTier": "C",
   "useArchiveImages": true,
+  "emptySeatPenalty": 25,
   "tiers": {
     "S": {
       "price": 5,
@@ -30,7 +31,14 @@
       "label": "Rookie"
     }
   },
-  "emptySeatPenalty": 25,
+  "eras": {
+    "old": "Old Republic / High Republic",
+    "republic": "Republic (Phantom Menace years)",
+    "clone-wars": "Clone Wars",
+    "empire": "Galactic Empire",
+    "new-republic": "New Republic",
+    "first-order": "First Order"
+  },
   "roles": {
     "leader": {
       "label": "Leader",
@@ -97,451 +105,939 @@
   },
   "entries": {
     "1-jac": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
     },
     "aayla-secura": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "ahsoka-tano": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire",
+        "new-republic"
+      ]
     },
     "amanaman": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "anakin-skywalker": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "aq-series-battle-droid": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "asajj-ventress": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "auromae-iselo": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "aurra-sing": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "beedo": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
     },
     "big-mouth": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "blackout": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "bly": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "boba-fett": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire",
+        "new-republic"
+      ]
     },
     "boil": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "boost": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "bossk": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "brander-lawson": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
     },
     "cad-bane": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire",
+        "new-republic"
+      ]
     },
     "cal-kestis": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "cassilyda-cryar": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "cato-parasitti": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "cere-junda": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "chanath-cha": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
     },
     "chio-fain": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "chopper": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "clone-99": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "colt": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "comet": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "corvax-sentinel": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "count-dooku": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "crys": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "cut-lawquane": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "cutup": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "darth-bane": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "old"
+      ]
     },
     "darth-caldoth": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "darth-maul": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire"
+      ]
     },
     "darth-momin": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "old"
+      ]
     },
     "darth-noctyss": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "darth-plagueis": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic"
+      ]
     },
     "darth-shaa": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "darth-sidious": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire",
+        "first-order"
+      ]
     },
     "darth-vader": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire"
+      ]
     },
     "darth-zannah": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "old"
+      ]
     },
     "davijaan": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "denal": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "dogma": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "droid-laser-turret": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "droid-starfighter": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "droid-tank": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "droideka": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "durge": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "e-xd-series-infiltrator-droid": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
     },
     "echo": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "embo": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "exar-kun": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "exim-panshard": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "ezra-bridger": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "fennec-shand": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "fives": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "fox": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "general-grievous": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "gol": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "greedo": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "greer": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "gregor": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "grogu": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars",
+        "new-republic"
+      ]
     },
     "h-tar": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "old"
+      ]
     },
     "hammer": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "hardcase": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "havoc": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "hawk": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "hawkeye": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "heater": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "hevy": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "ig-100-magnaguard": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "ig-lancer-droid": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "imara-vex": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "j-quille": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "empire"
+      ]
     },
     "jango-fett": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "jas-emari": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
     },
     "jek": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "jesse": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "kanan-jarrus": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "kendoh-voss": {
       "tier": "B"
     },
     "ketsu-onyo": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire"
+      ]
     },
     "ki-adi-mundi": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "kit-fisto": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "kix": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "krrsantan": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "kylo-ren": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "first-order"
+      ]
     },
     "lr-57-combat-retail-droid": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "luke-skywalker": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire",
+        "new-republic",
+        "first-order"
+      ]
     },
     "luminara-unduli": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "mace-windu": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "mayze-vice": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
     },
     "mercurial-swift": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "mixer": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "naga-sadow": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "nax": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "neimoidian-battle-droid": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "neyo": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "obi-wan-kenobi": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire"
+      ]
     },
     "phobos": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "old"
+      ]
     },
     "plo-koon": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "republic",
+        "clone-wars"
+      ]
     },
     "qui-gon-jinn": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "republic"
+      ]
     },
     "quinlan-vos": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "rako-hardeen": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "raxus-droid": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "rex": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "rey": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "first-order"
+      ]
     },
     "ridge": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "rum-sleg": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "republic"
+      ]
     },
     "rys": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "sabine-wren": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire",
+        "new-republic"
+      ]
     },
     "samson": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "sana-starros": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire"
+      ]
     },
     "sarco-plank": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "first-order"
+      ]
     },
     "savage-opress": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "scorch": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "scorpenek-annihilator-droid": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "second-sister": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "empire"
+      ]
     },
     "seripas": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "shaak-ti": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "shahan-alama": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "sister": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "snoke": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "first-order"
+      ]
     },
     "sp-113": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "sterling": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "sugi": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "sy-snootles": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "tam-posla": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "empire"
+      ]
     },
     "the-grand-inquisitor": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars",
+        "empire"
+      ]
     },
     "the-stranger": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "old"
+      ]
     },
     "thire": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "thorn": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "toro-calican": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "new-republic"
+      ]
     },
     "trick": {
-      "tier": "B"
+      "tier": "B",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "tup": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "umbra": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "vanzell-mar-klar": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "empire"
+      ]
     },
     "vivert-stag": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "vukorah": {
       "tier": "C"
     },
     "warthog": {
-      "tier": "D"
+      "tier": "D",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "waxer": {
-      "tier": "C"
+      "tier": "C",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "wildfire": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "wooley": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "clone-wars"
+      ]
     },
     "yoda": {
-      "tier": "S"
+      "tier": "S",
+      "eras": [
+        "republic",
+        "clone-wars",
+        "empire"
+      ]
     },
     "zam-wesell": {
-      "tier": "A"
+      "tier": "A",
+      "eras": [
+        "republic"
+      ]
     }
   }
 }
