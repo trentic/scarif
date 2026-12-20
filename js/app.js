@@ -23,6 +23,7 @@ const modules = {
   character: () => import('./games/character.js'),
   wordle: () => import('./games/wordle.js'),
   squad: () => import('./games/squad/index.js'),
+  blindrank: () => import('./games/blindrank.js'),
 };
 
 let stopCurrent = () => {};

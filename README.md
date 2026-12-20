@@ -152,6 +152,15 @@ Each game gets only the archive entries that meet its `requires`. The hub shows 
 
 The shared engine (`js/engine.js`) already handles the countdown, answers, timer, scoring, streaks and results screen.
 
+## Blind Rank
+
+Five characters appear one at a time. Tap a slot (or press 1–5) to lock each one in at #1–#5 before you see who's next — no take-backs; a filled slot just shakes. A run takes about 20–30 seconds.
+
+- **Rank by:** 💪 Strongest (the archive's fight strength), ⭐ Most popular (fan popularity), or 🎤 Your call (no answer key — the ending just shows your ranking).
+- **Who:** anyone, icons only, or one group (Jedi, Sith, Hunters, Clones, Droids, Pilots). Picks lean towards popular characters.
+- **Ending:** for Strongest / Most popular it shows how many you got exactly right, the archive's real place for each one, and your "biggest regret" (the furthest-off pick).
+- **Seed:** type a seed in the lobby to get the same five in the same order again (for a re-take).
+
 ## $15 Squad: Survive
 
 Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), then survive 3 rounds of an attack. Each round you choose one of 3 calls, and a d100 roll decides it. A full run takes about 30 seconds and fits the 9:16 frame. The bottom-right corner is left clear for a face cam.

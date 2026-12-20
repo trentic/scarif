@@ -1,0 +1,70 @@
+/* Blind Rank. A fixed 1080×1920 portrait layout (stage pixels); the
+   bottom-right corner (x ≥ 640, y ≥ 1440) stays empty for a face cam. */
+
+.br-screen { padding: 0; display: block; }
+.br-screen > * { position: absolute; }
+.br-screen > .corner.left { left: 40px; top: 40px; }
+.br-seed { left: 40px; bottom: 120px; font-size: 26px; letter-spacing: 0.18em; color: var(--dim); font-family: var(--font-display); }
+.br-credit { left: 40px; bottom: 74px; font-size: 22px; color: var(--dim); }
+
+.br-head { left: 170px; right: 40px; top: 40px; height: 130px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.br-title { font-family: var(--font-display); font-size: 58px; font-weight: 900; letter-spacing: 0.04em; color: var(--cyan, #2de2ff); line-height: 1; }
+.br-by { text-align: right; }
+.br-by small { display: block; font-size: 24px; letter-spacing: 0.3em; color: var(--muted); }
+.br-by b { display: block; font-family: var(--font-display); font-size: 46px; color: var(--gold); line-height: 1.1; }
+
+/* the character to place */
+.br-card { left: 120px; right: 120px; top: 196px; height: 680px; }
+.br-card-in {
+  height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 16px;
+  border-radius: 34px; border: 4px solid var(--cyan, #2de2ff);
+  background: rgba(10, 18, 28, 0.92); box-shadow: 0 0 80px -20px rgba(45, 226, 255, 0.6);
+  animation: br-in 0.32s cubic-bezier(.2, 1.3, .4, 1);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.br-card-in.gone { transform: translateY(260px) scale(0.5); opacity: 0; }
+@keyframes br-in { from { transform: scale(1.2); opacity: 0; } }
+.br-pic { flex: 1; min-height: 0; border-radius: 22px; overflow: hidden; background: rgba(0, 0, 0, 0.4); }
+.br-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.br-name { flex: none; text-align: center; font-family: var(--font-display); font-size: 62px; font-weight: 900; line-height: 1.05; text-transform: uppercase; }
+
+/* slots 1-5 */
+.br-slots { left: 30px; right: 30px; top: 900px; display: grid; gap: 12px; }
+.br-slot, .br-row {
+  height: 92px; display: grid; grid-template-columns: 84px 84px 1fr auto; align-items: center; gap: 18px; padding: 0 22px 0 8px;
+  border-radius: 22px; border: 3px dashed var(--line-2); background: rgba(14, 20, 29, 0.8); color: var(--text); text-align: left;
+}
+.br-slot { cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.1s; }
+.br-slot:not(.filled):hover { border-color: var(--gold); }
+.br-slot:active { transform: scale(0.98); }
+.br-slot.filled { border-style: solid; border-color: var(--cyan, #2de2ff); background: rgba(45, 226, 255, 0.08); cursor: default; animation: br-pop 0.3s; }
+.br-slot.shake { animation: br-shake 0.35s; }
+@keyframes br-pop { 50% { transform: scale(1.04); } }
+@keyframes br-shake { 25%, 75% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.br-num { font-family: var(--font-display); font-size: 56px; font-weight: 900; color: var(--gold); text-align: center; }
+.br-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+.br-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.br-slot-name { font-size: 42px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.br-left { left: 40px; top: 1450px; width: 580px; font-size: 36px; color: var(--muted); }
+
+/* results */
+.br-verdict { left: 0; right: 0; top: 200px; text-align: center; font-family: var(--font-display); font-size: 86px; font-weight: 900; color: var(--gold); animation: br-in 0.5s cubic-bezier(.2, 1.3, .4, 1); }
+.br-result.good .br-verdict { color: var(--green); text-shadow: 0 0 70px var(--green-glow); }
+.br-result.bad .br-verdict { color: var(--red); text-shadow: 0 0 70px var(--red-glow); }
+.br-final { left: 30px; right: 130px; top: 330px; display: grid; gap: 16px; }
+.br-row { height: 150px; grid-template-columns: 90px 130px 1fr auto; border-style: solid; animation: br-in 0.35s ease-out backwards; }
+.br-row .br-thumb { width: 124px; height: 124px; border-radius: 18px; }
+.br-row .br-slot-name { font-size: 46px; }
+.br-row.hit { border-color: var(--green); background: rgba(61, 255, 138, 0.08); }
+.br-row.miss { border-color: var(--line-2); }
+.br-theirs { font-family: var(--font-display); font-size: 50px; font-weight: 900; color: var(--muted); }
+.br-row.hit .br-theirs { color: var(--green); }
+.br-note { left: 50px; right: 140px; top: 1180px; font-size: 40px; line-height: 1.25; text-align: center; color: #d6dde8; }
+.br-actions { left: 40px; width: 560px; top: 1330px; }
+.br-replay { width: 100%; min-height: 110px; font-size: 48px; }
+
+/* lobby */
+.br-lobby .hl-choose { margin-bottom: 18px; }
+
+/* 4:3: the portrait game, scaled down in the middle */
+.layout-43 .br-screen { width: 1080px; height: 1920px; left: 416px; top: 0; right: auto; bottom: auto; scale: 0.5625; transform-origin: 0 0; }
