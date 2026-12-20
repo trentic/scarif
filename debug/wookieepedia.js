@@ -70,8 +70,12 @@ export async function findCategories(prefix) {
 // characters have plain titles; "/Legends" is only added when a canon article
 // with the same name exists.
 const LEGENDS = 'Category:Legends articles';
+// …and every Disney canon article under this one. Articles in neither are
+// non-canon material (e.g. Star Wars: Visions).
+const CANON = 'Category:Canon articles';
+const CANON_CATS = `${LEGENDS}|${CANON}`;
 const PAGE_PROPS = {
-  prop: 'pageimages|info|categories', piprop: 'thumbnail', pithumbsize: String(THUMB), pilimit: '50', clcategories: LEGENDS, cllimit: 'max',
+  prop: 'pageimages|info|categories', piprop: 'thumbnail', pithumbsize: String(THUMB), pilimit: '50', clcategories: CANON_CATS, cllimit: 'max',
 };
 
 function toResult(p) {
@@ -81,6 +85,7 @@ function toResult(p) {
     length: p.length || 0,
     image: p.thumbnail?.source || null,
     legends: p.title.endsWith('/Legends') || (p.categories || []).some((c) => c.title === LEGENDS),
+    canon: !p.title.endsWith('/Legends') && (p.categories || []).some((c) => c.title === CANON),
   };
 }
 
@@ -98,7 +103,7 @@ export async function categoryPages(category, { onProgress, max = 10000 } = {}) 
   const title = `Category:${category.replace(/^category:/i, '').trim()}`;
   const { pages } = await queryAll({
     generator: 'categorymembers', gcmtitle: title, gcmnamespace: '0', gcmtype: 'page', gcmlimit: '500',
-    prop: 'info|categories', clcategories: LEGENDS, cllimit: 'max',
+    prop: 'info|categories', clcategories: CANON_CATS, cllimit: 'max',
   }, { max, onPage: onProgress });
   if (!pages.length) {
     const info = await call({ action: 'query', titles: title, prop: 'categoryinfo' });

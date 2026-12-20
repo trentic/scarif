@@ -1,0 +1,106 @@
+// Squad: Survive data: the character archive (data/characters.json, the same
+// Wookieepedia-sourced archive the other character games use, canon only),
+// the tier config (data/squad/tiers.json) and the scenarios
+// (data/squad/scenarios/*.json, listed in index.json).
+import { loadArchive, SITE_ROOT } from '../../archive.js';
+
+export const TIERS = ['S', 'A', 'B', 'C', 'D'];
+export const ROW_ORDER = ['leader', 'pilot', 'gunner', 'hunter', 'droid'];
+const OVERRIDES = 'scarif.squad.tiers.v1'; // admin-panel changes not yet saved to the site
+
+async function getJson(path) {
+  const res = await fetch(new URL(`${path}?v=${Date.now()}`, SITE_ROOT), { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Couldn't load ${path} (${res.status}).`);
+  return res.json();
+}
+
+// Tier changes made in the admin panel on this device: { id: 'A', … }.
+export function localTiers() {
+  try { return JSON.parse(localStorage.getItem(OVERRIDES)) || {}; } catch { return {}; }
+}
+export function setLocalTiers(map) {
+  try {
+    if (Object.keys(map).length) localStorage.setItem(OVERRIDES, JSON.stringify(map));
+    else localStorage.removeItem(OVERRIDES);
+  } catch {}
+}
+
+export async function loadSquadData() {
+  const [archive, config, index] = await Promise.all([
+    loadArchive('characters'),
+    getJson('data/squad/tiers.json'),
+    getJson('data/squad/scenarios/index.json'),
+  ]);
+  const scenarios = (await Promise.all(index.scenarios.map((file) => getJson(`data/squad/scenarios/${file}`)
+    .then((s) => ({ ...s, file }))
+    .catch(() => null)))).filter((s) => s && validScenario(s));
+  return { config, scenarios, characters: archive.entries };
+}
+
+const validScenario = (s) => Array.isArray(s.rounds) && s.rounds.length > 0
+  && s.rounds.every((r) => Array.isArray(r.choices) && r.choices.length > 0);
+
+// Canon only: the archive's `canon` flag comes from Wookieepedia's "Canon
+// articles" category (see debug/wookieepedia.js). Legends and non-canon
+// entries, and ones never checked, are left out.
+export const isCanon = (c) => c.canon === true;
+
+export function tierOf(config, id, local = localTiers()) {
+  const t = local[id] || config.entries?.[id]?.tier || config.defaultTier || 'C';
+  return TIERS.includes(t) ? t : 'C';
+}
+export const priceOf = (config, tier) => config.tiers[tier]?.price ?? 1;
+export const bonusOf = (config, tier) => config.tiers[tier]?.bonus ?? 0;
+
+function eligible(role, c) {
+  if (role.exclude?.includes(c.id)) return false;
+  return role.groups?.includes(c.side) || role.include?.includes(c.id);
+}
+
+// Five rows (one per role), each with exactly one option at every price.
+// Rows with the fewest candidates are filled first so they get first pick;
+// a character only appears once in the grid. If a role has nobody at some
+// tier, anyone canon at that tier fills the gap.
+// `exclude`: character ids that can't be drafted (e.g. the scenario's villain).
+export function buildGrid(data, rng, blind, exclude = []) {
+  const { config, characters } = data;
+  const local = localTiers();
+  const canon = characters.filter((c) => isCanon(c) && !exclude.includes(c.id));
+  const roles = ROW_ORDER.filter((r) => config.roles[r]);
+  const pools = Object.fromEntries(roles.map((r) => [r, canon.filter((c) => eligible(config.roles[r], c))]));
+  const used = new Set();
+  const rows = {};
+  for (const r of [...roles].sort((a, b) => pools[a].length - pools[b].length)) {
+    const options = [];
+    for (const tier of TIERS) {
+      const fits = (c) => !used.has(c.id) && tierOf(config, c.id, local) === tier;
+      const pick = rng.pick(pools[r].filter(fits)) || rng.pick(canon.filter(fits));
+      if (!pick) continue;
+      used.add(pick.id);
+      options.push(card(config, pick, tier, r));
+    }
+    // Normal: cheapest first. Blind: shuffled, so position gives nothing away.
+    rows[r] = blind ? rng.shuffle(options) : options.sort((a, b) => a.price - b.price);
+  }
+  return roles.map((r) => ({ role: r, label: config.roles[r].label, options: rows[r] }));
+}
+
+function card(config, c, tier, role) {
+  return {
+    id: c.id,
+    name: c.name,
+    side: c.side,
+    role,
+    tier,
+    price: priceOf(config, tier),
+    bonus: bonusOf(config, tier),
+    render: config.entries?.[c.id]?.render || null, // your own artwork, optional
+  };
+}
+
+// Odds (0–100) of a play call: the scenario's base odds plus the tier bonus
+// of the squad member in that role; a dead member's seat is a penalty.
+export function oddsFor(config, choice, member) {
+  const odds = member && member.alive ? choice.odds + member.bonus : choice.odds - (config.emptySeatPenalty ?? 25);
+  return Math.max(5, Math.min(95, Math.round(odds)));
+}

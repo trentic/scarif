@@ -1,0 +1,546 @@
+{
+  "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png).",
+  "budget": 15,
+  "defaultTier": "C",
+  "tiers": {
+    "S": {
+      "price": 5,
+      "bonus": 30,
+      "label": "Legend"
+    },
+    "A": {
+      "price": 4,
+      "bonus": 18,
+      "label": "Elite"
+    },
+    "B": {
+      "price": 3,
+      "bonus": 8,
+      "label": "Veteran"
+    },
+    "C": {
+      "price": 2,
+      "bonus": 0,
+      "label": "Regular"
+    },
+    "D": {
+      "price": 1,
+      "bonus": -10,
+      "label": "Rookie"
+    }
+  },
+  "emptySeatPenalty": 25,
+  "roles": {
+    "leader": {
+      "label": "Leader",
+      "groups": [
+        "jedi",
+        "sith"
+      ],
+      "include": [],
+      "exclude": []
+    },
+    "pilot": {
+      "label": "Pilot",
+      "groups": [],
+      "include": [
+        "anakin-skywalker",
+        "luke-skywalker",
+        "darth-vader",
+        "plo-koon",
+        "ahsoka-tano",
+        "obi-wan-kenobi",
+        "kylo-ren",
+        "rey",
+        "ezra-bridger",
+        "darth-maul",
+        "the-grand-inquisitor",
+        "count-dooku",
+        "boba-fett",
+        "jango-fett",
+        "bossk",
+        "cad-bane",
+        "sabine-wren",
+        "sana-starros",
+        "ketsu-onyo",
+        "hawk",
+        "warthog",
+        "droid-starfighter"
+      ],
+      "exclude": []
+    },
+    "gunner": {
+      "label": "Gunner",
+      "groups": [
+        "clone"
+      ],
+      "include": [],
+      "exclude": []
+    },
+    "hunter": {
+      "label": "Bounty Hunter",
+      "groups": [
+        "hunter"
+      ],
+      "include": [],
+      "exclude": []
+    },
+    "droid": {
+      "label": "Droid",
+      "groups": [
+        "droid"
+      ],
+      "include": [],
+      "exclude": []
+    }
+  },
+  "entries": {
+    "1-jac": {
+      "tier": "B"
+    },
+    "aayla-secura": {
+      "tier": "C"
+    },
+    "ahsoka-tano": {
+      "tier": "A"
+    },
+    "amanaman": {
+      "tier": "D"
+    },
+    "anakin-skywalker": {
+      "tier": "S"
+    },
+    "aq-series-battle-droid": {
+      "tier": "A"
+    },
+    "asajj-ventress": {
+      "tier": "B"
+    },
+    "auromae-iselo": {
+      "tier": "D"
+    },
+    "aurra-sing": {
+      "tier": "S"
+    },
+    "beedo": {
+      "tier": "C"
+    },
+    "big-mouth": {
+      "tier": "C"
+    },
+    "blackout": {
+      "tier": "D"
+    },
+    "bly": {
+      "tier": "B"
+    },
+    "boba-fett": {
+      "tier": "S"
+    },
+    "boil": {
+      "tier": "D"
+    },
+    "boost": {
+      "tier": "S"
+    },
+    "bossk": {
+      "tier": "B"
+    },
+    "brander-lawson": {
+      "tier": "A"
+    },
+    "cad-bane": {
+      "tier": "S"
+    },
+    "cal-kestis": {
+      "tier": "A"
+    },
+    "cassilyda-cryar": {
+      "tier": "D"
+    },
+    "cato-parasitti": {
+      "tier": "C"
+    },
+    "cere-junda": {
+      "tier": "B"
+    },
+    "chanath-cha": {
+      "tier": "B"
+    },
+    "chio-fain": {
+      "tier": "D"
+    },
+    "chopper": {
+      "tier": "S"
+    },
+    "clone-99": {
+      "tier": "C"
+    },
+    "colt": {
+      "tier": "D"
+    },
+    "comet": {
+      "tier": "C"
+    },
+    "corvax-sentinel": {
+      "tier": "D"
+    },
+    "count-dooku": {
+      "tier": "A"
+    },
+    "crys": {
+      "tier": "A"
+    },
+    "cut-lawquane": {
+      "tier": "S"
+    },
+    "cutup": {
+      "tier": "D"
+    },
+    "darth-bane": {
+      "tier": "S"
+    },
+    "darth-caldoth": {
+      "tier": "D"
+    },
+    "darth-maul": {
+      "tier": "A"
+    },
+    "darth-momin": {
+      "tier": "C"
+    },
+    "darth-noctyss": {
+      "tier": "D"
+    },
+    "darth-plagueis": {
+      "tier": "S"
+    },
+    "darth-shaa": {
+      "tier": "D"
+    },
+    "darth-sidious": {
+      "tier": "S"
+    },
+    "darth-vader": {
+      "tier": "S"
+    },
+    "darth-zannah": {
+      "tier": "A"
+    },
+    "davijaan": {
+      "tier": "C"
+    },
+    "denal": {
+      "tier": "A"
+    },
+    "dogma": {
+      "tier": "S"
+    },
+    "droid-laser-turret": {
+      "tier": "D"
+    },
+    "droid-starfighter": {
+      "tier": "B"
+    },
+    "droid-tank": {
+      "tier": "C"
+    },
+    "droideka": {
+      "tier": "S"
+    },
+    "durge": {
+      "tier": "A"
+    },
+    "e-xd-series-infiltrator-droid": {
+      "tier": "A"
+    },
+    "echo": {
+      "tier": "S"
+    },
+    "embo": {
+      "tier": "S"
+    },
+    "exar-kun": {
+      "tier": "D"
+    },
+    "exim-panshard": {
+      "tier": "D"
+    },
+    "ezra-bridger": {
+      "tier": "B"
+    },
+    "fennec-shand": {
+      "tier": "S"
+    },
+    "fives": {
+      "tier": "B"
+    },
+    "fox": {
+      "tier": "B"
+    },
+    "general-grievous": {
+      "tier": "C"
+    },
+    "gol": {
+      "tier": "D"
+    },
+    "greedo": {
+      "tier": "A"
+    },
+    "greer": {
+      "tier": "B"
+    },
+    "gregor": {
+      "tier": "B"
+    },
+    "grogu": {
+      "tier": "C"
+    },
+    "h-tar": {
+      "tier": "C"
+    },
+    "hammer": {
+      "tier": "D"
+    },
+    "hardcase": {
+      "tier": "S"
+    },
+    "havoc": {
+      "tier": "D"
+    },
+    "hawk": {
+      "tier": "D"
+    },
+    "hawkeye": {
+      "tier": "A"
+    },
+    "heater": {
+      "tier": "A"
+    },
+    "hevy": {
+      "tier": "B"
+    },
+    "ig-100-magnaguard": {
+      "tier": "S"
+    },
+    "ig-lancer-droid": {
+      "tier": "C"
+    },
+    "imara-vex": {
+      "tier": "A"
+    },
+    "j-quille": {
+      "tier": "B"
+    },
+    "jango-fett": {
+      "tier": "S"
+    },
+    "jas-emari": {
+      "tier": "A"
+    },
+    "jek": {
+      "tier": "C"
+    },
+    "jesse": {
+      "tier": "B"
+    },
+    "kanan-jarrus": {
+      "tier": "C"
+    },
+    "kendoh-voss": {
+      "tier": "B"
+    },
+    "ketsu-onyo": {
+      "tier": "A"
+    },
+    "ki-adi-mundi": {
+      "tier": "C"
+    },
+    "kit-fisto": {
+      "tier": "B"
+    },
+    "kix": {
+      "tier": "A"
+    },
+    "krrsantan": {
+      "tier": "A"
+    },
+    "kylo-ren": {
+      "tier": "A"
+    },
+    "lr-57-combat-retail-droid": {
+      "tier": "B"
+    },
+    "luke-skywalker": {
+      "tier": "S"
+    },
+    "luminara-unduli": {
+      "tier": "C"
+    },
+    "mace-windu": {
+      "tier": "S"
+    },
+    "mayze-vice": {
+      "tier": "C"
+    },
+    "mercurial-swift": {
+      "tier": "C"
+    },
+    "mixer": {
+      "tier": "A"
+    },
+    "naga-sadow": {
+      "tier": "D"
+    },
+    "nax": {
+      "tier": "S"
+    },
+    "neimoidian-battle-droid": {
+      "tier": "S"
+    },
+    "neyo": {
+      "tier": "C"
+    },
+    "obi-wan-kenobi": {
+      "tier": "S"
+    },
+    "phobos": {
+      "tier": "D"
+    },
+    "plo-koon": {
+      "tier": "B"
+    },
+    "qui-gon-jinn": {
+      "tier": "A"
+    },
+    "quinlan-vos": {
+      "tier": "B"
+    },
+    "rako-hardeen": {
+      "tier": "D"
+    },
+    "raxus-droid": {
+      "tier": "C"
+    },
+    "rex": {
+      "tier": "S"
+    },
+    "rey": {
+      "tier": "A"
+    },
+    "ridge": {
+      "tier": "C"
+    },
+    "rum-sleg": {
+      "tier": "C"
+    },
+    "rys": {
+      "tier": "C"
+    },
+    "sabine-wren": {
+      "tier": "S"
+    },
+    "samson": {
+      "tier": "A"
+    },
+    "sana-starros": {
+      "tier": "S"
+    },
+    "sarco-plank": {
+      "tier": "B"
+    },
+    "savage-opress": {
+      "tier": "B"
+    },
+    "scorch": {
+      "tier": "B"
+    },
+    "scorpenek-annihilator-droid": {
+      "tier": "A"
+    },
+    "second-sister": {
+      "tier": "C"
+    },
+    "seripas": {
+      "tier": "D"
+    },
+    "shaak-ti": {
+      "tier": "B"
+    },
+    "shahan-alama": {
+      "tier": "D"
+    },
+    "sister": {
+      "tier": "B"
+    },
+    "snoke": {
+      "tier": "A"
+    },
+    "sp-113": {
+      "tier": "D"
+    },
+    "sterling": {
+      "tier": "A"
+    },
+    "sugi": {
+      "tier": "B"
+    },
+    "sy-snootles": {
+      "tier": "B"
+    },
+    "tam-posla": {
+      "tier": "S"
+    },
+    "the-grand-inquisitor": {
+      "tier": "C"
+    },
+    "the-stranger": {
+      "tier": "B"
+    },
+    "thire": {
+      "tier": "C"
+    },
+    "thorn": {
+      "tier": "D"
+    },
+    "toro-calican": {
+      "tier": "C"
+    },
+    "trick": {
+      "tier": "B"
+    },
+    "tup": {
+      "tier": "S"
+    },
+    "umbra": {
+      "tier": "S"
+    },
+    "vanzell-mar-klar": {
+      "tier": "D"
+    },
+    "vivert-stag": {
+      "tier": "D"
+    },
+    "vukorah": {
+      "tier": "C"
+    },
+    "warthog": {
+      "tier": "D"
+    },
+    "waxer": {
+      "tier": "C"
+    },
+    "wildfire": {
+      "tier": "A"
+    },
+    "wooley": {
+      "tier": "A"
+    },
+    "yoda": {
+      "tier": "S"
+    },
+    "zam-wesell": {
+      "tier": "A"
+    }
+  }
+}

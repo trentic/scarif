@@ -80,6 +80,8 @@ export async function addCharacters(gh, items) {
       for (let n = 2; archive.entries.some((e) => e.id === id); n++) id = `${base}-${n}`;
       const entry = { id, name: clean, side: checkSide(item.side), power: checkPower(item.power), image: null, createdAt: now, updatedAt: now };
       if (item.wiki) entry.wiki = item.wiki;
+      // Disney canon? From Wookieepedia's categories (Squad: Survive only drafts canon).
+      if (typeof item.canon === 'boolean') entry.canon = item.canon;
       if (item.image) placeImage(entry, item.image, add, []);
       archive.entries.push(entry);
     }
@@ -130,11 +132,12 @@ export function setCharacterImages(gh, items) {
     const add = [];
     const remove = [];
     let n = 0;
-    for (const { id, image, wiki } of items) {
+    for (const { id, image, wiki, canon } of items) {
       const entry = archive.entries.find((e) => e.id === id);
       if (!entry) continue;
       placeImage(entry, image, add, remove);
       if (wiki) entry.wiki = wiki;
+      if (typeof canon === 'boolean') entry.canon = canon;
       entry.updatedAt = new Date().toISOString();
       n++;
     }

@@ -152,6 +152,64 @@ Each game gets only the archive entries that meet its `requires`. The hub shows 
 
 The shared engine (`js/engine.js`) already handles the countdown, answers, timer, scoring, streaks and results screen.
 
+## $15 Squad: Survive
+
+Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), then survive 3 rounds of an attack. Each round you choose one of 3 calls, and a d100 roll decides it. A full run takes about 30 seconds and fits the 9:16 frame. The bottom-right corner is left clear for a face cam.
+
+- **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically. No Wookieepedia images are used; each entry has an optional `render` slot instead (see below).
+- **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
+- **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
+
+### Tiers — `data/squad/tiers.json`
+
+| Tier | Price | Survival bonus |
+|---|---|---|
+| S | $5 | +30 |
+| A | $4 | +18 |
+| B | $3 | +8 |
+| C | $2 | 0 |
+| D | $1 | −10 |
+
+- Edit `tiers` to retune the price and bonus of each tier. `emptySeatPenalty` is subtracted when the squad member a choice needs has died.
+- `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
+- New characters that are not listed get `defaultTier` (C).
+- `roles` controls which archive groups fill each row. The Pilot row uses an `include` list of ids; add pilots there.
+- **Admin panel:** on the game screen, press **~** (or **`**) to search characters and set their tier. Changes apply at once in your browser. **Save to site** commits them to `tiers.json` using the debug password. You can also download the file instead.
+
+### Adding a scenario
+
+Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt by the pre-commit hook or `npm run stamp`. If you add the file through GitHub's web editor, also add its filename to `index.json`. Each run picks a random scenario.
+
+```json
+{
+  "title": "Survive Order 66",
+  "intro": "The clones turn. Execute Order 66.",
+  "exclude": ["palpatine"],
+  "winAt": 2,
+  "survived": "You slipped off Coruscant.",
+  "wiped": "The Republic is no more. Neither is your squad.",
+  "rounds": [
+    {
+      "text": "Your own troopers raise their rifles.",
+      "choices": [
+        { "label": "Deflect and run", "role": "leader", "odds": 40,
+          "win": "{name} cuts a path out.", "lose": "{name} is cut down.",
+          "recap": { "win": "Your {price} {name} cut a path out", "lose": "Your {price} {name} lasted {seconds} seconds" } },
+        { "label": "Hack the inhibitor chips", "role": "droid", "odds": 35, "win": "...", "lose": "...", "recap": "..." },
+        { "label": "Pay a smuggler", "role": "hunter", "odds": 50, "win": "...", "lose": "...", "recap": "..." }
+      ]
+    }
+  ]
+}
+```
+
+- Use exactly 3 rounds with 3 choices each.
+- `role` is one of `leader`, `pilot`, `gunner`, `hunter`, `droid`. That squad member's tier bonus is added to `odds`. If the roll succeeds, the member lives; if it fails, the member dies.
+- `winAt` is the number of rounds you must win to survive.
+- `exclude` keeps characters out of the draft for that scenario, e.g. Vader in "Vader boards your ship".
+- Text placeholders: `{name}` in `win`/`lose`, plus `{price}` and `{seconds}` in `recap`. `recap` can be a single string or `{ "win", "lose" }`.
+- The shipped example is [`data/squad/scenarios/vader-boards.json`](data/squad/scenarios/vader-boards.json).
+
 ## Screen formats (Shorts vs long-form)
 
 **Settings → Screen format**:

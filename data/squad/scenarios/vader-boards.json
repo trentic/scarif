@@ -1,0 +1,126 @@
+{
+  "title": "Vader boards your ship",
+  "intro": "A boarding tube clamps onto the hull. Through the smoke: a black helmet, and that breathing.",
+  "exclude": [
+    "darth-vader"
+  ],
+  "winAt": 2,
+  "rounds": [
+    {
+      "text": "Vader's saber is cutting through the airlock.",
+      "choices": [
+        {
+          "label": "Hold the corridor",
+          "role": "gunner",
+          "odds": 45,
+          "win": "{name} pins Vader down in the corridor.",
+          "lose": "{name} is Force-choked mid-volley.",
+          "recap": {
+            "win": "Your {price} {name} held the corridor against Darth Vader.",
+            "lose": "Your {price} {name} held the corridor for {seconds} seconds."
+          }
+        },
+        {
+          "label": "Seal the blast door",
+          "role": "droid",
+          "odds": 55,
+          "win": "{name} slams the blast door shut.",
+          "lose": "{name} is cut in half by the door.",
+          "recap": {
+            "win": "Your {price} {name} sealed the blast door with {seconds} seconds to spare.",
+            "lose": "Your {price} {name} couldn't get the blast door shut in time."
+          }
+        },
+        {
+          "label": "Face him yourself",
+          "role": "leader",
+          "odds": 30,
+          "win": "{name} holds Vader at saber-point.",
+          "lose": "{name} lasts one exchange with Vader.",
+          "recap": {
+            "win": "Your {price} {name} crossed blades with Darth Vader and lived.",
+            "lose": "Your {price} {name} lasted {seconds} seconds against Darth Vader."
+          }
+        }
+      ]
+    },
+    {
+      "text": "Stormtroopers pour in behind him.",
+      "choices": [
+        {
+          "label": "Bribe a trooper",
+          "role": "hunter",
+          "odds": 50,
+          "win": "{name} talks a squad into looking the other way.",
+          "lose": "{name} offers too little, too late.",
+          "recap": {
+            "win": "Your {price} {name} bribed half of the 501st.",
+            "lose": "Your {price} {name} tried to bribe the 501st. It didn't work."
+          }
+        },
+        {
+          "label": "Lay down cover fire",
+          "role": "gunner",
+          "odds": 50,
+          "win": "{name} drives the troopers back.",
+          "lose": "{name} runs out of power packs.",
+          "recap": {
+            "win": "Your {price} {name} out-shot a whole squad of stormtroopers.",
+            "lose": "Your {price} {name} ran out of power packs after {seconds} seconds."
+          }
+        },
+        {
+          "label": "Send the droid",
+          "role": "droid",
+          "odds": 45,
+          "win": "{name} rolls straight through the troopers.",
+          "lose": "{name} is blasted to scrap.",
+          "recap": {
+            "win": "Your {price} {name} took on the 501st alone and won.",
+            "lose": "Your {price} {name} lasted {seconds} seconds against the 501st."
+          }
+        }
+      ]
+    },
+    {
+      "text": "The hyperdrive is still cold. Vader is coming.",
+      "choices": [
+        {
+          "label": "Punch it to lightspeed",
+          "role": "pilot",
+          "odds": 45,
+          "win": "{name} jumps you to lightspeed.",
+          "lose": "{name} can't break the tractor beam.",
+          "recap": {
+            "win": "Your {price} {name} made the jump with Vader {seconds} metres away.",
+            "lose": "Your {price} {name} couldn't break the tractor beam."
+          }
+        },
+        {
+          "label": "Ram the Star Destroyer",
+          "role": "pilot",
+          "odds": 30,
+          "win": "{name} rams through and out the other side.",
+          "lose": "{name} hits the Star Destroyer's shields.",
+          "recap": {
+            "win": "Your {price} {name} rammed a Star Destroyer and got away with it.",
+            "lose": "Your {price} {name} tried to ram a Star Destroyer."
+          }
+        },
+        {
+          "label": "Buy time",
+          "role": "leader",
+          "odds": 40,
+          "win": "{name} holds Vader off long enough.",
+          "lose": "{name} is thrown across the hangar.",
+          "recap": {
+            "win": "Your {price} {name} bought the squad {seconds} seconds.",
+            "lose": "Your {price} {name} bought the squad {seconds} seconds. Not enough."
+          }
+        }
+      ]
+    }
+  ],
+  "survived": "You escape, but Vader knows your faces now.",
+  "wiped": "Vader steps over your squad. The ship is his."
+}

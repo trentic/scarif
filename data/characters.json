@@ -9,7 +9,8 @@
       "image": "media/characters/1-jac-cd862824.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "1-JAC"
+      "wiki": "1-JAC",
+      "canon": true
     },
     {
       "id": "aayla-secura",
@@ -18,7 +19,8 @@
       "power": 68,
       "image": "media/characters/aayla-secura-a3dad0fc.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:03:23.841Z"
+      "updatedAt": "2026-09-30T04:03:23.841Z",
+      "canon": true
     },
     {
       "id": "ahsoka-tano",
@@ -27,7 +29,8 @@
       "power": 84,
       "image": "media/characters/ahsoka-tano-4e05fc2f.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:03:42.347Z"
+      "updatedAt": "2026-09-30T04:03:42.347Z",
+      "canon": true
     },
     {
       "id": "ajunta-pall",
@@ -37,7 +40,8 @@
       "image": "media/characters/ajunta-pall-187f2a8f.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Ajunta Pall"
+      "wiki": "Ajunta Pall",
+      "canon": false
     },
     {
       "id": "amanaman",
@@ -47,7 +51,8 @@
       "image": "media/characters/amanaman-0e7de54e.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Amanaman"
+      "wiki": "Amanaman",
+      "canon": true
     },
     {
       "id": "anakin-skywalker",
@@ -56,7 +61,8 @@
       "power": 95,
       "image": "media/characters/anakin-skywalker-2835f381.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:04:10.186Z"
+      "updatedAt": "2026-09-30T04:04:10.186Z",
+      "canon": true
     },
     {
       "id": "annihilator-droid",
@@ -66,7 +72,8 @@
       "image": "media/characters/annihilator-droid-bf5ff3cf.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Annihilator droid"
+      "wiki": "Annihilator droid",
+      "canon": false
     },
     {
       "id": "aq-series-battle-droid",
@@ -76,7 +83,8 @@
       "image": "media/characters/aq-series-battle-droid-668d0539.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "AQ-series battle droid"
+      "wiki": "AQ-series battle droid",
+      "canon": true
     },
     {
       "id": "asajj-ventress",
@@ -85,7 +93,8 @@
       "power": 70,
       "image": "media/characters/asajj-ventress-32af3a25.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:04:33.444Z"
+      "updatedAt": "2026-09-30T04:04:33.444Z",
+      "canon": true
     },
     {
       "id": "auromae-iselo",
@@ -95,7 +104,8 @@
       "image": "media/characters/auromae-iselo-f4ed1ef8.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Auromae Iselo"
+      "wiki": "Auromae Iselo",
+      "canon": true
     },
     {
       "id": "aurra-sing",
@@ -105,7 +115,8 @@
       "image": "media/characters/aurra-sing-183e86d8.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Aurra Sing"
+      "wiki": "Aurra Sing",
+      "canon": true
     },
     {
       "id": "baash",
@@ -115,7 +126,8 @@
       "image": "media/characters/baash-7b7d9599.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Baash"
+      "wiki": "Baash",
+      "canon": false
     },
     {
       "id": "beedo",
@@ -125,7 +137,8 @@
       "image": "media/characters/beedo-9f44095a.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Beedo"
+      "wiki": "Beedo",
+      "canon": true
     },
     {
       "id": "bichan",
@@ -135,7 +148,8 @@
       "image": "media/characters/bichan-8b5ce79b.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Bichan"
+      "wiki": "Bichan",
+      "canon": false
     },
     {
       "id": "big-mouth",
@@ -145,7 +159,8 @@
       "image": "media/characters/big-mouth-b721a064.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Big-Mouth"
+      "wiki": "Big-Mouth",
+      "canon": true
     },
     {
       "id": "blackout",
@@ -155,7 +170,8 @@
       "image": "media/characters/blackout-9e8d8645.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Blackout"
+      "wiki": "Blackout",
+      "canon": true
     },
     {
       "id": "bly",
@@ -165,7 +181,8 @@
       "image": "media/characters/bly-29d9aab6.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Bly"
+      "wiki": "Bly",
+      "canon": true
     },
     {
       "id": "boba-fett",
@@ -175,7 +192,8 @@
       "image": "media/characters/boba-fett-28d28e20.webp",
       "createdAt": "2026-10-18T20:48:06.000Z",
       "updatedAt": "2026-10-18T20:53:23.723Z",
-      "wiki": "Boba Fett"
+      "wiki": "Boba Fett",
+      "canon": true
     },
     {
       "id": "boil",
@@ -185,7 +203,8 @@
       "image": "media/characters/boil-575ad198.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Boil"
+      "wiki": "Boil",
+      "canon": true
     },
     {
       "id": "boost",
@@ -195,7 +214,8 @@
       "image": "media/characters/boost-4e81268b.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Boost"
+      "wiki": "Boost",
+      "canon": true
     },
     {
       "id": "bossk",
@@ -205,7 +225,8 @@
       "image": "media/characters/bossk-c2539dd7.webp",
       "createdAt": "2026-10-18T20:48:06.000Z",
       "updatedAt": "2026-10-18T20:53:23.723Z",
-      "wiki": "Bossk'wassak'Cradossk"
+      "wiki": "Bossk'wassak'Cradossk",
+      "canon": true
     },
     {
       "id": "brander-lawson",
@@ -215,7 +236,8 @@
       "image": "media/characters/brander-lawson-e615fade.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Brander Lawson"
+      "wiki": "Brander Lawson",
+      "canon": true
     },
     {
       "id": "cad-bane",
@@ -225,7 +247,8 @@
       "image": "media/characters/cad-bane-8d4a5748.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Cad Bane"
+      "wiki": "Cad Bane",
+      "canon": true
     },
     {
       "id": "cal-kestis",
@@ -234,7 +257,8 @@
       "power": 80,
       "image": "media/characters/cal-kestis-c92e6adc.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:05:03.626Z"
+      "updatedAt": "2026-09-30T04:05:03.626Z",
+      "canon": true
     },
     {
       "id": "cassilyda-cryar",
@@ -244,7 +268,8 @@
       "image": "media/characters/cassilyda-cryar-6fcca8e1.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Cassilyda Cryar"
+      "wiki": "Cassilyda Cryar",
+      "canon": true
     },
     {
       "id": "cato-parasitti",
@@ -254,7 +279,8 @@
       "image": "media/characters/cato-parasitti-3663fe42.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Cato Parasitti"
+      "wiki": "Cato Parasitti",
+      "canon": true
     },
     {
       "id": "cere-junda",
@@ -263,7 +289,8 @@
       "power": 73,
       "image": "media/characters/cere-junda-59ee244c.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:05:21.598Z"
+      "updatedAt": "2026-09-30T04:05:21.598Z",
+      "canon": true
     },
     {
       "id": "chanath-cha",
@@ -273,7 +300,8 @@
       "image": "media/characters/chanath-cha-42fcbc71.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Chanath Cha"
+      "wiki": "Chanath Cha",
+      "canon": true
     },
     {
       "id": "chio-fain",
@@ -283,7 +311,8 @@
       "image": "media/characters/chio-fain-d5b46949.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Chio Fain"
+      "wiki": "Chio Fain",
+      "canon": true
     },
     {
       "id": "chopper",
@@ -293,7 +322,8 @@
       "image": "media/characters/chopper-bf904d6c.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Chopper (clone trooper)"
+      "wiki": "Chopper (clone trooper)",
+      "canon": true
     },
     {
       "id": "clone-99",
@@ -303,7 +333,8 @@
       "image": "media/characters/clone-99-afc37312.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Clone 99"
+      "wiki": "Clone 99",
+      "canon": true
     },
     {
       "id": "colt",
@@ -313,7 +344,8 @@
       "image": "media/characters/colt-36946fb5.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Colt"
+      "wiki": "Colt",
+      "canon": true
     },
     {
       "id": "comet",
@@ -323,7 +355,8 @@
       "image": "media/characters/comet-bdb22ffc.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Comet (clone trooper)"
+      "wiki": "Comet (clone trooper)",
+      "canon": true
     },
     {
       "id": "corvax-sentinel",
@@ -333,7 +366,8 @@
       "image": "media/characters/corvax-sentinel-36ffd77e.webp",
       "createdAt": "2026-10-10T05:04:22.391Z",
       "updatedAt": "2026-10-10T05:04:22.391Z",
-      "wiki": "Corvax Sentinel"
+      "wiki": "Corvax Sentinel",
+      "canon": true
     },
     {
       "id": "count-dooku",
@@ -342,7 +376,8 @@
       "power": 86,
       "image": "media/characters/count-dooku-1f234494.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:06:01.400Z"
+      "updatedAt": "2026-09-30T04:06:01.400Z",
+      "canon": true
     },
     {
       "id": "crys",
@@ -352,7 +387,8 @@
       "image": "media/characters/crys-02a734b2.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Crys"
+      "wiki": "Crys",
+      "canon": true
     },
     {
       "id": "cut-lawquane",
@@ -362,7 +398,8 @@
       "image": "media/characters/cut-lawquane-a846ef3e.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Cut Lawquane"
+      "wiki": "Cut Lawquane",
+      "canon": true
     },
     {
       "id": "cutup",
@@ -372,7 +409,8 @@
       "image": "media/characters/cutup-0edb63d9.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Cutup"
+      "wiki": "Cutup",
+      "canon": true
     },
     {
       "id": "darth-acina",
@@ -382,7 +420,8 @@
       "image": "media/characters/darth-acina-1847604e.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Darth Acina"
+      "wiki": "Darth Acina",
+      "canon": false
     },
     {
       "id": "darth-andeddu",
@@ -392,7 +431,8 @@
       "image": "media/characters/darth-andeddu-b531645c.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Darth Andeddu"
+      "wiki": "Darth Andeddu",
+      "canon": false
     },
     {
       "id": "darth-bane",
@@ -401,7 +441,8 @@
       "power": 89,
       "image": "media/characters/darth-bane-1b0b3db4.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:06:22.977Z"
+      "updatedAt": "2026-09-30T04:06:22.977Z",
+      "canon": true
     },
     {
       "id": "darth-caedus",
@@ -411,7 +452,8 @@
       "image": "media/characters/darth-caedus-1ba7948e.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Darth Caedus"
+      "wiki": "Darth Caedus",
+      "canon": false
     },
     {
       "id": "darth-caldoth",
@@ -421,7 +463,8 @@
       "image": "media/characters/darth-caldoth-3fcc55a5.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Darth Caldoth"
+      "wiki": "Darth Caldoth",
+      "canon": true
     },
     {
       "id": "darth-desolous",
@@ -431,7 +474,8 @@
       "image": "media/characters/darth-desolous-f70dbfc8.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Darth Desolous"
+      "wiki": "Darth Desolous",
+      "canon": false
     },
     {
       "id": "darth-krayt",
@@ -441,7 +485,8 @@
       "image": "media/characters/darth-krayt-39ebb39f.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Darth Krayt"
+      "wiki": "Darth Krayt",
+      "canon": false
     },
     {
       "id": "darth-malak",
@@ -450,7 +495,8 @@
       "power": 80,
       "image": "media/characters/darth-malak-87770223.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:06:46.463Z"
+      "updatedAt": "2026-09-30T04:06:46.463Z",
+      "canon": false
     },
     {
       "id": "darth-malgus",
@@ -459,7 +505,8 @@
       "power": 83,
       "image": "media/characters/darth-malgus-8f25a000.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:07:33.254Z"
+      "updatedAt": "2026-09-30T04:07:33.254Z",
+      "canon": false
     },
     {
       "id": "darth-maul",
@@ -468,7 +515,8 @@
       "power": 84,
       "image": "media/characters/darth-maul-a2f6d435.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:08:36.478Z"
+      "updatedAt": "2026-09-30T04:08:36.478Z",
+      "canon": true
     },
     {
       "id": "darth-momin",
@@ -478,7 +526,8 @@
       "image": "media/characters/darth-momin-4fec1d27.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Darth Momin"
+      "wiki": "Darth Momin",
+      "canon": true
     },
     {
       "id": "darth-nihilus",
@@ -487,7 +536,8 @@
       "power": 88,
       "image": "media/characters/darth-nihilus-0ad9f7c4.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:08:58.938Z"
+      "updatedAt": "2026-09-30T04:08:58.938Z",
+      "canon": false
     },
     {
       "id": "darth-noctyss",
@@ -497,7 +547,8 @@
       "image": "media/characters/darth-noctyss-49b65178.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Darth Noctyss"
+      "wiki": "Darth Noctyss",
+      "canon": true
     },
     {
       "id": "darth-phobos",
@@ -507,7 +558,8 @@
       "image": "media/characters/darth-phobos-bb934662.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Darth Phobos"
+      "wiki": "Darth Phobos",
+      "canon": false
     },
     {
       "id": "darth-plagueis",
@@ -516,7 +568,8 @@
       "power": 90,
       "image": "media/characters/darth-plagueis-48da8f6d.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:09:15.535Z"
+      "updatedAt": "2026-09-30T04:09:15.535Z",
+      "canon": true
     },
     {
       "id": "darth-revan",
@@ -525,7 +578,8 @@
       "power": 91,
       "image": "media/characters/darth-revan-6c7c6db8.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:09:39.070Z"
+      "updatedAt": "2026-09-30T04:09:39.070Z",
+      "canon": false
     },
     {
       "id": "darth-shaa",
@@ -535,7 +589,8 @@
       "image": "media/characters/darth-shaa-88007e44.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Darth Shaa"
+      "wiki": "Darth Shaa",
+      "canon": true
     },
     {
       "id": "darth-sidious",
@@ -544,7 +599,8 @@
       "power": 98,
       "image": "media/characters/darth-sidious-dccafdc3.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:10:08.725Z"
+      "updatedAt": "2026-09-30T04:10:08.725Z",
+      "canon": true
     },
     {
       "id": "darth-sion",
@@ -554,7 +610,8 @@
       "image": "media/characters/darth-sion-751a87ec.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Darth Sion"
+      "wiki": "Darth Sion",
+      "canon": false
     },
     {
       "id": "darth-vader",
@@ -563,7 +620,8 @@
       "power": 93,
       "image": "media/characters/darth-vader-4ca6c8a5.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:10:19.831Z"
+      "updatedAt": "2026-09-30T04:10:19.831Z",
+      "canon": true
     },
     {
       "id": "darth-vitiate",
@@ -573,7 +631,8 @@
       "image": "media/characters/darth-vitiate-7028d00f.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Tenebrae"
+      "wiki": "Tenebrae",
+      "canon": false
     },
     {
       "id": "darth-vowrawn",
@@ -583,7 +642,8 @@
       "image": "media/characters/darth-vowrawn-cf9e5a88.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Darth Vowrawn"
+      "wiki": "Darth Vowrawn",
+      "canon": false
     },
     {
       "id": "darth-zannah",
@@ -593,7 +653,8 @@
       "image": "media/characters/darth-zannah-04b3aa64.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Darth Zannah"
+      "wiki": "Darth Zannah",
+      "canon": true
     },
     {
       "id": "davijaan",
@@ -603,7 +664,8 @@
       "image": "media/characters/davijaan-02f85d67.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Davijaan"
+      "wiki": "Davijaan",
+      "canon": true
     },
     {
       "id": "denal",
@@ -613,7 +675,8 @@
       "image": "media/characters/denal-b1b027fc.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Denal"
+      "wiki": "Denal",
+      "canon": true
     },
     {
       "id": "dogma",
@@ -623,7 +686,8 @@
       "image": "media/characters/dogma-7aa03dba.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Dogma"
+      "wiki": "Dogma",
+      "canon": true
     },
     {
       "id": "droid-laser-turret",
@@ -633,7 +697,8 @@
       "image": "media/characters/droid-laser-turret-1e12be56.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Droid laser turret (Primacy)"
+      "wiki": "Droid laser turret (Primacy)",
+      "canon": true
     },
     {
       "id": "droid-starfighter",
@@ -643,7 +708,8 @@
       "image": "media/characters/droid-starfighter-28ed4604.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Droid starfighter"
+      "wiki": "Droid starfighter",
+      "canon": true
     },
     {
       "id": "droid-tank",
@@ -653,7 +719,8 @@
       "image": "media/characters/droid-tank-26e27d22.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Droid tank"
+      "wiki": "Droid tank",
+      "canon": true
     },
     {
       "id": "droideka",
@@ -663,7 +730,8 @@
       "image": "media/characters/droideka-c9fba325.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Droideka"
+      "wiki": "Droideka",
+      "canon": true
     },
     {
       "id": "durge",
@@ -673,7 +741,8 @@
       "image": "media/characters/durge-027c86cc.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Durge"
+      "wiki": "Durge",
+      "canon": true
     },
     {
       "id": "e-xd-series-infiltrator-droid",
@@ -683,7 +752,8 @@
       "image": "media/characters/e-xd-series-infiltrator-droid-77e0ed1e.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "E-XD-series infiltrator droid"
+      "wiki": "E-XD-series infiltrator droid",
+      "canon": true
     },
     {
       "id": "echo",
@@ -693,7 +763,8 @@
       "image": "media/characters/echo-07ca7956.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Echo"
+      "wiki": "Echo",
+      "canon": true
     },
     {
       "id": "edward-starspeeder",
@@ -703,7 +774,8 @@
       "image": "media/characters/edward-starspeeder-81e4de2c.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Edward Starspeeder"
+      "wiki": "Edward Starspeeder",
+      "canon": false
     },
     {
       "id": "embo",
@@ -713,7 +785,8 @@
       "image": "media/characters/embo-92c94206.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Embo"
+      "wiki": "Embo",
+      "canon": true
     },
     {
       "id": "exar-kun",
@@ -723,7 +796,8 @@
       "image": "media/characters/exar-kun-5df39f4f.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Exar Kun"
+      "wiki": "Exar Kun",
+      "canon": true
     },
     {
       "id": "exim-panshard",
@@ -733,7 +807,8 @@
       "image": "media/characters/exim-panshard-464595ba.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Exim Panshard"
+      "wiki": "Exim Panshard",
+      "canon": true
     },
     {
       "id": "ezra-bridger",
@@ -743,7 +818,8 @@
       "image": "media/characters/ezra-bridger-7c784b66.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Ezra Bridger"
+      "wiki": "Ezra Bridger",
+      "canon": true
     },
     {
       "id": "fennec-shand",
@@ -753,7 +829,8 @@
       "image": "media/characters/fennec-shand-73b7a3ba.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Fennec Shand"
+      "wiki": "Fennec Shand",
+      "canon": true
     },
     {
       "id": "fives",
@@ -763,7 +840,8 @@
       "image": "media/characters/fives-e35117b8.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Fives"
+      "wiki": "Fives",
+      "canon": true
     },
     {
       "id": "fox",
@@ -773,7 +851,8 @@
       "image": "media/characters/fox-40c26cd6.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Fox"
+      "wiki": "Fox",
+      "canon": true
     },
     {
       "id": "freedon-nadd",
@@ -783,7 +862,8 @@
       "image": "media/characters/freedon-nadd-08c64607.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Freedon Nadd"
+      "wiki": "Freedon Nadd",
+      "canon": false
     },
     {
       "id": "general-grievous",
@@ -794,7 +874,8 @@
       "createdAt": "2026-10-18T20:48:06.000Z",
       "updatedAt": "2026-10-18T20:53:23.723Z",
       "wiki": "Grievous",
-      "strength": 84
+      "strength": 84,
+      "canon": true
     },
     {
       "id": "gol",
@@ -804,7 +885,8 @@
       "image": "media/characters/gol-ec3cbd34.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Gol (Sith)"
+      "wiki": "Gol (Sith)",
+      "canon": true
     },
     {
       "id": "greedo",
@@ -814,7 +896,8 @@
       "image": "media/characters/greedo-e4b945fd.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Greedo"
+      "wiki": "Greedo",
+      "canon": true
     },
     {
       "id": "greer",
@@ -824,7 +907,8 @@
       "image": "media/characters/greer-91ad95ae.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Greer"
+      "wiki": "Greer",
+      "canon": true
     },
     {
       "id": "gregor",
@@ -834,7 +918,8 @@
       "image": "media/characters/gregor-6406871a.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Gregor"
+      "wiki": "Gregor",
+      "canon": true
     },
     {
       "id": "grogu",
@@ -843,7 +928,8 @@
       "power": 65,
       "image": "media/characters/grogu-0803266e.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:11:14.407Z"
+      "updatedAt": "2026-09-30T04:11:14.407Z",
+      "canon": true
     },
     {
       "id": "h-tar",
@@ -853,7 +939,8 @@
       "image": "media/characters/h-tar-f431e0b8.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "H'Tar"
+      "wiki": "H'Tar",
+      "canon": true
     },
     {
       "id": "hammer",
@@ -863,7 +950,8 @@
       "image": "media/characters/hammer-2777ce09.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Hammer (ARC trooper)"
+      "wiki": "Hammer (ARC trooper)",
+      "canon": true
     },
     {
       "id": "hardcase",
@@ -873,7 +961,8 @@
       "image": "media/characters/hardcase-41a88e94.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Hardcase"
+      "wiki": "Hardcase",
+      "canon": true
     },
     {
       "id": "havoc",
@@ -883,7 +972,8 @@
       "image": "media/characters/havoc-a0a3c913.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Havoc (ARC trooper)"
+      "wiki": "Havoc (ARC trooper)",
+      "canon": true
     },
     {
       "id": "hawk",
@@ -893,7 +983,8 @@
       "image": "media/characters/hawk-2accd687.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Hawk"
+      "wiki": "Hawk",
+      "canon": true
     },
     {
       "id": "hawkeye",
@@ -903,7 +994,8 @@
       "image": "media/characters/hawkeye-0aafd2a4.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Hawkeye"
+      "wiki": "Hawkeye",
+      "canon": true
     },
     {
       "id": "heater",
@@ -913,7 +1005,8 @@
       "image": "media/characters/heater-0565f039.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Heater (clone trooper)"
+      "wiki": "Heater (clone trooper)",
+      "canon": true
     },
     {
       "id": "hevy",
@@ -923,7 +1016,8 @@
       "image": "media/characters/hevy-b04c2130.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Hevy"
+      "wiki": "Hevy",
+      "canon": true
     },
     {
       "id": "ig-lancer-droid",
@@ -933,7 +1027,8 @@
       "image": "media/characters/ig-lancer-droid-9137397c.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "IG lancer droid"
+      "wiki": "IG lancer droid",
+      "canon": true
     },
     {
       "id": "ig-100-magnaguard",
@@ -943,7 +1038,8 @@
       "image": "media/characters/ig-100-magnaguard-4a8ec693.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "IG-100 MagnaGuard"
+      "wiki": "IG-100 MagnaGuard",
+      "canon": true
     },
     {
       "id": "imara-vex",
@@ -953,7 +1049,8 @@
       "image": "media/characters/imara-vex-ad089e4d.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Imara Vex"
+      "wiki": "Imara Vex",
+      "canon": true
     },
     {
       "id": "j-quille",
@@ -963,7 +1060,8 @@
       "image": "media/characters/j-quille-58974886.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "J'Quille"
+      "wiki": "J'Quille",
+      "canon": true
     },
     {
       "id": "jango-fett",
@@ -973,7 +1071,8 @@
       "image": "media/characters/jango-fett-d4ef23ed.webp",
       "createdAt": "2026-10-18T20:48:06.000Z",
       "updatedAt": "2026-10-18T20:53:23.723Z",
-      "wiki": "Jango Fett"
+      "wiki": "Jango Fett",
+      "canon": true
     },
     {
       "id": "jas-emari",
@@ -983,7 +1082,8 @@
       "image": "media/characters/jas-emari-80c2eda7.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Jas Emari"
+      "wiki": "Jas Emari",
+      "canon": true
     },
     {
       "id": "jek",
@@ -993,7 +1093,8 @@
       "image": "media/characters/jek-39313100.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Jek"
+      "wiki": "Jek",
+      "canon": true
     },
     {
       "id": "jesse",
@@ -1003,7 +1104,8 @@
       "image": "media/characters/jesse-eb780cb5.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Jesse"
+      "wiki": "Jesse",
+      "canon": true
     },
     {
       "id": "kanan-jarrus",
@@ -1013,7 +1115,8 @@
       "image": "media/characters/kanan-jarrus-46580fb6.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Kanan Jarrus"
+      "wiki": "Kanan Jarrus",
+      "canon": true
     },
     {
       "id": "kane-starkiller",
@@ -1023,7 +1126,8 @@
       "image": "media/characters/kane-starkiller-b0abf032.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Kane Starkiller"
+      "wiki": "Kane Starkiller",
+      "canon": false
     },
     {
       "id": "kendoh-voss",
@@ -1033,7 +1137,8 @@
       "image": "media/characters/kendoh-voss-6b30cda9.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Kendoh Voss"
+      "wiki": "Kendoh Voss",
+      "canon": true
     },
     {
       "id": "ketsu-onyo",
@@ -1043,7 +1148,8 @@
       "image": "media/characters/ketsu-onyo-f4bd69bb.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Ketsu Onyo"
+      "wiki": "Ketsu Onyo",
+      "canon": true
     },
     {
       "id": "ki-adi-mundi",
@@ -1052,7 +1158,8 @@
       "power": 70,
       "image": "media/characters/ki-adi-mundi-5154ea09.png",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:10:43.382Z"
+      "updatedAt": "2026-09-30T04:10:43.382Z",
+      "canon": true
     },
     {
       "id": "kit-fisto",
@@ -1061,7 +1168,8 @@
       "power": 74,
       "image": "media/characters/kit-fisto-522c9122.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:11:02.241Z"
+      "updatedAt": "2026-09-30T04:11:02.241Z",
+      "canon": true
     },
     {
       "id": "kix",
@@ -1071,7 +1179,8 @@
       "image": "media/characters/kix-36efe37d.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Kix"
+      "wiki": "Kix",
+      "canon": true
     },
     {
       "id": "kouru",
@@ -1081,7 +1190,8 @@
       "image": "media/characters/kouru-ef2ea45d.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Kouru"
+      "wiki": "Kouru",
+      "canon": false
     },
     {
       "id": "kreia",
@@ -1091,7 +1201,8 @@
       "image": "media/characters/kreia-02a3df9c.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Kreia"
+      "wiki": "Kreia",
+      "canon": false
     },
     {
       "id": "krrsantan",
@@ -1101,7 +1212,8 @@
       "image": "media/characters/krrsantan-fc7a2c8f.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Krrsantan"
+      "wiki": "Krrsantan",
+      "canon": true
     },
     {
       "id": "kylo-ren",
@@ -1111,7 +1223,8 @@
       "image": "media/characters/kylo-ren-75be7bd8.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Ben Solo"
+      "wiki": "Ben Solo",
+      "canon": true
     },
     {
       "id": "kyp-durron",
@@ -1121,7 +1234,8 @@
       "image": "media/characters/kyp-durron-4217bdf7.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Kyp Durron"
+      "wiki": "Kyp Durron",
+      "canon": false
     },
     {
       "id": "lr-57-combat-retail-droid",
@@ -1131,7 +1245,8 @@
       "image": "media/characters/lr-57-combat-retail-droid-0afd049c.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "LR-57 combat/retail droid"
+      "wiki": "LR-57 combat/retail droid",
+      "canon": true
     },
     {
       "id": "ludo-kressh",
@@ -1141,7 +1256,8 @@
       "image": "media/characters/ludo-kressh-b160bd84.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Ludo Kressh"
+      "wiki": "Ludo Kressh",
+      "canon": false
     },
     {
       "id": "luke-skywalker",
@@ -1150,7 +1266,8 @@
       "power": 94,
       "image": "media/characters/luke-skywalker-24d07ae0.avif",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:12:01.826Z"
+      "updatedAt": "2026-09-30T04:12:01.826Z",
+      "canon": true
     },
     {
       "id": "luminara-unduli",
@@ -1160,7 +1277,8 @@
       "image": "media/characters/luminara-unduli-443aeb61.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Luminara Unduli"
+      "wiki": "Luminara Unduli",
+      "canon": true
     },
     {
       "id": "lumiya",
@@ -1170,7 +1288,8 @@
       "image": "media/characters/lumiya-3749a459.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "Lumiya"
+      "wiki": "Lumiya",
+      "canon": false
     },
     {
       "id": "mace-windu",
@@ -1179,7 +1298,8 @@
       "power": 92,
       "image": "media/characters/mace-windu-63e69c3c.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:12:16.517Z"
+      "updatedAt": "2026-09-30T04:12:16.517Z",
+      "canon": true
     },
     {
       "id": "marka-ragnos",
@@ -1189,7 +1309,8 @@
       "image": "media/characters/marka-ragnos-2aae444d.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Marka Ragnos"
+      "wiki": "Marka Ragnos",
+      "canon": false
     },
     {
       "id": "mayze-vice",
@@ -1199,7 +1320,8 @@
       "image": "media/characters/mayze-vice-f240da3d.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Mayze Vice"
+      "wiki": "Mayze Vice",
+      "canon": true
     },
     {
       "id": "mercurial-swift",
@@ -1209,7 +1331,8 @@
       "image": "media/characters/mercurial-swift-3b593bfd.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Mercurial Swift"
+      "wiki": "Mercurial Swift",
+      "canon": true
     },
     {
       "id": "mixer",
@@ -1219,7 +1342,8 @@
       "image": "media/characters/mixer-dc033da0.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Mixer"
+      "wiki": "Mixer",
+      "canon": true
     },
     {
       "id": "naga-sadow",
@@ -1229,7 +1353,8 @@
       "image": "media/characters/naga-sadow-26691c79.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Naga Sadow"
+      "wiki": "Naga Sadow",
+      "canon": true
     },
     {
       "id": "nax",
@@ -1239,7 +1364,8 @@
       "image": "media/characters/nax-ab5ce60a.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Nax"
+      "wiki": "Nax",
+      "canon": true
     },
     {
       "id": "neimoidian-battle-droid",
@@ -1249,7 +1375,8 @@
       "image": "media/characters/neimoidian-battle-droid-d2840bcf.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Neimoidian battle droid"
+      "wiki": "Neimoidian battle droid",
+      "canon": true
     },
     {
       "id": "neyo",
@@ -1259,7 +1386,8 @@
       "image": "media/characters/neyo-cfd99c31.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Neyo"
+      "wiki": "Neyo",
+      "canon": true
     },
     {
       "id": "obi-wan-kenobi",
@@ -1268,7 +1396,8 @@
       "power": 98,
       "image": "media/characters/obi-wan-kenobi-cee5acac.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-10-18T21:55:05.183Z"
+      "updatedAt": "2026-10-18T21:55:05.183Z",
+      "canon": true
     },
     {
       "id": "phobos",
@@ -1278,7 +1407,8 @@
       "image": "media/characters/phobos-579cf266.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Phobos"
+      "wiki": "Phobos",
+      "canon": true
     },
     {
       "id": "plo-koon",
@@ -1287,7 +1417,8 @@
       "power": 76,
       "image": "media/characters/plo-koon-4c5b8c72.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:13:50.018Z"
+      "updatedAt": "2026-09-30T04:13:50.018Z",
+      "canon": true
     },
     {
       "id": "qui-gon-jinn",
@@ -1296,7 +1427,8 @@
       "power": 82,
       "image": "https://preview.redd.it/i-dont-think-people-realize-how-qui-gon-jinn-is-the-most-v0-yno7cqh3lnhf1.jpeg?auto=webp&s=368f0db3d36d49cd3372839b5ae3a0048dc6f61c",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:14:01.569Z"
+      "updatedAt": "2026-09-30T04:14:01.569Z",
+      "canon": true
     },
     {
       "id": "quinlan-vos",
@@ -1306,7 +1438,8 @@
       "image": "media/characters/quinlan-vos-ba668ab0.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:32.744Z",
-      "wiki": "Quinlan Vos"
+      "wiki": "Quinlan Vos",
+      "canon": true
     },
     {
       "id": "quorlac-fornayh",
@@ -1316,7 +1449,8 @@
       "image": "media/characters/quorlac-fornayh-3d1c6ff9.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Quorlac Fornayh"
+      "wiki": "Quorlac Fornayh",
+      "canon": false
     },
     {
       "id": "raam",
@@ -1326,7 +1460,8 @@
       "image": "media/characters/raam-6bbdcefc.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Raam"
+      "wiki": "Raam",
+      "canon": false
     },
     {
       "id": "rako-hardeen",
@@ -1336,7 +1471,8 @@
       "image": "media/characters/rako-hardeen-f623c2b8.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Rako Hardeen"
+      "wiki": "Rako Hardeen",
+      "canon": true
     },
     {
       "id": "raxus-droid",
@@ -1346,7 +1482,8 @@
       "image": "media/characters/raxus-droid-577c1f94.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Raxus Droid"
+      "wiki": "Raxus Droid",
+      "canon": true
     },
     {
       "id": "remulus-dreypa",
@@ -1356,7 +1493,8 @@
       "image": "media/characters/remulus-dreypa-07a4f2a1.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "Remulus Dreypa"
+      "wiki": "Remulus Dreypa",
+      "canon": false
     },
     {
       "id": "rex",
@@ -1366,7 +1504,8 @@
       "image": "media/characters/rex-84000499.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Rex"
+      "wiki": "Rex",
+      "canon": true
     },
     {
       "id": "rey",
@@ -1375,7 +1514,8 @@
       "power": 83,
       "image": "media/characters/rey-ee5bff7a.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:15:43.477Z"
+      "updatedAt": "2026-09-30T04:15:43.477Z",
+      "canon": true
     },
     {
       "id": "ridge",
@@ -1385,7 +1525,8 @@
       "image": "media/characters/ridge-5fde34c7.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Ridge"
+      "wiki": "Ridge",
+      "canon": true
     },
     {
       "id": "rorr-hn-of-drgi",
@@ -1395,7 +1536,8 @@
       "image": "media/characters/rorr-hn-of-drgi-6f71ceb7.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Rorr'hn of Drgi"
+      "wiki": "Rorr'hn of Drgi",
+      "canon": false
     },
     {
       "id": "rum-sleg",
@@ -1405,7 +1547,8 @@
       "image": "media/characters/rum-sleg-0cde4547.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Rum Sleg"
+      "wiki": "Rum Sleg",
+      "canon": true
     },
     {
       "id": "rys",
@@ -1415,7 +1558,8 @@
       "image": "media/characters/rys-9ba82413.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Rys"
+      "wiki": "Rys",
+      "canon": true
     },
     {
       "id": "saalo-morn",
@@ -1425,7 +1569,8 @@
       "image": "media/characters/saalo-morn-4bdce3bc.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Saalo Morn"
+      "wiki": "Saalo Morn",
+      "canon": false
     },
     {
       "id": "sabine-wren",
@@ -1435,7 +1580,8 @@
       "image": "media/characters/sabine-wren-7137bd7f.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Sabine Wren"
+      "wiki": "Sabine Wren",
+      "canon": true
     },
     {
       "id": "samson",
@@ -1445,7 +1591,8 @@
       "image": "media/characters/samson-76e0ac7a.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Samson"
+      "wiki": "Samson",
+      "canon": true
     },
     {
       "id": "sana-starros",
@@ -1455,7 +1602,8 @@
       "image": "media/characters/sana-starros-dcb62619.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Sana Starros"
+      "wiki": "Sana Starros",
+      "canon": true
     },
     {
       "id": "sarco-plank",
@@ -1465,7 +1613,8 @@
       "image": "media/characters/sarco-plank-ec9a8e02.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Sarco Plank"
+      "wiki": "Sarco Plank",
+      "canon": true
     },
     {
       "id": "savage-opress",
@@ -1474,7 +1623,8 @@
       "power": 72,
       "image": "media/characters/savage-opress-eb98e5cf.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:15:10.840Z"
+      "updatedAt": "2026-09-30T04:15:10.840Z",
+      "canon": true
     },
     {
       "id": "scorch",
@@ -1484,7 +1634,8 @@
       "image": "media/characters/scorch-a5bfc3be.webp",
       "createdAt": "2026-10-10T05:10:34.042Z",
       "updatedAt": "2026-10-10T05:10:34.042Z",
-      "wiki": "Scorch"
+      "wiki": "Scorch",
+      "canon": true
     },
     {
       "id": "scorpenek-annihilator-droid",
@@ -1494,7 +1645,8 @@
       "image": "media/characters/scorpenek-annihilator-droid-74ee0706.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Scorpenek annihilator droid"
+      "wiki": "Scorpenek annihilator droid",
+      "canon": true
     },
     {
       "id": "second-sister",
@@ -1504,7 +1656,8 @@
       "image": "media/characters/second-sister-44c23b9e.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:39.274Z",
-      "wiki": "Second Sister"
+      "wiki": "Second Sister",
+      "canon": true
     },
     {
       "id": "seripas",
@@ -1514,7 +1667,8 @@
       "image": "media/characters/seripas-8c72a5db.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Seripas"
+      "wiki": "Seripas",
+      "canon": true
     },
     {
       "id": "shaak-ti",
@@ -1523,7 +1677,8 @@
       "power": 71,
       "image": "media/characters/shaak-ti-41ef478e.jpg",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:15:27.466Z"
+      "updatedAt": "2026-09-30T04:15:27.466Z",
+      "canon": true
     },
     {
       "id": "shahan-alama",
@@ -1533,7 +1688,8 @@
       "image": "media/characters/shahan-alama-9f0848e9.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Shahan Alama"
+      "wiki": "Shahan Alama",
+      "canon": true
     },
     {
       "id": "shar-dakhan",
@@ -1543,7 +1699,8 @@
       "image": "media/characters/shar-dakhan-2081a482.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Shar Dakhan"
+      "wiki": "Shar Dakhan",
+      "canon": false
     },
     {
       "id": "sister",
@@ -1553,7 +1710,8 @@
       "image": "media/characters/sister-732b2a44.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Sister"
+      "wiki": "Sister",
+      "canon": true
     },
     {
       "id": "sith-mother",
@@ -1563,7 +1721,8 @@
       "image": "media/characters/sith-mother-621cbb6a.webp",
       "createdAt": "2026-10-02T03:26:02.871Z",
       "updatedAt": "2026-10-02T03:26:02.871Z",
-      "wiki": "Sith Mother"
+      "wiki": "Sith Mother",
+      "canon": false
     },
     {
       "id": "snoke",
@@ -1573,7 +1732,8 @@
       "image": "media/characters/snoke-328dc6ae.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
       "updatedAt": "2026-10-02T03:37:39.274Z",
-      "wiki": "Snoke"
+      "wiki": "Snoke",
+      "canon": true
     },
     {
       "id": "sp-113",
@@ -1583,7 +1743,8 @@
       "image": "media/characters/sp-113-0d8d4bf3.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "SP-113"
+      "wiki": "SP-113",
+      "canon": true
     },
     {
       "id": "starkiller",
@@ -1592,7 +1753,8 @@
       "power": 87,
       "image": "media/characters/starkiller-96552ab8.png",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:14:44.898Z"
+      "updatedAt": "2026-09-30T04:14:44.898Z",
+      "canon": false
     },
     {
       "id": "sterling",
@@ -1602,7 +1764,8 @@
       "image": "media/characters/sterling-5043161b.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Sterling"
+      "wiki": "Sterling",
+      "canon": true
     },
     {
       "id": "sugi",
@@ -1612,7 +1775,8 @@
       "image": "media/characters/sugi-2546fb5a.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Sugi (bounty hunter)"
+      "wiki": "Sugi (bounty hunter)",
+      "canon": true
     },
     {
       "id": "sy-snootles",
@@ -1622,7 +1786,8 @@
       "image": "media/characters/sy-snootles-396c6ed4.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Sy Snootles"
+      "wiki": "Sy Snootles",
+      "canon": true
     },
     {
       "id": "tam-posla",
@@ -1632,7 +1797,8 @@
       "image": "media/characters/tam-posla-24144b50.webp",
       "createdAt": "2026-10-10T04:47:20.905Z",
       "updatedAt": "2026-10-10T04:47:20.905Z",
-      "wiki": "Tam Posla"
+      "wiki": "Tam Posla",
+      "canon": true
     },
     {
       "id": "the-grand-inquisitor",
@@ -1641,7 +1807,8 @@
       "power": 68,
       "image": "media/characters/the-grand-inquisitor-153c9f16.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:14:56.208Z"
+      "updatedAt": "2026-09-30T04:14:56.208Z",
+      "canon": true
     },
     {
       "id": "the-ronin",
@@ -1651,7 +1818,8 @@
       "image": "media/characters/the-ronin-f420f9fc.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "The Ronin"
+      "wiki": "The Ronin",
+      "canon": false
     },
     {
       "id": "the-stranger",
@@ -1661,7 +1829,8 @@
       "image": "media/characters/the-stranger-14050839.webp",
       "createdAt": "2026-10-02T03:25:43.708Z",
       "updatedAt": "2026-10-02T03:25:43.708Z",
-      "wiki": "The Stranger"
+      "wiki": "The Stranger",
+      "canon": true
     },
     {
       "id": "thire",
@@ -1671,7 +1840,8 @@
       "image": "media/characters/thire-df69f42b.webp",
       "createdAt": "2026-10-10T05:10:40.691Z",
       "updatedAt": "2026-10-10T05:10:40.691Z",
-      "wiki": "Thire"
+      "wiki": "Thire",
+      "canon": true
     },
     {
       "id": "thorn",
@@ -1681,7 +1851,8 @@
       "image": "media/characters/thorn-3ea0d797.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Thorn"
+      "wiki": "Thorn",
+      "canon": true
     },
     {
       "id": "toro-calican",
@@ -1691,7 +1862,8 @@
       "image": "media/characters/toro-calican-499d4837.webp",
       "createdAt": "2026-10-10T04:47:38.944Z",
       "updatedAt": "2026-10-10T04:47:38.944Z",
-      "wiki": "Toro Calican"
+      "wiki": "Toro Calican",
+      "canon": true
     },
     {
       "id": "trick",
@@ -1701,7 +1873,8 @@
       "image": "media/characters/trick-50e60b9e.webp",
       "createdAt": "2026-10-10T05:04:14.202Z",
       "updatedAt": "2026-10-10T05:04:14.202Z",
-      "wiki": "Trick"
+      "wiki": "Trick",
+      "canon": true
     },
     {
       "id": "tulak-hord",
@@ -1711,7 +1884,8 @@
       "image": "media/characters/tulak-hord-9f226b78.webp",
       "createdAt": "2026-10-02T03:25:56.534Z",
       "updatedAt": "2026-10-02T03:25:56.534Z",
-      "wiki": "Tulak Hord"
+      "wiki": "Tulak Hord",
+      "canon": false
     },
     {
       "id": "tup",
@@ -1721,7 +1895,8 @@
       "image": "media/characters/tup-bc16d91b.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Tup"
+      "wiki": "Tup",
+      "canon": true
     },
     {
       "id": "umbra",
@@ -1731,7 +1906,8 @@
       "image": "media/characters/umbra-e1d2010c.webp",
       "createdAt": "2026-10-10T05:03:53.675Z",
       "updatedAt": "2026-10-10T05:03:53.675Z",
-      "wiki": "Umbra"
+      "wiki": "Umbra",
+      "canon": true
     },
     {
       "id": "vanzell-mar-klar",
@@ -1741,7 +1917,8 @@
       "image": "media/characters/vanzell-mar-klar-ebb98e9d.webp",
       "createdAt": "2026-10-02T03:26:09.023Z",
       "updatedAt": "2026-10-02T03:26:09.023Z",
-      "wiki": "Vanzell Mar-Klar"
+      "wiki": "Vanzell Mar-Klar",
+      "canon": true
     },
     {
       "id": "vivert-stag",
@@ -1751,7 +1928,8 @@
       "image": "media/characters/vivert-stag-310961db.webp",
       "createdAt": "2026-10-10T04:47:44.694Z",
       "updatedAt": "2026-10-10T04:47:44.694Z",
-      "wiki": "Vivert Stag"
+      "wiki": "Vivert Stag",
+      "canon": true
     },
     {
       "id": "vukorah",
@@ -1761,7 +1939,8 @@
       "image": "media/characters/vukorah-b8c26b05.webp",
       "createdAt": "2026-10-10T04:47:33.092Z",
       "updatedAt": "2026-10-10T04:47:33.092Z",
-      "wiki": "Vukorah"
+      "wiki": "Vukorah",
+      "canon": true
     },
     {
       "id": "warthog",
@@ -1771,7 +1950,8 @@
       "image": "media/characters/warthog-aa6fa348.webp",
       "createdAt": "2026-10-10T05:10:52.790Z",
       "updatedAt": "2026-10-10T05:10:52.790Z",
-      "wiki": "Warthog"
+      "wiki": "Warthog",
+      "canon": true
     },
     {
       "id": "waxer",
@@ -1781,7 +1961,8 @@
       "image": "media/characters/waxer-f700a4b2.webp",
       "createdAt": "2026-10-10T05:10:46.747Z",
       "updatedAt": "2026-10-10T05:10:46.747Z",
-      "wiki": "Waxer"
+      "wiki": "Waxer",
+      "canon": true
     },
     {
       "id": "wildfire",
@@ -1791,7 +1972,8 @@
       "image": "media/characters/wildfire-cfd002d0.webp",
       "createdAt": "2026-10-10T05:04:07.651Z",
       "updatedAt": "2026-10-10T05:04:07.651Z",
-      "wiki": "Wildfire (clone trooper)"
+      "wiki": "Wildfire (clone trooper)",
+      "canon": true
     },
     {
       "id": "wooley",
@@ -1801,7 +1983,8 @@
       "image": "media/characters/wooley-523d000c.webp",
       "createdAt": "2026-10-10T05:04:00.794Z",
       "updatedAt": "2026-10-10T05:04:00.794Z",
-      "wiki": "Wooley"
+      "wiki": "Wooley",
+      "canon": true
     },
     {
       "id": "x1",
@@ -1811,7 +1994,8 @@
       "image": "media/characters/x1-078292e6.webp",
       "createdAt": "2026-10-02T03:25:50.172Z",
       "updatedAt": "2026-10-02T03:25:50.172Z",
-      "wiki": "X1"
+      "wiki": "X1",
+      "canon": false
     },
     {
       "id": "yoda",
@@ -1820,7 +2004,8 @@
       "power": 97,
       "image": "media/characters/yoda-abf5f839.webp",
       "createdAt": "2026-09-30T00:00:00.000Z",
-      "updatedAt": "2026-09-30T04:14:15.728Z"
+      "updatedAt": "2026-09-30T04:14:15.728Z",
+      "canon": true
     },
     {
       "id": "zam-wesell",
@@ -1830,7 +2015,8 @@
       "image": "media/characters/zam-wesell-aaf1aa58.webp",
       "createdAt": "2026-10-10T04:47:27.393Z",
       "updatedAt": "2026-10-10T04:47:27.393Z",
-      "wiki": "Zam Wesell"
+      "wiki": "Zam Wesell",
+      "canon": true
     }
   ]
 }

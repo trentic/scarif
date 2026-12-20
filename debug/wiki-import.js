@@ -42,7 +42,7 @@ const KINDS = {
     skip: /^(Unidentified|List of|Jedi Order|Sith Order|Order of)\b/i,
     name: (title) => baseTitle(title).slice(0, 60),
     same: (a, b) => nameKey(a) === nameKey(b),
-    add: (gh, list) => addCharacters(gh, list.map(({ r, image }) => ({ name: r.name, side: r.side, power: r.power, image, wiki: r.title }))),
+    add: (gh, list) => addCharacters(gh, list.map(({ r, image }) => ({ name: r.name, side: r.side, power: r.power, image, wiki: r.title, canon: r.canon }))),
     fixPictures: true,
   },
   blasters: {
@@ -575,7 +575,7 @@ export function openWikiImport({ kind = 'characters', gh, entries, toast, onAuth
       const fills = ready.filter(({ r }) => r.fillFor);
       const fresh = ready.filter(({ r }) => !r.fillFor);
       let archive = null;
-      if (fills.length) archive = await setCharacterImages(gh, fills.map(({ r, image }) => ({ id: r.fillFor.id, image, wiki: r.title })));
+      if (fills.length) archive = await setCharacterImages(gh, fills.map(({ r, image }) => ({ id: r.fillFor.id, image, wiki: r.title, canon: r.canon })));
       return fresh.length ? K.add(gh, fresh) : archive;
     }, 'Saved');
   };
@@ -583,7 +583,7 @@ export function openWikiImport({ kind = 'characters', gh, entries, toast, onAuth
   const savePictures = () => {
     const list = picked();
     if (list.length && !saving) {
-      saveInBatches(list, (ready) => setCharacterImages(gh, ready.map(({ r, image }) => ({ id: r.entry.id, image, wiki: r.title }))), 'Pictures saved:');
+      saveInBatches(list, (ready) => setCharacterImages(gh, ready.map(({ r, image }) => ({ id: r.entry.id, image, wiki: r.title, canon: r.canon }))), 'Pictures saved:');
     }
   };
 

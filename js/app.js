@@ -22,6 +22,7 @@ const modules = {
   whowouldwin: () => import('./games/whowouldwin.js'),
   character: () => import('./games/character.js'),
   wordle: () => import('./games/wordle.js'),
+  squad: () => import('./games/squad/index.js'),
 };
 
 let stopCurrent = () => {};
