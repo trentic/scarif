@@ -17,7 +17,7 @@ import { showScreen } from '../../engine.js';
 import { sfx } from '../../sfx.js';
 import { h, iconButton, wait } from '../../ui.js';
 import { installAdmin } from './admin.js';
-import { buildGrid, loadSquadData, oddsFor } from './data.js';
+import { buildGrid, dieFor, loadSquadData, oddsFor } from './data.js';
 import { cleanSeed, makeRng, randomSeed } from './rng.js';
 
 const MODE_KEY = 'scarif.squad.mode';
@@ -83,7 +83,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
     h('div', { class: 'sq-seed-tag' }, `${blind ? '🙈 BLIND · ' : ''}SEED ${seed}`),
     ...children,
-    h('div', { class: 'sq-credit' }, 'Names & pictures: Wookieepedia (CC BY-SA)'),
+    h('div', { class: 'sq-credit' }, 'Character names: Wookieepedia (CC BY-SA)'),
     settings.safeZones ? h('div', { class: 'sq-facecam' }, 'FACE CAM') : null,
   );
   const show = (el) => { if (alive) showScreen(stage, el); };
@@ -274,7 +274,8 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
       const round = scenario.rounds[index];
       const choices = round.choices.slice(0, 3).map((ch) => {
         const member = squad.find((m) => m.role === ch.role);
-        return { ...ch, member, odds: oddsFor(data.config, ch, member) };
+        const odds = oddsFor(data.config, ch, member);
+        return { ...ch, member, odds, die: dieFor(odds) };
       });
       let chosen = false;
       const dice = h('div', { class: 'sq-dice' });
@@ -285,7 +286,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
           h('div', { class: 'sq-choice-sub' },
             ch.member?.alive ? `${data.config.roles[ch.role]?.label || ch.role}: ${ch.member.name}` : `${data.config.roles[ch.role]?.label || ch.role} down!`),
         ),
-        h('div', { class: 'sq-odds' }, `${ch.odds}%`),
+        h('div', { class: 'sq-odds' }, h('b', {}, `${ch.die.hits} in ${ch.die.sides}`), h('small', {}, 'ODDS OF SUCCEEDING')),
       ));
       show(frame('sq-round',
         squadStrip(squad),
@@ -304,16 +305,18 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         if (chosen) return;
         chosen = true;
         buttons.forEach((b, j) => b.classList.add(j === i ? 'chosen' : 'faded'));
-        const roll = rng.int(1, 100);
-        const success = roll <= ch.odds;
+        const { hits, sides } = ch.die;
+        const roll = rng.int(1, sides);
+        const need = sides - hits + 1; // success on the top `hits` faces
+        const success = roll >= need;
         // Rolling: numbers spin, then land on the roll.
         dice.replaceChildren(
-          h('div', { class: 'sq-need' }, `NEED ${ch.odds} OR LESS`),
+          h('div', { class: 'sq-need' }, `ROLLING A ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
           h('div', { class: 'sq-roll' }, '–'),
         );
         const rollEl = dice.querySelector('.sq-roll');
         for (let t = 0; t < 12; t++) {
-          rollEl.textContent = 1 + Math.floor(Math.random() * 100);
+          rollEl.textContent = 1 + Math.floor(Math.random() * sides);
           if (t % 3 === 0) sfx.tick();
           await wait(55 + t * 6);
           if (!alive) return;

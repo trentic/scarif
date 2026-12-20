@@ -107,3 +107,15 @@ export function oddsFor(config, choice, member) {
   const odds = member && member.alive ? choice.odds + member.bonus : choice.odds - (config.emptySeatPenalty ?? 25);
   return Math.max(5, Math.min(95, Math.round(odds)));
 }
+
+// Viewers read "1 in 3" faster than "35%", so each chance is snapped to the
+// nearest friendly fraction and rolled on a die with that many sides: success
+// is any of the top `hits` faces. The roll uses the same die, so the shown
+// odds are the real odds.
+const FRACTIONS = [[1, 20], [1, 10], [1, 8], [1, 6], [1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [9, 10], [19, 20]];
+export function dieFor(percent) {
+  const p = Math.max(5, Math.min(95, percent)) / 100;
+  let best = FRACTIONS[0];
+  for (const f of FRACTIONS) if (Math.abs(f[0] / f[1] - p) < Math.abs(best[0] / best[1] - p)) best = f;
+  return { hits: best[0], sides: best[1] };
+}

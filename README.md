@@ -171,6 +171,7 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 | C | $2 | 0 |
 | D | $1 | −10 |
 
+- **How odds are shown:** each choice's chance (scenario `odds` + tier bonus, in %) is snapped to the nearest simple fraction (1 in 20, 1 in 10, 1 in 6, 1 in 5, 1 in 4, 1 in 3, 2 in 5, 1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 5 in 6, 9 in 10, 19 in 20). It's shown as e.g. "2 in 5 · ODDS OF SUCCEEDING" and rolled on a die with that many sides, so the shown odds are the real odds.
 - Edit `tiers` to retune the price and bonus of each tier. `emptySeatPenalty` is subtracted when the squad member a choice needs has died.
 - `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
 - New characters that are not listed get `defaultTier` (C).
