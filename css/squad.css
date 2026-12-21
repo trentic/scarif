@@ -215,7 +215,7 @@
 .sq-lobby-hint { margin-top: 12px; font-size: 26px; color: var(--dim); }
 .lobby:has(.sq-lobby) .glyph { width: 150px; height: 150px; font-size: 76px; margin-top: 0; }
 .lobby:has(.sq-lobby) h1 { margin-top: 20px; }
-.lobby:has(.sq-lobby) .tagline { display: none; }
+.lobby:has(.sq-lobby) .tag { display: none; }
 .sq-lobby .seg button { min-height: 76px; padding: 0 26px; font-size: 30px; }
 .sq-lobby .title { margin-top: 10px; }
 
@@ -249,3 +249,39 @@
 .sq-admin-tiers button[aria-pressed='true'] { background: var(--tier); border-color: var(--tier); color: #05080d; }
 .sq-admin .tier-S { --tier: #ffc940; } .sq-admin .tier-A { --tier: #c08bff; } .sq-admin .tier-B { --tier: #2de2ff; }
 .sq-admin .tier-C { --tier: #3dff8a; } .sq-admin .tier-D { --tier: #9aa8ba; }
+
+/* --- power roll -------------------------------------------------------------------------- */
+.sq-pw-head { left: 40px; right: 40px; top: 172px; display: grid; gap: 4px; }
+.sq-pw-head small { font-family: var(--font-display); font-size: 34px; letter-spacing: 0.3em; color: var(--red); }
+.sq-pw-head b { font-family: var(--font-display); font-size: 50px; font-weight: 900; line-height: 1.05; color: var(--gold); text-transform: uppercase; }
+.sq-pw-rows { left: 30px; right: 30px; top: 300px; display: grid; gap: 10px; }
+.sq-pw-row {
+  height: 118px; padding: 10px 22px 10px 10px; border-radius: 20px;
+  display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 20px;
+  border: 3px solid color-mix(in srgb, var(--tier) 55%, var(--line));
+  background: color-mix(in srgb, var(--tier) 9%, var(--panel));
+  opacity: 0.35; transition: opacity 0.25s;
+}
+.sq-pw-row.in { opacity: 1; animation: sq-pop 0.3s; }
+.sq-pw-pic { width: 96px; height: 96px; border-radius: 14px; object-fit: cover; object-position: top; background: #0b1220; display: grid; place-items: center; }
+.sq-pw-pic .sq-initials { font-size: 40px; }
+.sq-pw-who { min-width: 0; display: grid; gap: 4px; }
+.sq-pw-who b { font-size: 40px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq-pw-who small { font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq-pw-bar { height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.sq-pw-bar i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--tier); box-shadow: 0 0 18px var(--tier); transition: width 0.45s ease-out; }
+.sq-pw-row.in .sq-pw-bar i { width: var(--w); }
+.sq-pw-pts { font-family: var(--font-display); font-size: 58px; font-weight: 900; color: var(--tier); min-width: 120px; text-align: right; }
+.sq-pw-sum { left: 30px; right: 130px; top: 958px; height: 156px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sq-pw-total, .sq-pw-odds { border-radius: 22px; border: 3px solid var(--line); background: var(--panel); display: grid; place-content: center; text-align: center; gap: 4px; }
+.sq-pw-total b, .sq-pw-odds b { font-family: var(--font-display); font-size: 84px; font-weight: 900; line-height: 1; white-space: nowrap; }
+.sq-pw-total small, .sq-pw-odds small { font-size: 26px; letter-spacing: 0.16em; color: var(--muted); }
+.sq-pw-odds b { color: var(--dim); }
+.sq-pw-odds.in { animation: sq-pop 0.35s; }
+.sq-pw-odds.good { border-color: var(--green); } .sq-pw-odds.good b { color: var(--green); }
+.sq-pw-odds.bad { border-color: var(--red); } .sq-pw-odds.bad b { color: var(--red); }
+.sq-pw-dice { top: 1128px; height: 300px; }
+.sq-pw-line { left: 60px; right: 60px; top: 862px; text-align: center; font-family: var(--font-display); font-size: 30px; color: var(--gold); letter-spacing: 0.06em; }
+.sq-lobby-pair { display: flex; justify-content: center; gap: 30px; }
+.sq-lobby-pair .seg { flex-wrap: nowrap; gap: 10px; }
+.sq-lobby .sq-lobby-pair .seg button { padding: 0 18px; white-space: nowrap; }

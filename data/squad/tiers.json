@@ -1,34 +1,41 @@
 {
-  "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png). Lore-accurate mode: each entry's 'eras' lists the eras it belongs to (keys of 'eras'); a scenario's 'era' picks who can be drafted. Entries with no eras are left out of lore-accurate drafts.",
+  "_readme": "Squad: Survive tuning. Edit by hand or with the in-game admin panel (press ~ on the game's screen). Tiers set price and survival bonus; entries without a tier use defaultTier. Roles decide who can appear in each draft row: everyone in the listed archive groups, plus 'include', minus 'exclude' (character ids from data/characters.json). Optional per-entry 'render': a picture path for your own artwork (e.g. media/squad/rex.png). Lore-accurate mode: each entry's 'eras' lists the eras it belongs to (keys of 'eras'); a scenario's 'era' picks who can be drafted. Entries with no eras are left out of lore-accurate drafts. Power roll mode: each squad member adds their tier's 'power' plus a -5..+5 fight bonus (their Who Would Win? strength); at 'powerPar' (or a scenario's own 'powerPar') the odds of surviving are even, and every 'powerSpread' points above or below shifts them.",
   "budget": 15,
   "defaultTier": "C",
   "useArchiveImages": true,
   "emptySeatPenalty": 25,
+  "powerPar": 60,
+  "powerSpread": 8,
   "tiers": {
     "S": {
       "price": 5,
       "bonus": 30,
-      "label": "Legend"
+      "label": "Legend",
+      "power": 24
     },
     "A": {
       "price": 4,
       "bonus": 18,
-      "label": "Elite"
+      "label": "Elite",
+      "power": 16
     },
     "B": {
       "price": 3,
       "bonus": 8,
-      "label": "Veteran"
+      "label": "Veteran",
+      "power": 11
     },
     "C": {
       "price": 2,
       "bonus": 0,
-      "label": "Regular"
+      "label": "Regular",
+      "power": 7
     },
     "D": {
       "price": 1,
       "bonus": -10,
-      "label": "Rookie"
+      "label": "Rookie",
+      "power": 3
     }
   },
   "eras": {

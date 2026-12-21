@@ -3,6 +3,7 @@
 // the tier config (data/squad/tiers.json) and the scenarios
 // (data/squad/scenarios/*.json, listed in index.json).
 import { loadArchive, SITE_ROOT } from '../../archive.js';
+import { strength } from '../../registry.js';
 
 export const TIERS = ['S', 'A', 'B', 'C', 'D'];
 export const ROW_ORDER = ['leader', 'pilot', 'gunner', 'hunter', 'droid'];
@@ -121,6 +122,7 @@ function card(config, c, tier, role) {
     tier,
     price: priceOf(config, tier),
     bonus: bonusOf(config, tier),
+    fight: strength(c), // fight strength 0–100, as in Who Would Win?
     render: config.entries?.[c.id]?.render || null, // your own artwork, optional
     // Picture shown on the card: your render if set, else the archive picture
     // (turn that off with "useArchiveImages": false in tiers.json).
@@ -133,6 +135,22 @@ function card(config, c, tier, role) {
 export function oddsFor(config, choice, member) {
   const odds = member && member.alive ? choice.odds + member.bonus : choice.odds - (config.emptySeatPenalty ?? 25);
   return Math.max(5, Math.min(95, Math.round(odds)));
+}
+
+// Power roll: a squad member's power is their tier's `power` plus a fight
+// bonus from -5 to +5 (their Who Would Win? strength: 50 = 0, every 10 points
+// = 1), so Yoda outweighs a weaker Legend. The squad's total sets the chance
+// (0–100) of surviving: at the scenario's par (powerPar, else tiers.json
+// powerPar) it's a coin flip; every `powerSpread` points above or below moves
+// it along an S-curve, kept between 5 and 95.
+const DEFAULT_POWER = { S: 24, A: 16, B: 11, C: 7, D: 3 };
+export const fightBonus = (m) => Math.max(-5, Math.min(5, Math.round(((m.fight ?? 50) - 50) / 10)));
+export const powerOf = (config, m) => Math.max(1, (config.tiers?.[m.tier]?.power ?? DEFAULT_POWER[m.tier] ?? 7) + fightBonus(m));
+export function survivalOdds(config, scenario, total) {
+  const par = scenario?.powerPar ?? config.powerPar ?? 60;
+  const spread = config.powerSpread ?? 8;
+  const p = 100 / (1 + Math.exp(-(total - par) / spread));
+  return Math.max(5, Math.min(95, Math.round(p)));
 }
 
 // Viewers read "1 in 3" faster than "35%", so each chance is snapped to the

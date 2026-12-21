@@ -172,6 +172,15 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 - **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
 - **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
 
+### Power roll (lobby: Game → ⚡ Power roll)
+
+No play calls. After the draft and the scenario intro, a power check adds up the squad:
+
+- Each member's power = their tier's `power` in `tiers.json` (S 24 · A 16 · B 11 · C 7 · D 3) **plus a fight bonus from −5 to +5** from their Who Would Win? strength. So Yoda (+29) outweighs a weaker Legend like Sana Starros (+27), and C-3PO adds next to nothing.
+- The total sets the **odds of surviving**, shown as "N in M". At `powerPar` (60) it's 1 in 2; every `powerSpread` (8) points above or below shifts it along an S-curve, kept between 1 in 20 and 19 in 20. Two Legends plus cheap filler ≈ 5 in 6 to 9 in 10; five $3 Veterans ≈ 1 in 2 to 3 in 5; five rookies = 1 in 20.
+- One M-sided die roll decides SURVIVED or WIPED. The ending names who carried the squad (the strongest pick) or the weak link (the weakest pick).
+- To make one scenario harder or easier, give it its own `"powerPar"` (higher = harder).
+
 ### Tiers — `data/squad/tiers.json`
 
 | Tier | Price | Survival bonus |

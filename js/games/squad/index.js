@@ -10,6 +10,12 @@
 //            roll kills that member.
 //   Outcome  SURVIVED if enough rolls succeed (the scenario's winAt), else WIPED.
 //
+// Power roll (lobby "Game" switch): no play calls. After the intro, each squad
+// member adds power by tier (tiers.json `power`) plus a -5..+5 fight bonus from
+// their Who Would Win? strength, the total sets the odds of
+// surviving (vs the scenario's `powerPar`, default tiers.json `powerPar`) and
+// one die roll decides it. Legends carry; a squad of rookies is doomed.
+//
 // Modes: Normal (prices shown) or Blind (prices and tiers hidden until each
 // pick is locked). A seed makes a run repeatable: same seed + same picks and
 // play calls = same grid, scenario and rolls.
@@ -17,13 +23,14 @@ import { showScreen } from '../../engine.js';
 import { sfx } from '../../sfx.js';
 import { h, iconButton, wait } from '../../ui.js';
 import { installAdmin } from './admin.js';
-import { buildGrid, dieFor, eraLabel, loadScenarioList, loadSquadData, oddsFor, scenarioEras } from './data.js';
+import { buildGrid, dieFor, eraLabel, fightBonus, loadScenarioList, loadSquadData, oddsFor, powerOf, scenarioEras, survivalOdds } from './data.js';
 import { cleanSeed, makeRng, randomSeed } from './rng.js';
 
 const MODE_KEY = 'scarif.squad.mode';
 const SEED_KEY = 'scarif.squad.seed';
 const SCEN_KEY = 'scarif.squad.scenario'; // scenario file, or '' for random
 const LORE_KEY = 'scarif.squad.lore'; // 'on' = lore-accurate draft
+const PLAY_KEY = 'scarif.squad.play'; // 'power' = power roll, else adventure
 const store = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -52,6 +59,7 @@ export function lobby({ refresh }) {
       : "Only characters from the era of whichever scenario comes up.";
   const mode = store.get(MODE_KEY) === 'blind' ? 'blind' : 'normal';
   const seed = cleanSeed(store.get(SEED_KEY));
+  const play = store.get(PLAY_KEY) === 'power' ? 'power' : '';
   const seg = (id, label) => h('button', {
     'aria-pressed': String(id === mode),
     onclick: () => { store.set(MODE_KEY, id); refresh(); },
@@ -64,6 +72,12 @@ export function lobby({ refresh }) {
   return {
     ready: true,
     extra: h('div', { class: 'hl-choose sq-lobby' },
+      h('div', { class: 'sq-lobby-pair' },
+        h('div', {}, h('div', { class: 'title' }, 'Game'),
+          h('div', { class: 'seg' }, pickBtn(PLAY_KEY, '', play, '🎬 Adventure'), pickBtn(PLAY_KEY, 'power', play, '⚡ Power roll'))),
+        h('div', {}, h('div', { class: 'title' }, 'Draft'),
+          h('div', { class: 'seg' }, seg('normal', '💲 Normal'), seg('blind', '🙈 Blind')))),
+      h('div', { class: 'sq-lobby-hint' }, play ? 'No choices: squad power sets the odds, one roll decides.' : 'Three play calls, each one rolled.'),
       h('div', { class: 'title' }, 'Scenario'),
       h('div', { class: 'seg sq-scen-pick' },
         pickBtn(SCEN_KEY, '', scenFile, '🎲 Random'),
@@ -71,14 +85,12 @@ export function lobby({ refresh }) {
       h('div', { class: 'title' }, 'Characters'),
       h('div', { class: 'seg' }, pickBtn(LORE_KEY, '', lore ? 'on' : '', '🌌 Any era'), pickBtn(LORE_KEY, 'on', lore ? 'on' : '', '📜 Lore accurate')),
       h('div', { class: 'sq-lobby-hint' }, eraNote),
-      h('div', { class: 'title' }, 'Draft'),
-      h('div', { class: 'seg' }, seg('normal', '💲 Normal'), seg('blind', '🙈 Blind')),
       h('div', { class: 'title' }, 'Seed'),
       h('div', { class: 'sq-seed-row' }, seedInput,
         seed ? h('button', { class: 'btn ghost sq-seed-clear', onclick: () => { store.set(SEED_KEY, ''); refresh(); } }, 'Random') : null),
       h('div', { class: 'sq-lobby-hint' }, seed ? 'Same seed + same picks = the same run, for re-takes.' : 'Leave empty for a new run every time. Type one to repeat a run.'),
     ),
-    facts: `${scen ? scen.title : 'Random scenario'} · ${lore ? 'lore accurate' : 'any era'} · ${mode === 'blind' ? 'blind draft' : 'normal draft'}${seed ? ` · seed ${seed}` : ''}`,
+    facts: `${play ? 'Power roll · ' : ''}${scen ? scen.title : 'Random scenario'} · ${lore ? 'lore accurate' : 'any era'} · ${mode === 'blind' ? 'blind draft' : 'normal draft'}${seed ? ` · seed ${seed}` : ''}`,
   };
 }
 
@@ -98,6 +110,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
 
   const blind = store.get(MODE_KEY) === 'blind';
   const lore = store.get(LORE_KEY) === 'on';
+  const powerMode = store.get(PLAY_KEY) === 'power';
   const seed = cleanSeed(store.get(SEED_KEY)) || randomSeed();
   const rng = makeRng(seed);
 
@@ -105,7 +118,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   // and (with the safe-zone overlay on) the face-cam area.
   const frame = (cls, ...children) => h('div', { class: `screen sq-screen ${cls}` },
     h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
-    h('div', { class: 'sq-seed-tag' }, `${blind ? '🙈 BLIND · ' : ''}${lore ? '📜 LORE · ' : ''}SEED ${seed}`),
+    h('div', { class: 'sq-seed-tag' }, `${powerMode ? '⚡ POWER · ' : ''}${blind ? '🙈 BLIND · ' : ''}${lore ? '📜 LORE · ' : ''}SEED ${seed}`),
     ...children,
     h('div', { class: 'sq-credit' }, 'Character names: Wookieepedia (CC BY-SA)'),
     settings.safeZones ? h('div', { class: 'sq-facecam' }, 'FACE CAM') : null,
@@ -267,7 +280,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
 
   function intro(squadCards) {
     const squad = squadCards.map((c) => ({ ...c, alive: true }));
-    const go = () => { if (!started) { started = true; rounds(squad); } };
+    const go = () => { if (!started) { started = true; (powerMode ? powerCheck : rounds)(squad); } };
     let started = false;
     show(frame('sq-intro',
       h('div', { class: 'sq-intro-card', onclick: go },
@@ -339,7 +352,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         const success = roll >= need;
         // Rolling: numbers spin, then land on the roll.
         dice.replaceChildren(
-          h('div', { class: 'sq-need' }, `ROLLING A ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
+          h('div', { class: 'sq-need' }, `ROLLING ${/^(8|11|18)$/.test(String(sides)) ? 'AN' : 'A'} ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
           h('div', { class: 'sq-roll' }, '–'),
         );
         const rollEl = dice.querySelector('.sq-roll');
@@ -377,6 +390,97 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         later(next, 1900);
       }
     }
+  }
+
+  // --- 3b. power roll ---------------------------------------------------------------------------
+
+  async function powerCheck(squad) {
+    const members = squad.map((m) => ({ ...m, power: powerOf(data.config, m), bonus: fightBonus(m) }));
+    const total = members.reduce((n, m) => n + m.power, 0);
+    const percent = survivalOdds(data.config, scenario, total);
+    const { hits, sides } = dieFor(percent);
+    const maxPower = Math.max(30, ...members.map((m) => m.power));
+    const totalEl = h('b', {}, '0');
+    const oddsEl = h('div', { class: 'sq-pw-odds' }, h('b', {}, '?'), h('small', {}, 'ODDS OF SURVIVING'));
+    const dice = h('div', { class: 'sq-dice sq-pw-dice' });
+    const rows = members.map((m, i) => h('div', { class: `sq-pw-row tier-${m.tier}`, style: `--w:${Math.max(4, Math.round((m.power / maxPower) * 100))}%` },
+      m.image ? h('img', { class: 'sq-pw-pic', src: m.image, alt: '' }) : h('div', { class: 'sq-pw-pic' }, initials(m.name)),
+      h('div', { class: 'sq-pw-who' },
+        h('b', {}, m.name),
+        h('small', {}, `${money(m.price)} ${data.config.tiers[m.tier]?.label || m.tier} · fight ${m.bonus >= 0 ? '+' : '−'}${Math.abs(m.bonus)}`),
+        h('div', { class: 'sq-pw-bar' }, h('i', {}))),
+      h('div', { class: 'sq-pw-pts' }, `+${m.power}`),
+    ));
+    let skip = false;
+    const pause = async (ms) => { if (!skip) await wait(ms); return alive; };
+    show(frame('sq-power',
+      h('div', { class: 'sq-pw-head' }, h('small', {}, 'POWER CHECK'), h('b', {}, scenario.title)),
+      h('div', { class: 'sq-pw-rows' }, rows),
+      h('div', { class: 'sq-pw-sum' }, h('div', { class: 'sq-pw-total' }, h('small', {}, 'SQUAD POWER'), totalEl), oddsEl),
+      dice,
+    ));
+    keyHandler = (e) => { if (e.key === 'Escape') exit(); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip = true; } };
+    // Each member's power fills in, the total counts up.
+    let running = 0;
+    for (const [i, m] of members.entries()) {
+      if (!(await pause(i ? 380 : 250))) return;
+      rows[i].classList.add('in');
+      running += m.power;
+      totalEl.textContent = running;
+      sfx.tick();
+    }
+    if (!(await pause(450))) return;
+    oddsEl.firstChild.textContent = `${hits} in ${sides}`;
+    oddsEl.classList.add('in', percent >= 50 ? 'good' : 'bad');
+    sfx.choose();
+    if (!(await pause(900))) return;
+    const roll = rng.int(1, sides);
+    const need = sides - hits + 1;
+    const survived = roll >= need;
+    dice.replaceChildren(
+      h('div', { class: 'sq-need' }, `ROLLING ${/^(8|11|18)$/.test(String(sides)) ? 'AN' : 'A'} ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
+      h('div', { class: 'sq-roll' }, '–'),
+    );
+    const rollEl = dice.querySelector('.sq-roll');
+    for (let t = 0; t < 14; t++) {
+      rollEl.textContent = 1 + Math.floor(Math.random() * sides);
+      if (t % 3 === 0) sfx.tick();
+      await wait(skip ? 20 : 55 + t * 7);
+      if (!alive) return;
+    }
+    rollEl.textContent = roll;
+    rollEl.classList.add(survived ? 'win' : 'lose');
+    (survived ? sfx.correct : sfx.wrong)();
+    let done = false;
+    const next = () => { if (!alive || done) return; done = true; powerOutcome(members, total, survived, `${hits} in ${sides}`); };
+    keyHandler = (e) => { if (e.key === 'Escape') exit(); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
+    dice.onclick = next;
+    later(next, 1500);
+  }
+
+  function powerOutcome(members, total, survived, odds) {
+    // Survived: the strongest pick carried it. Wiped: the weakest pick sank it.
+    const byPower = [...members].sort((a, b) => b.power - a.power || b.price - a.price);
+    const star = survived ? byPower[0] : byPower[byPower.length - 1];
+    const tierName = (m) => `${money(m.price)} ${data.config.tiers[m.tier]?.label || m.tier}`;
+    const recap = survived ? `${star.name} (${tierName(star)}) carried the squad.` : `${star.name} (${tierName(star)}) was the weak link.`;
+    show(frame(`sq-outcome ${survived ? 'survived' : 'wiped'}`,
+      h('div', { class: 'sq-outcome-word' }, survived ? 'SURVIVED' : 'WIPED'),
+      h('div', { class: 'sq-outcome-story' }, survived ? scenario.survived : scenario.wiped),
+      h('div', { class: 'sq-recap' }, recap),
+      h('div', { class: 'sq-survivors' },
+        members.map((m) => h('div', { class: survived ? 'alive' : 'dead' },
+          h('span', {}, survived ? '✓' : '✗'), h('b', {}, m.name), h('small', {}, `+${m.power} · ${money(m.price)}`)))),
+      h('div', { class: 'sq-pw-line' }, `SQUAD POWER ${total} · ODDS WERE ${odds.toUpperCase()}`),
+      h('div', { class: 'sq-outcome-actions' },
+        h('button', { class: 'btn sq-replay', onclick: replay }, '↻ Replay'),
+      ),
+    ));
+    (survived ? sfx.fanfare : sfx.wrong)();
+    keyHandler = (e) => {
+      if (e.key === 'Escape') exit();
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); }
+    };
   }
 
   // --- 4. outcome -------------------------------------------------------------------------------
