@@ -193,6 +193,7 @@ No play calls. After the draft and the scenario intro, a power check adds up the
 | D | $1 | −10 |
 
 - **How odds are shown:** each choice's chance (scenario `odds` + tier bonus, in %) is snapped to the nearest simple fraction (1 in 20, 1 in 10, 1 in 6, 1 in 5, 1 in 4, 1 in 3, 2 in 5, 1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 5 in 6, 9 in 10, 19 in 20). It's shown as e.g. "2 in 5 · ODDS OF SUCCEEDING" and the wheel's green slice is exactly that big, so the shown odds are the real odds.
+- **How the wheel stops:** a second hidden roll picks the finish: safe (40%, well inside the slice), almost (30%, stops just short of the other slice) or over (30%, creeps just past the line). It never changes the result or the odds. Tune it in `FINISHES` in `js/games/squad/wheel.js`.
 - Edit `tiers` to retune the price and bonus of each tier. `emptySeatPenalty` is subtracted when the squad member a choice needs has died.
 - `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
 - New characters that are not listed get `defaultTier` (C).

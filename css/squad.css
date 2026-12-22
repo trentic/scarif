@@ -180,7 +180,7 @@
 .sq-wheel.done .sq-mark { opacity: 1; animation: sq-pop 0.35s; }
 .sq-wheel.win .sq-mark { background: #19a045; } .sq-wheel.lose .sq-mark { background: #d92231; }
 .sq-wheel.win path.lose { fill: #6a1a2c; } .sq-wheel.lose path.win { fill: #1c4f35; } /* the slice it missed */
-.sq-verdict { font-family: var(--font-display); font-size: 110px; font-weight: 900; line-height: 1; animation: sq-pop 0.35s; }
+.sq-verdict { width: max-content; margin: 0 auto; font-family: var(--font-display); font-size: 110px; font-weight: 900; line-height: 1; animation: sq-pop 0.35s; }
 .sq-verdict.win { color: var(--green); } .sq-verdict.lose { color: var(--red); }
 @keyframes sq-pop { 50% { transform: scale(1.2); } }
 .sq-result { display: grid; gap: 6px; font-size: 36px; animation: sq-reveal 0.3s ease-out; }

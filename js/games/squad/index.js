@@ -115,6 +115,8 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   const powerMode = store.get(PLAY_KEY) === 'power';
   const seed = cleanSeed(store.get(SEED_KEY)) || randomSeed();
   const rng = makeRng(seed);
+  // How each wheel stops, from the seed too, but apart from `rng` so it never shifts a result.
+  const spinLuck = (n) => makeRng(`${seed}/wheel/${n}`).next;
 
   // Every screen shares this frame: home button, seed tag, Wookieepedia credit
   // and (with the safe-zone overlay on) the face-cam area.
@@ -355,7 +357,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         wheelBox.closest('.sq-screen').classList.add('spinning');
         const wheel = makeWheel({ hits, sides, win: ch.member?.alive ? 'LIVE' : 'WIN', lose: 'FAIL' });
         wheelBox.replaceChildren(wheel.el);
-        if (!(await wheel.spin(roll, { ms: 2400, hold: 500, alive: () => alive }))) return;
+        if (!(await wheel.spin(roll, { luck: spinLuck(index), ms: 2400, hold: 500, alive: () => alive }))) return;
         const who = ch.member;
         const hadMember = Boolean(who?.alive);
         if (!success && hadMember) who.alive = false;
@@ -431,7 +433,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     const wheel = makeWheel({ hits, sides, win: 'LIVE', lose: 'WIPED' });
     wheelBox.replaceChildren(wheel.el);
     wheelBox.closest('.sq-screen').classList.add('spinning');
-    if (!(await wheel.spin(roll, { ms: 3400, hold: 700, alive: () => alive, quick: () => skip }))) return;
+    if (!(await wheel.spin(roll, { luck: spinLuck('power'), ms: 3400, hold: 700, alive: () => alive, quick: () => skip }))) return;
     wheelBox.append(h('div', { class: `sq-verdict ${survived ? 'win' : 'lose'}` }, survived ? 'THEY LIVE!' : 'WIPED!'));
     (survived ? sfx.correct : sfx.wrong)();
     let done = false;
