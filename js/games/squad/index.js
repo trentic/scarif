@@ -20,6 +20,7 @@
 // pick is locked). A seed makes a run repeatable: same seed + same picks and
 // play calls = same grid, scenario and rolls.
 import { showScreen } from '../../engine.js';
+import { worldClass, worldOf } from '../../worlds.js';
 import { sfx } from '../../sfx.js';
 import { h, iconButton, wait } from '../../ui.js';
 import { installAdmin } from './admin.js';
@@ -74,16 +75,16 @@ export function lobby({ refresh }) {
     extra: h('div', { class: 'hl-choose sq-lobby' },
       h('div', { class: 'sq-lobby-pair' },
         h('div', {}, h('div', { class: 'title' }, 'Game'),
-          h('div', { class: 'seg' }, pickBtn(PLAY_KEY, '', play, '🎬 Adventure'), pickBtn(PLAY_KEY, 'power', play, '⚡ Power roll'))),
+          h('div', { class: 'seg' }, pickBtn(PLAY_KEY, '', play, 'Adventure'), pickBtn(PLAY_KEY, 'power', play, 'Power roll'))),
         h('div', {}, h('div', { class: 'title' }, 'Draft'),
-          h('div', { class: 'seg' }, seg('normal', '💲 Normal'), seg('blind', '🙈 Blind')))),
+          h('div', { class: 'seg' }, seg('normal', 'Normal'), seg('blind', 'Blind')))),
       h('div', { class: 'sq-lobby-hint' }, play ? 'No choices: squad power sets the odds, one roll decides.' : 'Three play calls, each one rolled.'),
       h('div', { class: 'title' }, 'Scenario'),
       h('div', { class: 'seg sq-scen-pick' },
-        pickBtn(SCEN_KEY, '', scenFile, '🎲 Random'),
+        pickBtn(SCEN_KEY, '', scenFile, 'Random'),
         list.map((s) => pickBtn(SCEN_KEY, s.file, scenFile, s.title))),
       h('div', { class: 'title' }, 'Characters'),
-      h('div', { class: 'seg' }, pickBtn(LORE_KEY, '', lore ? 'on' : '', '🌌 Any era'), pickBtn(LORE_KEY, 'on', lore ? 'on' : '', '📜 Lore accurate')),
+      h('div', { class: 'seg' }, pickBtn(LORE_KEY, '', lore ? 'on' : '', 'Any era'), pickBtn(LORE_KEY, 'on', lore ? 'on' : '', 'Lore accurate')),
       h('div', { class: 'sq-lobby-hint' }, eraNote),
       h('div', { class: 'title' }, 'Seed'),
       h('div', { class: 'sq-seed-row' }, seedInput,
@@ -118,7 +119,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
   // and (with the safe-zone overlay on) the face-cam area.
   const frame = (cls, ...children) => h('div', { class: `screen sq-screen ${cls}` },
     h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
-    h('div', { class: 'sq-seed-tag' }, `${powerMode ? '⚡ POWER · ' : ''}${blind ? '🙈 BLIND · ' : ''}${lore ? '📜 LORE · ' : ''}SEED ${seed}`),
+    h('div', { class: 'sq-seed-tag' }, `${powerMode ? 'POWER · ' : ''}${blind ? 'BLIND · ' : ''}${lore ? 'LORE · ' : ''}SEED ${seed}`),
     ...children,
     h('div', { class: 'sq-credit' }, 'Character names: Wookieepedia (CC BY-SA)'),
     settings.safeZones ? h('div', { class: 'sq-facecam' }, 'FACE CAM') : null,
@@ -202,7 +203,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
       );
       board.replaceChildren(...row.options.map((opt, i) => {
         const el = h('button', { class: `sq-card tier-${opt.tier} ${blind ? 'blind' : ''}`, style: `animation-delay:${i * 60}ms`, onclick: () => pick(row, opt, el) },
-          h('div', { class: 'sq-pic' },
+          h('div', { class: `sq-pic ${worldClass(worldOf(opt))}` },
             opt.image
               ? h('img', { src: opt.image, alt: '', loading: 'eager', onerror: (e) => e.target.replaceWith(initials(opt.name)) })
               : initials(opt.name)),
@@ -284,7 +285,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     let started = false;
     show(frame('sq-intro',
       h('div', { class: 'sq-intro-card', onclick: go },
-        h('div', { class: 'sq-kicker' }, '⚠ INCOMING'),
+        h('div', { class: 'sq-kicker' }, 'INCOMING'),
         scenarioEras(scenario).length ? h('div', { class: 'sq-scen-era' }, `${eraLabel(data.config, scenarioEras(scenario))} era`) : null,
         h('div', { class: 'sq-scen-title' }, scenario.title),
         h('div', { class: 'sq-scen-text' }, scenario.intro),
@@ -404,7 +405,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     const oddsEl = h('div', { class: 'sq-pw-odds' }, h('b', {}, '?'), h('small', {}, 'ODDS OF SURVIVING'));
     const dice = h('div', { class: 'sq-dice sq-pw-dice' });
     const rows = members.map((m, i) => h('div', { class: `sq-pw-row tier-${m.tier}`, style: `--w:${Math.max(4, Math.round((m.power / maxPower) * 100))}%` },
-      m.image ? h('img', { class: 'sq-pw-pic', src: m.image, alt: '' }) : h('div', { class: 'sq-pw-pic' }, initials(m.name)),
+      m.image ? h('img', { class: `sq-pw-pic ${worldClass(worldOf(m))}`, src: m.image, alt: '' }) : h('div', { class: 'sq-pw-pic' }, initials(m.name)),
       h('div', { class: 'sq-pw-who' },
         h('b', {}, m.name),
         h('small', {}, `${money(m.price)} ${data.config.tiers[m.tier]?.label || m.tier} · fight ${m.bonus >= 0 ? '+' : '−'}${Math.abs(m.bonus)}`),

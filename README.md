@@ -16,8 +16,8 @@ A hub of Star Wars mini-games built for recording vertical (9:16) content for Ti
 
 | Game | What players do | Needs per character |
 | --- | --- | --- |
-| 🕵️ **Who’s That?** | Name the character from their picture: just 2 answers (A or B), so the picture can be big and everything stays inside the Shorts / TikTok safe zone. The wrong answer is someone from the same group with similar fan power. The lobby has the same **matchup modes** as Who Would Win?: in Jedi vs Sith (and the other versus modes) the two options are one from each side, one-group modes only show that group, and 🔥 Tough calls makes the wrong answer the closest fan-power match. It has the same ⭐ Icons only switch, and popular characters come up more often. Uses the **Picture mode** setting (clear, blur, silhouette, zoom) | picture |
-| ⚔️ **Who Would Win?** | Two random characters (any side vs any side) — tap who you think wins, then see the fan split. Uses the **Rounds** setting; **All** means unlimited matchups (tap **Finish** or press F to end). Pick a **matchup mode** in the lobby: 🎲 Anyone, ⚔️ Jedi vs Sith (Sith on red / 1, Jedi on blue / 2), 🤖 Clones vs Droids (droid on red, clone on blue), 🎯 Hunters vs Force users (bounty hunter on red vs a Jedi or Sith), 🔥 Close fights (similar fight strength), or one group only (Jedi, Sith, Hunters, Clones or Droids). The **⭐ Icons only** switch above the modes narrows any mode to the most popular characters (e.g. icons-only Jedi vs Sith; the list is in `js/icons.js`, and debug mode's ⭐ Icon box adds or removes anyone). Popular characters (higher fan power, and icons) come up more often than obscure ones. Opinion only; the end screen shows how many picks matched the fan favourite | picture |
+| 🕵️ **Who’s That?** | Name the character from their picture: just 2 answers (A or B), so the picture can be big and everything stays inside the Shorts / TikTok safe zone. The wrong answer is someone from the same group with similar fan power. The lobby has the same **matchup modes** as Who Would Win?: in Jedi vs Sith (and the other versus modes) the two options are one from each side, one-group modes only show that group, and Tough calls makes the wrong answer the closest fan-power match. It has the same Icons only switch, and popular characters come up more often. Uses the **Picture mode** setting (clear, blur, silhouette, zoom) | picture |
+| ⚔️ **Who Would Win?** | Two random characters (any side vs any side) — tap who you think wins, then see the fan split. Uses the **Rounds** setting; **All** means unlimited matchups (tap **Finish** or press F to end). Pick a **matchup mode** in the lobby: Anyone, Jedi vs Sith (Sith on red / 1, Jedi on blue / 2), Clones vs Droids (droid on red, clone on blue), Hunters vs Force users (bounty hunter on red vs a Jedi or Sith), Close fights (similar fight strength), or one group only (Jedi, Sith, Hunters, Clones or Droids). The **Icons only** switch above the modes narrows any mode to the most popular characters (e.g. icons-only Jedi vs Sith; the list is in `js/icons.js`, and debug mode's ⭐ Icon box adds or removes anyone). Popular characters (higher fan power, and icons) come up more often than obscure ones. Opinion only; the end screen shows how many picks matched the fan favourite | picture |
 
 Both games draw from one shared **archive**, which you manage in password-protected debug mode.
 
@@ -149,6 +149,7 @@ Each game gets only the archive entries that meet its `requires`. The hub shows 
 1. Add an entry to `GAMES` in `js/registry.js` with its `requires`.
 2. Create `js/games/<module>.js` exporting a `renderer` with `mount(promptEl, entry, ctx)`. It returns `{ reveal(), replay?(), destroy() }`.
 3. Register the module in the `renderers` map in `js/app.js`.
+4. Give it cover art (a world and a sticker) in `js/gameart.js`. Without it, the game gets a plain blaster.
 
 The shared engine (`js/engine.js`) already handles the countdown, answers, timer, scoring, streaks and results screen.
 
@@ -156,7 +157,7 @@ The shared engine (`js/engine.js`) already handles the countdown, answers, timer
 
 Five characters appear one at a time. Tap a slot (or press 1–5) to lock each one in at #1–#5 before you see who's next — no take-backs; a filled slot just shakes. A run takes about 20–30 seconds.
 
-- **Rank by:** 💪 Strongest (the archive's fight strength), ⭐ Most popular (fan popularity), or 🎤 Your call (no answer key — the ending just shows your ranking).
+- **Rank by:** Strongest (the archive's fight strength), Most popular (fan popularity), or Your call (no answer key — the ending just shows your ranking).
 - **Who:** anyone, icons only, or one group (Jedi, Sith, Hunters, Clones, Droids, Pilots). Picks lean towards popular characters.
 - **Ending:** for Strongest / Most popular it shows how many you got exactly right, the archive's real place for each one, and your "biggest regret" (the furthest-off pick).
 - **Seed:** type a seed in the lobby to get the same five in the same order again (for a re-take).
@@ -168,11 +169,11 @@ Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), 
 - **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically.
 - **Draft, one row per screen:** Leader → Pilot → Gunner → Bounty Hunter → Droid, five big picture cards each (keys 1–5 also pick). The squad slots at the top fill in as you go. Cards show the archive picture, or your own `render` if you set one; set `"useArchiveImages": false` in `tiers.json` to show only renders (initials otherwise).
 - **Scenario (lobby):** *Random*, or pick one to record it on purpose.
-- **Characters (lobby):** *Any era* drafts anyone canon. *📜 Lore accurate* drafts only characters from the scenario's era (Clone Wars for Order 66, Empire for Vader). If a row has nobody in that era at some price, it borrows an in-era character from another group at that price.
+- **Characters (lobby):** *Any era* drafts anyone canon. *Lore accurate* drafts only characters from the scenario's era (Clone Wars for Order 66, Empire for Vader). If a row has nobody in that era at some price, it borrows an in-era character from another group at that price.
 - **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
 - **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
 
-### Power roll (lobby: Game → ⚡ Power roll)
+### Power roll (lobby: Game → Power roll)
 
 No play calls. After the draft and the scenario intro, a power check adds up the squad:
 
@@ -245,6 +246,13 @@ Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt
 - **4:3 Landscape** — a 1440×1080 stage for long-form videos and streams. Every game has a landscape layout (quiz picture left / answers right, Who Would Win? fighters side by side, Higher or Lower cards side by side).
   - **4:3 position: Left / Center / Right** — on a 16:9 window, Left or Right leaves a quarter of the screen free for your webcam. Press **P** to cycle.
   - **4:3 empty space: Dark / Green screen** — green lets you key out the free area in OBS.
+
+## The look
+
+- `css/look.css` holds the whole look and loads last, on the game pages only. Debug mode doesn't use it.
+- `js/worlds.js` draws the nine worlds (Tatooine, Hoth, Kamino…). Each game has one, and in Who Would Win?, Blind Rank and Squad each character stands in a place that fits their side. Who's That? never does this, because the place would give the answer away.
+- `js/motion.js` moves the backgrounds. **Settings → Moving backgrounds**: On, Default (moving in 4:3, still in 9:16) or Off.
+- `js/photo.js` dresses the fighters' pictures: see-through pictures get a white sticker edge, ordinary photos a white border. `js/stickers.js` and `js/gameart.js` draw the cover art.
 
 ## Recording features
 

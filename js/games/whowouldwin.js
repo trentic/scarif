@@ -9,6 +9,19 @@ import { SIDE_IDS, SIDES, strength } from '../registry.js';
 import { sfx } from '../sfx.js';
 import { h, iconButton, wait } from '../ui.js';
 import { record, split, splitLabel } from '../votes.js';
+import { animate } from '../motion.js';
+import { photo } from '../photo.js';
+import { worldClass, worldPair } from '../worlds.js';
+
+// Names are as big as fits: css gets the width, in ems, of the whole name
+// (--full) and of its longest word (--len).
+const NAME_FONT = "800 100px 'Saira Wide'";
+const ruler = document.createElement('canvas').getContext('2d');
+export function nameStyle(name) {
+  ruler.font = `${NAME_FONT}, 'Arial Black', sans-serif`;
+  const ems = (t) => Math.max(1.5, ruler.measureText(t.toUpperCase()).width / 100 + 0.05).toFixed(2);
+  return `--full:${ems(name)};--len:${Math.max(...name.split(/\s+/).map(ems))}`;
+}
 
 const AUTO_NEXT_MS = 2600;
 const MIN_CHAT_VOTES = 3; // fewer than this → show the fan estimate instead
@@ -73,11 +86,11 @@ export const MODES = CHAR_MODES.map((m) => ({
 }));
 
 const currentMode = (pool) => savedMode(MODE_KEY, MODES, (m) => m.pairs(pool).length > 0);
-// Lobby / screen title, e.g. "Jedi vs Sith" or, with the icons filter, "⭐ Jedi vs Sith".
+// Lobby / screen title, e.g. "Jedi vs Sith".
 function titleFor(mode, inGame = false) {
   const icons = iconsOnly(MODE_KEY);
   if (mode.id === 'mixed') return icons ? 'Icon vs Icon' : inGame ? 'Who would win?' : 'Anyone vs anyone';
-  return icons ? `⭐ ${mode.title}` : mode.title;
+  return mode.title;
 }
 const fighters = (pairs) => new Set(pairs.flat().map((c) => c.id)).size;
 
@@ -139,7 +152,10 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
   new Set(pairs.flat()).forEach((c) => { new Image().src = c.image; });
 
   keyHandler = (e) => e.key === 'Escape' && exit();
+  const fontReady = document.fonts.load(NAME_FONT).catch(() => {}); // names are measured in it
   if (!(await countdown(stage, () => alive))) return;
+  await Promise.race([fontReady, wait(1500)]);
+  if (!alive) return;
 
   let agreed = 0;
   const picks = {}; // group → times picked
@@ -158,7 +174,8 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
       let nextTimer = 0;
 
       const chatOn = chat.isOn();
-      const half = (c, pos) => {
+      const [worldA, worldB] = worldPair(a, b);
+      const half = (c, pos, world) => {
         const pct = h('div', { class: 'wv-pct' });
         const n = pos === 'top' ? 1 : 2;
         const count = h('span', { class: 'n' }, '0 votes');
@@ -166,22 +183,23 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
         // With chat on, the colour starts dimmed and lights up with the votes:
         // red from the left edge, blue from the right edge.
         const dim = chatOn ? h('div', { class: 'wv-dim' }) : null;
-        const el = h('button', { class: `wv-half wv-${pos}`, 'aria-label': `${c.name} wins` },
+        const el = h('button', { class: `wv-half wv-${pos} ${worldClass(world)}`, style: nameStyle(c.name), 'aria-label': `${c.name} wins` },
           dim,
-          h('div', { class: 'wv-img' }, h('img', { src: c.image, alt: '', draggable: 'false' })),
+          h('div', { class: 'wv-img' }, photo(c.image)),
           h('div', { class: 'wv-label' },
             h('span', { class: `wv-side ${c.side}` }, SIDES[c.side]?.label || c.side),
-            h('span', { class: 'wv-name' }, c.name),
+            // one span per word, so "(C1-10P)" never breaks at its hyphen
+            h('span', { class: 'wv-name' }, c.name.split(' ').flatMap((w) => [h('span', {}, w), ' '])),
           ),
-          pct,
+          h('div', { class: 'wv-result' }, pct, h('div', { class: 'wv-pick' }, 'Your pick')),
           chatEl,
-          h('div', { class: 'wv-pick' }, '✓ Your pick'),
         );
+        animate(el, world);
         el.addEventListener('click', () => onTap(c));
         return { el, pct, chatEl, count, dim };
       };
-      const top = half(a, 'top');
-      const bottom = half(b, 'bottom');
+      const top = half(a, 'top', worldA);
+      const bottom = half(b, 'bottom', worldB);
 
       // Chat votes: 1 / 2, red / blue, top / bottom, left / right, or the name.
       const votes = chatOn ? voteRound([
@@ -209,6 +227,9 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
         chat.setTestHint(() => (phase === 'picking' ? [...fav, ...fav, '1', '2', a.name, b.name] : []));
       }
 
+      // Two sabers meet between the fighters.
+      const verdict = h('span', { class: 'wv-or' }, 'VS');
+      const clash = h('div', { class: 'wv-clash' }, h('i', { class: 'red' }), h('i', { class: 'blue' }), h('div', { class: 'wv-flash' }), verdict);
       const timerFill = h('div', { class: 'fill' });
       const timer = h('div', { class: `timer ${settings.timer ? '' : 'hidden'}` }, timerFill);
       const hostHint = h('div', { class: 'wv-host chrome' });
@@ -227,7 +248,7 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
         chatOn && h('div', { class: 'wv-instruct' },
           `💬 ${chat.config.membersOnly ? 'Members' : 'Vote in chat'}: type `, h('b', { class: 'red' }, '1'), ' or ', h('b', { class: 'blue' }, '2'),
         ),
-        h('div', { class: 'wv-panel' }, top.el, bottom.el, h('div', { class: 'wv-or' }, 'OR')),
+        h('div', { class: 'wv-panel' }, top.el, bottom.el, clash),
         hostHint,
       );
       showScreen(stage, screen);
@@ -309,7 +330,9 @@ export async function run({ stage, game, pool, settings, register, onExit, onRep
         screen.classList.add('revealed');
         played++;
         const fav = result.a >= result.b ? a : b;
+        if (result.a === result.b) screen.classList.add('tie');
         (fav === a ? top : bottom).el.classList.add('fan-fav');
+        verdict.textContent = result.a === result.b ? 'TIE' : 'KO';
         if (pick && (result.a === result.b || pick === fav)) agreed++;
         await wait(700);
         if (!alive) return;

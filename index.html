@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#04060a">
+  <meta name="theme-color" content="#08071c">
   <title>Scarif · Blaster Archives</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -24,7 +24,7 @@
       const imports = {};
       for (const p of Object.keys(info.files || {})) if (p.endsWith('.js')) imports[new URL(p, root).href] = url(p);
       document.head.append(Object.assign(document.createElement('script'), { type: 'importmap', textContent: JSON.stringify({ imports }) }));
-      await Promise.all(['css/theme.css', 'css/app.css', 'css/landscape.css', 'css/squad.css', 'css/blindrank.css'].map((p) => new Promise((done) => {
+      await Promise.all(['css/theme.css', 'css/app.css', 'css/landscape.css', 'css/squad.css', 'css/blindrank.css', 'css/look.css'].map((p) => new Promise((done) => {
         document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: url(p), onload: done, onerror: done }));
       })));
       import(new URL('js/app.js', root).href);

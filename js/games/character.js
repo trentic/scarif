@@ -7,7 +7,7 @@ import { bySide, CHAR_MODES, iconsOf, iconsOnly, inGroups, modePicker, popularSh
 import { renderer as picture } from './picture.js';
 
 const MODE_KEY = 'scarif.whos.mode';
-const MODES = CHAR_MODES.map((m) => (m.close ? { ...m, label: '🔥 Tough calls', title: 'Tough calls' } : m));
+const MODES = CHAR_MODES.map((m) => (m.close ? { ...m, label: 'Tough calls', title: 'Tough calls' } : m));
 
 // Who can be shown in a mode.
 function poolFor(mode, pool) {
@@ -32,7 +32,7 @@ export function lobby({ pool: everyone, settings, refresh }) {
       key: MODE_KEY, modes: MODES, current: mode, playable: (m) => playable(m, pool), refresh, iconCount: iconsOf(everyone).length,
     }),
     notReady: 'Needs 2 characters with a picture. Add pictures in debug mode → Characters.',
-    facts: [`${iconsOnly(MODE_KEY) ? '⭐ ' : ''}${mode.id === 'mixed' ? (iconsOnly(MODE_KEY) ? 'Icons' : 'Anyone') : mode.title}`, `${settings.rounds > 0 ? Math.min(settings.rounds, modePool.length) : modePool.length} rounds`,
+    facts: [`${mode.id === 'mixed' ? (iconsOnly(MODE_KEY) ? 'Icons' : 'Anyone') : mode.title}`, `${settings.rounds > 0 ? Math.min(settings.rounds, modePool.length) : modePool.length} rounds`,
       settings.timer ? `${settings.timer}s timer` : 'no timer'].join(' · '),
   };
 }

@@ -6,11 +6,13 @@ import { onSettingsChange, settings } from './settings.js';
 
 const SIZES = { vertical: [1080, 1920], '43': [1440, 1080] };
 
-export function fitStage(stage) {
+// `onLayout` hears 'portrait' or 'l43' whenever the stage is fitted.
+export function fitStage(stage, onLayout) {
   const fit = () => {
     const layout = SIZES[settings.layout] ? settings.layout : 'vertical';
     const [w, h] = SIZES[layout];
     stage.classList.toggle('layout-43', layout === '43');
+    stage.classList.toggle('portrait', layout !== '43');
     document.body.classList.toggle('side-green', layout === '43' && settings.sideFill === 'green');
 
     const vw = window.innerWidth;
@@ -26,6 +28,7 @@ export function fitStage(stage) {
     root.setProperty('--stage-cy', `${y + (h * scale) / 2}px`);
     root.setProperty('--stage-w', `${w * scale}px`);
     root.setProperty('--stage-h', `${h * scale}px`);
+    onLayout?.(layout === '43' ? 'l43' : 'portrait');
   };
   window.addEventListener('resize', fit);
   window.visualViewport?.addEventListener('resize', fit);

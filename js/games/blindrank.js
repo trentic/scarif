@@ -13,6 +13,7 @@ import { showScreen } from '../engine.js';
 import { strength } from '../registry.js';
 import { sfx } from '../sfx.js';
 import { h, iconButton } from '../ui.js';
+import { worldClass, worldOf } from '../worlds.js';
 import { cleanSeed, makeRng, randomSeed } from './squad/rng.js';
 
 const SLOTS = 5;
@@ -27,9 +28,9 @@ const store = {
 // What you're ranking by. `score` (higher = better) gives the archive's answer;
 // "Your call" has none, so the end screen just shows your ranking.
 const CRITERIA = [
-  { id: 'strong', label: '💪 Strongest', prompt: 'STRONGEST', score: (c) => strength(c), archive: 'Fight strength' },
-  { id: 'popular', label: '⭐ Most popular', prompt: 'MOST POPULAR', score: (c) => popularity(c), archive: 'Fan popularity' },
-  { id: 'yours', label: '🎤 Your call', prompt: 'YOUR FAVOURITE', score: null },
+  { id: 'strong', label: 'Strongest', prompt: 'STRONGEST', score: (c) => strength(c), archive: 'Fight strength' },
+  { id: 'popular', label: 'Most popular', prompt: 'MOST POPULAR', score: (c) => popularity(c), archive: 'Fan popularity' },
+  { id: 'yours', label: 'Your call', prompt: 'YOUR FAVOURITE', score: null },
 ];
 const criterion = () => CRITERIA.find((c) => c.id === store.get(BY_KEY)) || CRITERIA[0];
 
@@ -143,7 +144,7 @@ export function run({ stage, pool: everyone, settings, register, onExit, onRepla
     const c = five[index];
     busy = false;
     cardEl.replaceChildren(h('div', { class: 'br-card-in' },
-      h('div', { class: 'br-pic' }, h('img', { src: c.image, alt: '', draggable: 'false' })),
+      h('div', { class: `br-pic ${worldClass(worldOf(c))}` }, h('img', { src: c.image, alt: '', draggable: 'false' })),
       h('div', { class: 'br-name' }, c.name),
     ));
     leftEl.textContent = index === SLOTS - 1 ? 'Last one!' : `${SLOTS - index - 1} more to come…`;
@@ -160,6 +161,7 @@ export function run({ stage, pool: everyone, settings, register, onExit, onRepla
     slots[i] = c;
     const el = slotEls[i];
     el.classList.add('filled');
+    el.querySelector('.br-thumb').className = `br-thumb ${worldClass(worldOf(c))}`;
     el.querySelector('.br-thumb').replaceChildren(h('img', { src: c.image, alt: '' }));
     el.querySelector('.br-slot-name').textContent = c.name;
     cardEl.firstChild?.classList.add('gone');
@@ -194,7 +196,7 @@ export function run({ stage, pool: everyone, settings, register, onExit, onRepla
         const theirs = archiveOrder ? archiveRank(c) : null;
         return h('div', { class: `br-row ${theirs === null ? '' : theirs === i + 1 ? 'hit' : 'miss'}`, style: `animation-delay:${i * 90}ms` },
           h('span', { class: 'br-num' }, i + 1),
-          h('span', { class: 'br-thumb' }, h('img', { src: c.image, alt: '' })),
+          h('span', { class: `br-thumb ${worldClass(worldOf(c))}` }, h('img', { src: c.image, alt: '' })),
           h('span', { class: 'br-slot-name' }, c.name),
           theirs === null ? null : h('span', { class: 'br-theirs' }, theirs === i + 1 ? '✓' : `#${theirs}`),
         );

@@ -5,11 +5,15 @@ import { openChatPanel } from './chatpanel.js';
 import { runGame } from './engine.js';
 import { OPTIONS, onSettingsChange, settings } from './settings.js';
 import { audioContext, sfx } from './sfx.js';
+import { gameArt } from './gameart.js';
+import { animate, setLayout } from './motion.js';
 import { fitStage } from './stage.js';
 import { h, iconButton } from './ui.js';
+import { installWorlds, worldClass } from './worlds.js';
 
 const stage = document.getElementById('stage');
-fitStage(stage);
+fitStage(stage, setLayout);
+installWorlds();
 
 // Each module exports either `renderer` (runs on the shared quiz engine) or
 // `run()` (its own game loop), plus an optional `lobby()` hook.
@@ -31,6 +35,13 @@ let stopCurrent = () => {};
 function show(screen) {
   stage.querySelectorAll('.screen, .drawer, .drawer-backdrop').forEach((s) => s.remove());
   stage.prepend(screen);
+}
+
+// The window behind the stage: the game's world, or stars on the menu.
+const viewport = document.getElementById('viewport');
+function setBackdrop(world) {
+  viewport.className = world ? worldClass(world) : '';
+  animate(viewport, world || 'stars');
 }
 
 function setAccent(accent) {
@@ -122,6 +133,7 @@ function openSettings(onClose) {
 
 async function showHub() {
   setAccent('red');
+  setBackdrop(null);
   let taps = 0;
   let tapTimer = 0;
   const logo = h('div', {
@@ -138,7 +150,7 @@ async function showHub() {
     h('div', { class: 'rule' }),
   );
   const list = h('div', { class: 'game-list' });
-  show(h('div', { class: 'screen' },
+  show(h('div', { class: 'screen hub' },
     h('div', { class: 'corner right' }, iconButton('chat', 'Chat', () => openChatPanel(stage)), iconButton('gear', 'Settings', () => openSettings())),
     logo,
     list,
@@ -147,32 +159,30 @@ async function showHub() {
   for (const [key, info] of Object.entries(ARCHIVES)) {
     const games = GAMES.filter((g) => g.archive === key);
     if (!games.length) continue;
-    const section = h('div', { class: 'game-section' });
-    list.append(h('div', { class: 'section-title' }, info.title), section);
 
     let entries;
     try {
       entries = (await loadArchive(key)).entries;
     } catch {
-      section.append(h('div', { class: 'hub-empty' }, `Couldn't load the ${info.noun} archive.`));
+      list.append(h('div', { class: 'hub-empty' }, `Couldn't load the ${info.noun} archive.`));
       continue;
     }
     for (const g of games) {
       const eligible = entries.filter((e) => meetsRequirements(e, g.requires)).length;
       const locked = eligible < g.minEntries;
-      section.append(h('button', {
-        class: `game-tile accent-${g.accent} ${locked ? 'locked' : ''}`,
+      const art = gameArt(g.id);
+      list.append(animate(h('button', {
+        // The first tile of an odd-sized group is double width, so rows stay full.
+        class: `game-tile ${worldClass(art.world)} ${games.length % 2 && g === games[0] ? 'wide' : ''} ${locked ? 'locked' : ''}`,
         onclick: () => { location.hash = `#/play/${g.id}`; },
       },
-        h('div', { class: 'glyph' }, g.icon),
-        h('div', {},
+        art.other && animate(h('div', { class: `tile-other ${worldClass(art.other)}` }), art.other),
+        h('div', { class: 'tile-art' }, h('img', { src: art.image, alt: '', draggable: 'false' })),
+        h('div', { class: 'tile-body' },
           h('h2', { class: 'display' }, g.title),
-          h('div', { class: 'tag' }, g.tagline),
-          h('div', { class: 'meta' }, locked
-            ? `🔒 Needs ${g.minEntries} ${info.noun} ${requirementLabel(g.requires)} · ${eligible} added`
-            : g.blurb || `${eligible} ${info.noun} in the archive`),
+          h('div', { class: 'tag' }, locked ? `Needs ${g.minEntries} ${info.noun} ${requirementLabel(g.requires)} · ${eligible} added` : g.tagline),
         ),
-      ));
+      ), art.world));
     }
   }
 }
@@ -187,6 +197,8 @@ async function showLobby(gameId) {
   const game = getGame(gameId);
   if (!game) { location.hash = '#/'; return; }
   setAccent(game.accent);
+  const cover = gameArt(game.id);
+  setBackdrop(cover.world);
 
   const [archive, mod] = await Promise.all([
     loadArchive(game.archive).catch(() => ({ entries: [], stats: [] })),
@@ -210,7 +222,7 @@ async function showLobby(gameId) {
   show(h('div', { class: 'screen lobby' },
     h('div', { class: 'corner left' }, iconButton('home', 'Menu', () => { location.hash = '#/'; })),
     h('div', { class: 'corner right' }, iconButton('chat', 'Chat', () => openChatPanel(stage, refresh)), iconButton('gear', 'Settings', () => openSettings(refresh))),
-    h('div', { class: 'glyph' }, game.icon),
+    h('div', { class: 'glyph' }, h('img', { src: cover.image, alt: '', draggable: 'false' })),
     h('h1', { class: 'display' }, game.title),
     h('div', { class: 'tag' }, game.tagline),
     h('div', { class: 'facts' }, facts),

@@ -13,6 +13,7 @@ export const DEFAULTS = {
   sfx: true,
   safeZones: false,
   clean: false,
+  motion: 'default', // moving backgrounds: 'on', 'default' (see js/motion.js) or 'off'
   wordleHint: 'after3', // Star Wars Wordle: show the word's category after 3 misses, or 'off'
 };
 
@@ -46,6 +47,10 @@ export const OPTIONS = [
   {
     key: 'wordleHint', title: 'Wordle hint', choices: [['after3', 'After 3 misses'], ['off', 'Off']],
     help: 'Shows what kind of word it is (Character, Planet, Ship…) after your 3rd wrong guess.',
+  },
+  {
+    key: 'motion', title: 'Moving backgrounds', choices: [['on', 'On'], ['default', 'Default'], ['off', 'Off']],
+    help: 'Default: on in 4:3, still in 9:16. It also stays still on devices set to reduce motion.',
   },
   { key: 'sfx', title: 'Game sound effects', choices: [[true, 'On'], [false, 'Off']] },
   {

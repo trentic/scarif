@@ -16,11 +16,11 @@ import { h } from './ui.js';
 const shortName = (id) => SIDES[id].short || SIDES[id].label;
 
 export const CHAR_MODES = [
-  { id: 'mixed', label: '🎲 Anyone', title: 'Anyone vs anyone' },
-  { id: 'jvs', label: '⚔️ Jedi vs Sith', title: 'Jedi vs Sith', a: ['sith'], b: ['jedi'] },
-  { id: 'cvd', label: '🤖 Clones vs Droids', title: 'Clones vs Droids', a: ['droid'], b: ['clone'] },
-  { id: 'hvf', label: '🎯 Hunters vs Force users', title: 'Hunters vs Force', a: ['hunter'], b: ['jedi', 'sith'] },
-  { id: 'close', label: '🔥 Close fights', title: 'Close fight', close: true },
+  { id: 'mixed', label: 'Anyone', title: 'Anyone vs anyone' },
+  { id: 'jvs', label: 'Jedi vs Sith', title: 'Jedi vs Sith', a: ['sith'], b: ['jedi'] },
+  { id: 'cvd', label: 'Clones vs Droids', title: 'Clones vs Droids', a: ['droid'], b: ['clone'] },
+  { id: 'hvf', label: 'Hunters vs Force users', title: 'Hunters vs Force', a: ['hunter'], b: ['jedi', 'sith'] },
+  { id: 'close', label: 'Close fights', title: 'Close fight', close: true },
   ...SIDE_IDS.map((id) => ({
     id, row: 'only', only: id, label: SIDES[id].shortPlural || SIDES[id].plural, title: `${shortName(id)} vs ${shortName(id)}`,
   })),
@@ -94,7 +94,7 @@ export function modePicker({ key, modes, current, playable, refresh, iconCount =
     disabled: (!iconsOn && iconCount < 2) || null,
     title: 'Only the most popular characters. Works with any matchup below.',
     onclick: () => { setIconsOnly(key, !iconsOn); refresh(); },
-  }, iconsOn ? '⭐ Icons only: ON' : '☆ Icons only: OFF');
+  }, iconsOn ? 'Icons only: ON' : 'Icons only: OFF');
   return h('div', { class: 'hl-choose wv-modes' },
     h('div', { class: 'wv-filter' }, iconToggle),
     h('div', { class: 'title' }, title),

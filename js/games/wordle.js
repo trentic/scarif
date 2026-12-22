@@ -92,7 +92,7 @@ export function lobby({ archive, refresh }) {
     ready: archive.entries.length > 0,
     extra: h('div', { class: 'hl-choose' },
       h('div', { class: 'title' }, 'Mode'),
-      h('div', { class: 'seg' }, btn('daily', `📅 Daily #${n}`), btn('practice', '♾️ Practice')),
+      h('div', { class: 'seg' }, btn('daily', `Daily #${n}`), btn('practice', 'Practice')),
     ),
     facts: mode === 'daily' ? `Daily #${n} · ${status}` : 'Random words · doesn’t count towards your streak',
     startLabel: mode === 'practice' ? 'Play' : today?.done ? 'See today’s result' : today?.guesses?.length ? 'Continue' : `Play #${n}`,
@@ -172,7 +172,7 @@ export async function run({ stage, archive, settings, register, onExit }) {
     const title = daily ? `Wordle #${n}` : 'Practice';
     const screen = h('div', { class: 'screen wd-screen' },
       h('div', { class: 'corner left chrome' }, iconButton('home', 'Quit to menu', exit)),
-      h('div', { class: 'hud' }, h('div', { class: 'wd-title' }, title), h('span', { class: 'pill' }, daily ? '📅 Daily' : '♾️ Practice')),
+      h('div', { class: 'hud' }, h('div', { class: 'wd-title' }, title), h('span', { class: 'pill' }, daily ? 'Daily' : 'Practice')),
       hint,
       h('div', { class: 'wd-main' }, board, keyboard),
       toast,
@@ -292,7 +292,7 @@ export async function run({ stage, archive, settings, register, onExit }) {
     function updateHint() {
       const misses = guesses.filter((g) => g !== answer).length;
       const show = over || (settings.wordleHint !== 'off' && misses >= HINT_AFTER);
-      hint.textContent = show ? `💡 Hint: ${category}` : settings.wordleHint === 'off' ? '' : `Hint after ${HINT_AFTER} misses`;
+      hint.textContent = show ? `Hint: ${category}` : settings.wordleHint === 'off' ? '' : `Hint after ${HINT_AFTER} misses`;
       hint.classList.toggle('on', show);
     }
 
