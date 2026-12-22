@@ -164,22 +164,22 @@ Five characters appear one at a time. Tap a slot (or press 1–5) to lock each o
 
 ## $15 Squad: Survive
 
-Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), then survive 3 rounds of an attack. Each round you choose one of 3 calls, and a d100 roll decides it. A full run takes about 30 seconds and fits the 9:16 frame. The bottom-right corner is left clear for a face cam.
+Spend $15 on a 5-character squad (Leader, Pilot, Gunner, Bounty Hunter, Droid), then survive 3 rounds of an attack. Each round you choose one of 3 calls, and a spin of the **wheel** decides it: green LIVE, red FAIL, each slice exactly as big as its chance. A full run takes about 35 seconds and fits the 9:16 frame. The bottom-right corner is left clear for a face cam.
 
 - **Data:** characters come from the existing character archive (`data/characters.json`). Only entries with `canon: true` are drafted; Legends and non-canon entries are never drafted. The Wookieepedia importer sets `canon` automatically.
 - **Draft, one row per screen:** Leader → Pilot → Gunner → Bounty Hunter → Droid, five big picture cards each (keys 1–5 also pick). The squad slots at the top fill in as you go. Cards show the archive picture, or your own `render` if you set one; set `"useArchiveImages": false` in `tiers.json` to show only renders (initials otherwise).
 - **Scenario (lobby):** *Random*, or pick one to record it on purpose.
 - **Characters (lobby):** *Any era* drafts anyone canon. *Lore accurate* drafts only characters from the scenario's era (Clone Wars for Order 66, Empire for Vader). If a row has nobody in that era at some price, it borrows an in-era character from another group at that price.
-- **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same rolls, so you can re-record a take. Leave it blank for a random run.
+- **Modes (lobby):** *Normal* shows prices. *Blind* hides price and tier until a pick is locked. *Seed*: type any seed (e.g. `TAKE1`) and the same seed gives the same grid and the same spins, so you can re-record a take. Leave it blank for a random run.
 - **Budget:** a card is blocked when it would leave less than $1 for each row still empty.
 
-### Power roll (lobby: Game → Power roll)
+### Power spin (lobby: Game → Power spin)
 
 No play calls. After the draft and the scenario intro, a power check adds up the squad:
 
 - Each member's power = their tier's `power` in `tiers.json` (S 24 · A 16 · B 11 · C 7 · D 3) **plus a fight bonus from −5 to +5** from their Who Would Win? strength. So Yoda (+29) outweighs a weaker Legend like Sana Starros (+27), and C-3PO adds next to nothing.
 - The total sets the **odds of surviving**, shown as "N in M". At `powerPar` (60) it's 1 in 2; every `powerSpread` (8) points above or below shifts it along an S-curve, kept between 1 in 20 and 19 in 20. Two Legends plus cheap filler ≈ 5 in 6 to 9 in 10; five $3 Veterans ≈ 1 in 2 to 3 in 5; five rookies = 1 in 20.
-- One M-sided die roll decides SURVIVED or WIPED. The ending names who carried the squad (the strongest pick) or the weak link (the weakest pick).
+- One spin of the wheel (green LIVE, red WIPED, sized by the odds) decides SURVIVED or WIPED. The ending names who carried the squad (the strongest pick) or the weak link (the weakest pick).
 - To make one scenario harder or easier, give it its own `"powerPar"` (higher = harder).
 
 ### Tiers — `data/squad/tiers.json`
@@ -192,7 +192,7 @@ No play calls. After the draft and the scenario intro, a power check adds up the
 | C | $2 | 0 |
 | D | $1 | −10 |
 
-- **How odds are shown:** each choice's chance (scenario `odds` + tier bonus, in %) is snapped to the nearest simple fraction (1 in 20, 1 in 10, 1 in 6, 1 in 5, 1 in 4, 1 in 3, 2 in 5, 1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 5 in 6, 9 in 10, 19 in 20). It's shown as e.g. "2 in 5 · ODDS OF SUCCEEDING" and rolled on a die with that many sides, so the shown odds are the real odds.
+- **How odds are shown:** each choice's chance (scenario `odds` + tier bonus, in %) is snapped to the nearest simple fraction (1 in 20, 1 in 10, 1 in 6, 1 in 5, 1 in 4, 1 in 3, 2 in 5, 1 in 2, 3 in 5, 2 in 3, 3 in 4, 4 in 5, 5 in 6, 9 in 10, 19 in 20). It's shown as e.g. "2 in 5 · ODDS OF SUCCEEDING" and the wheel's green slice is exactly that big, so the shown odds are the real odds.
 - Edit `tiers` to retune the price and bonus of each tier. `emptySeatPenalty` is subtracted when the squad member a choice needs has died.
 - `entries` maps a character id to its tier, e.g. `"captain-rex": { "tier": "A" }`. Add `"render": "images/squad/rex.png"` to show your own picture on that card.
 - New characters that are not listed get `defaultTier` (C).
@@ -229,7 +229,7 @@ Drop a JSON file into `data/squad/scenarios/`. `scenarios/index.json` is rebuilt
 ```
 
 - Use exactly 3 rounds with 3 choices each.
-- `role` is one of `leader`, `pilot`, `gunner`, `hunter`, `droid`. That squad member's tier bonus is added to `odds`. If the roll succeeds, the member lives; if it fails, the member dies.
+- `role` is one of `leader`, `pilot`, `gunner`, `hunter`, `droid`. That squad member's tier bonus is added to `odds`. If the spin lands on green, the member lives; if it fails, the member dies.
 - `winAt` is the number of rounds you must win to survive.
 - `era` (one era name or a list) sets which characters *Lore accurate* mode drafts.
 - `exclude` keeps characters out of the draft for that scenario, e.g. Vader in "Vader boards your ship".

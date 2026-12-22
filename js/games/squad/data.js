@@ -137,7 +137,7 @@ export function oddsFor(config, choice, member) {
   return Math.max(5, Math.min(95, Math.round(odds)));
 }
 
-// Power roll: a squad member's power is their tier's `power` plus a fight
+// Power spin: a squad member's power is their tier's `power` plus a fight
 // bonus from -5 to +5 (their Who Would Win? strength: 50 = 0, every 10 points
 // = 1), so Yoda outweighs a weaker Legend. The squad's total sets the chance
 // (0–100) of surviving: at the scenario's par (powerPar, else tiers.json
@@ -154,9 +154,9 @@ export function survivalOdds(config, scenario, total) {
 }
 
 // Viewers read "1 in 3" faster than "35%", so each chance is snapped to the
-// nearest friendly fraction and rolled on a die with that many sides: success
-// is any of the top `hits` faces. The roll uses the same die, so the shown
-// odds are the real odds.
+// nearest friendly fraction and spun on a wheel with that many equal steps:
+// the top `hits` steps are the green slice (wheel.js), so the shown odds are
+// the real odds.
 const FRACTIONS = [[1, 20], [1, 10], [1, 8], [1, 6], [1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [9, 10], [19, 20]];
 export function dieFor(percent) {
   const p = Math.max(5, Math.min(95, percent)) / 100;

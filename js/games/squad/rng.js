@@ -1,5 +1,5 @@
 // Seeded randomness for Squad: Survive. The same seed (and the same picks and
-// play calls) always gives the same grid, scenario and dice rolls, so a take
+// play calls) always gives the same grid, scenario and wheel spins, so a take
 // can be re-recorded.
 
 const SEED_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I mix-ups

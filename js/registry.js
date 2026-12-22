@@ -102,7 +102,7 @@ export const GAMES = [
     requires: {},
     minEntries: 25,
     chat: false,
-    blurb: 'Spend $15 on 5 characters, then roll to survive',
+    blurb: 'Spend $15 on 5 characters, then spin to survive',
   },
   {
     id: 'whos-that',

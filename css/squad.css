@@ -164,17 +164,30 @@
 .sq-odds small { display: block; margin-top: 6px; font-size: 28px; font-weight: 800; line-height: 1.05; letter-spacing: 0.04em; color: #d6dde8; }
 .sq-choice.chosen { border-color: var(--gold); box-shadow: 0 0 50px -10px rgba(255, 201, 64, 0.7); }
 .sq-choice.faded { opacity: 0.25; pointer-events: none; }
-.sq-dice { left: 40px; right: 40px; top: 1100px; height: 330px; text-align: center; }
-.sq-need { font-size: 30px; letter-spacing: 0.2em; color: var(--muted); }
-.sq-roll { font-family: var(--font-display); font-size: 150px; font-weight: 900; line-height: 1.05; color: var(--text); }
-.sq-roll.win { color: var(--green); text-shadow: 0 0 50px var(--green-glow); animation: sq-pop 0.35s; }
-.sq-roll.lose { color: var(--red); text-shadow: 0 0 50px var(--red-glow); animation: sq-pop 0.35s; }
+/* the wheel (wheel.js): under the chosen call, or in the squad's place in a power spin */
+.sq-wheelbox { left: 40px; right: 40px; top: 745px; text-align: center; pointer-events: none; }
+.spinning .sq-wheelbox { pointer-events: auto; }
+.spinning .sq-choice.faded { display: none; }
+.sq-wheel { position: relative; width: 530px; height: 530px; margin: 0 auto 14px; animation: sq-wheel-in 0.35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes sq-wheel-in { from { transform: scale(0.6); opacity: 0; } }
+.sq-wheel svg { display: block; width: 100%; height: 100%; }
+.sq-wheel .win { fill: #19a045; } .sq-wheel .lose { fill: #d92231; }
+.sq-wheel .edge { stroke: #fff; stroke-width: 1.6; }
+.sq-wheel .peg { fill: #16102e; } .sq-wheel .hub { fill: #fff; }
+.sq-wheel text { fill: #fff; font-family: var(--font-display); font-weight: 900; text-anchor: middle; }
+.sq-pointer { position: absolute; left: 50%; top: -22px; width: 64px; height: 74px; margin-left: -32px; background: #ffe14a; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 10%; }
+.sq-mark { position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; border: 8px solid #fff; font-size: 64px; line-height: 1; color: #fff; opacity: 0; }
+.sq-wheel.done .sq-mark { opacity: 1; animation: sq-pop 0.35s; }
+.sq-wheel.win .sq-mark { background: #19a045; } .sq-wheel.lose .sq-mark { background: #d92231; }
+.sq-wheel.win path.lose { fill: #6a1a2c; } .sq-wheel.lose path.win { fill: #1c4f35; } /* the slice it missed */
+.sq-verdict { font-family: var(--font-display); font-size: 110px; font-weight: 900; line-height: 1; animation: sq-pop 0.35s; }
+.sq-verdict.win { color: var(--green); } .sq-verdict.lose { color: var(--red); }
 @keyframes sq-pop { 50% { transform: scale(1.2); } }
 .sq-result { display: grid; gap: 6px; font-size: 36px; animation: sq-reveal 0.3s ease-out; }
-.sq-result b { font-family: var(--font-display); font-size: 40px; letter-spacing: 0.1em; }
+.sq-result b { font-family: var(--font-display); font-size: 48px; line-height: 1.05; }
+.sq-result span { line-height: 1.15; }
 .sq-result.win b { color: var(--green); }
 .sq-result.lose b { color: var(--red); }
-.sq-result small { font-size: 28px; color: var(--muted); }
 
 /* --- outcome ----------------------------------------------------------------------------- */
 .sq-outcome-word {
@@ -280,7 +293,10 @@
 .sq-pw-odds.in { animation: sq-pop 0.35s; }
 .sq-pw-odds.good { border-color: var(--green); } .sq-pw-odds.good b { color: var(--green); }
 .sq-pw-odds.bad { border-color: var(--red); } .sq-pw-odds.bad b { color: var(--red); }
-.sq-pw-dice { top: 1128px; height: 300px; }
+.sq-power .sq-pw-rows { transition: opacity 0.25s; }
+.sq-power.spinning .sq-pw-rows { opacity: 0; }
+.sq-power .sq-wheelbox { top: 322px; }
+.sq-power .sq-wheel { width: 620px; height: 620px; margin-bottom: 212px; }
 .sq-pw-line { left: 60px; right: 60px; top: 862px; text-align: center; font-family: var(--font-display); font-size: 30px; color: var(--gold); letter-spacing: 0.06em; }
 .sq-lobby-pair { display: flex; justify-content: center; gap: 30px; }
 .sq-lobby-pair .seg { flex-wrap: nowrap; gap: 10px; }

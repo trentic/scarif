@@ -1,5 +1,5 @@
 // "$15 Squad: Survive": draft a 5-person squad on a $15 budget, then survive
-// a scenario in 3 play calls decided by dice. Built for ~30-second 9:16 runs
+// a scenario in 3 play calls decided by a wheel. Built for ~30-second 9:16 runs
 // with a face cam in the bottom-right corner.
 //
 //   Draft    5 rows (Leader, Pilot, Gunner, Bounty Hunter, Droid) × 5 options,
@@ -7,24 +7,25 @@
 //   Scenario a random file from data/squad/scenarios/.
 //   Rounds   3 play calls; odds = the choice's base odds + the tier bonus of
 //            the squad member in that role (data/squad/tiers.json). A failed
-//            roll kills that member.
-//   Outcome  SURVIVED if enough rolls succeed (the scenario's winAt), else WIPED.
+//            spin kills that member.
+//   Outcome  SURVIVED if enough spins succeed (the scenario's winAt), else WIPED.
 //
-// Power roll (lobby "Game" switch): no play calls. After the intro, each squad
+// Power spin (lobby "Game" switch): no play calls. After the intro, each squad
 // member adds power by tier (tiers.json `power`) plus a -5..+5 fight bonus from
 // their Who Would Win? strength, the total sets the odds of
 // surviving (vs the scenario's `powerPar`, default tiers.json `powerPar`) and
-// one die roll decides it. Legends carry; a squad of rookies is doomed.
+// one spin of the wheel (wheel.js) decides it. Legends carry; a squad of rookies is doomed.
 //
 // Modes: Normal (prices shown) or Blind (prices and tiers hidden until each
 // pick is locked). A seed makes a run repeatable: same seed + same picks and
-// play calls = same grid, scenario and rolls.
+// play calls = same grid, scenario and spins.
 import { showScreen } from '../../engine.js';
 import { worldClass, worldOf } from '../../worlds.js';
 import { sfx } from '../../sfx.js';
 import { h, iconButton, wait } from '../../ui.js';
 import { installAdmin } from './admin.js';
 import { buildGrid, dieFor, eraLabel, fightBonus, loadScenarioList, loadSquadData, oddsFor, powerOf, scenarioEras, survivalOdds } from './data.js';
+import { makeWheel } from './wheel.js';
 import { cleanSeed, makeRng, randomSeed } from './rng.js';
 
 const MODE_KEY = 'scarif.squad.mode';
@@ -75,10 +76,10 @@ export function lobby({ refresh }) {
     extra: h('div', { class: 'hl-choose sq-lobby' },
       h('div', { class: 'sq-lobby-pair' },
         h('div', {}, h('div', { class: 'title' }, 'Game'),
-          h('div', { class: 'seg' }, pickBtn(PLAY_KEY, '', play, 'Adventure'), pickBtn(PLAY_KEY, 'power', play, 'Power roll'))),
+          h('div', { class: 'seg' }, pickBtn(PLAY_KEY, '', play, 'Adventure'), pickBtn(PLAY_KEY, 'power', play, 'Power spin'))),
         h('div', {}, h('div', { class: 'title' }, 'Draft'),
           h('div', { class: 'seg' }, seg('normal', 'Normal'), seg('blind', 'Blind')))),
-      h('div', { class: 'sq-lobby-hint' }, play ? 'No choices: squad power sets the odds, one roll decides.' : 'Three play calls, each one rolled.'),
+      h('div', { class: 'sq-lobby-hint' }, play ? 'No choices: squad power sizes the wheel, one spin decides.' : 'Three play calls, a wheel spin for each.'),
       h('div', { class: 'title' }, 'Scenario'),
       h('div', { class: 'seg sq-scen-pick' },
         pickBtn(SCEN_KEY, '', scenFile, 'Random'),
@@ -91,7 +92,7 @@ export function lobby({ refresh }) {
         seed ? h('button', { class: 'btn ghost sq-seed-clear', onclick: () => { store.set(SEED_KEY, ''); refresh(); } }, 'Random') : null),
       h('div', { class: 'sq-lobby-hint' }, seed ? 'Same seed + same picks = the same run, for re-takes.' : 'Leave empty for a new run every time. Type one to repeat a run.'),
     ),
-    facts: `${play ? 'Power roll · ' : ''}${scen ? scen.title : 'Random scenario'} · ${lore ? 'lore accurate' : 'any era'} · ${mode === 'blind' ? 'blind draft' : 'normal draft'}${seed ? ` · seed ${seed}` : ''}`,
+    facts: `${play ? 'Power spin · ' : ''}${scen ? scen.title : 'Random scenario'} · ${lore ? 'lore accurate' : 'any era'} · ${mode === 'blind' ? 'blind draft' : 'normal draft'}${seed ? ` · seed ${seed}` : ''}`,
   };
 }
 
@@ -320,7 +321,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         return { ...ch, member, odds, die: dieFor(odds) };
       });
       let chosen = false;
-      const dice = h('div', { class: 'sq-dice' });
+      const wheelBox = h('div', { class: 'sq-wheelbox' });
       const buttons = choices.map((ch, i) => h('button', { class: 'sq-choice', onclick: () => choose(ch, i) },
         h('span', { class: 'sq-key' }, i + 1),
         h('div', {},
@@ -335,7 +336,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         h('div', { class: 'sq-round-head' }, `ROUND ${index + 1}/${scenario.rounds.length}`),
         h('div', { class: 'sq-round-text' }, round.text),
         h('div', { class: 'sq-choices' }, buttons),
-        dice,
+        wheelBox,
       ));
       keyHandler = (e) => {
         if (e.key === 'Escape') exit();
@@ -349,30 +350,19 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         buttons.forEach((b, j) => b.classList.add(j === i ? 'chosen' : 'faded'));
         const { hits, sides } = ch.die;
         const roll = rng.int(1, sides);
-        const need = sides - hits + 1; // success on the top `hits` faces
-        const success = roll >= need;
-        // Rolling: numbers spin, then land on the roll.
-        dice.replaceChildren(
-          h('div', { class: 'sq-need' }, `ROLLING ${/^(8|11|18)$/.test(String(sides)) ? 'AN' : 'A'} ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
-          h('div', { class: 'sq-roll' }, '–'),
-        );
-        const rollEl = dice.querySelector('.sq-roll');
-        for (let t = 0; t < 12; t++) {
-          rollEl.textContent = 1 + Math.floor(Math.random() * sides);
-          if (t % 3 === 0) sfx.tick();
-          await wait(55 + t * 6);
-          if (!alive) return;
-        }
-        rollEl.textContent = roll;
-        rollEl.classList.add(success ? 'win' : 'lose');
+        const success = roll > sides - hits; // the top `hits` steps of the wheel are green
+        // Only the chosen call stays, with the wheel under it.
+        wheelBox.closest('.sq-screen').classList.add('spinning');
+        const wheel = makeWheel({ hits, sides, win: ch.member?.alive ? 'LIVE' : 'WIN', lose: 'FAIL' });
+        wheelBox.replaceChildren(wheel.el);
+        if (!(await wheel.spin(roll, { ms: 2400, hold: 500, alive: () => alive }))) return;
         const who = ch.member;
         const hadMember = Boolean(who?.alive);
         if (!success && hadMember) who.alive = false;
         const vars = { name: hadMember ? who.name : `Your ${data.config.roles[ch.role]?.label || ch.role}`, price: hadMember ? money(who.price) : '', role: data.config.roles[ch.role]?.label || ch.role };
-        dice.append(h('div', { class: `sq-result ${success ? 'win' : 'lose'}` },
-          h('b', {}, success ? '✓ SUCCESS' : '✗ FAILED'),
+        wheelBox.append(h('div', { class: `sq-result ${success ? 'win' : 'lose'}` },
+          h('b', {}, hadMember ? `${who.name} ${success ? 'lives!' : 'is down!'}` : success ? 'It worked!' : 'It failed!'),
           h('span', {}, fill(success ? ch.win : ch.lose, vars)),
-          hadMember ? h('small', {}, success ? `${who.name} lives` : `${who.name} is down`) : null,
         ));
         (success ? sfx.correct : sfx.wrong)();
         events.push({ choice: ch, member: hadMember ? who : null, success });
@@ -387,13 +377,13 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
         };
         let nextDone = false;
         keyHandler = (e) => { if (e.key === 'Escape') exit(); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
-        dice.onclick = next;
-        later(next, 1900);
+        wheelBox.onclick = next;
+        later(next, 2100);
       }
     }
   }
 
-  // --- 3b. power roll ---------------------------------------------------------------------------
+  // --- 3b. power spin ---------------------------------------------------------------------------
 
   async function powerCheck(squad) {
     const members = squad.map((m) => ({ ...m, power: powerOf(data.config, m), bonus: fightBonus(m) }));
@@ -403,7 +393,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     const maxPower = Math.max(30, ...members.map((m) => m.power));
     const totalEl = h('b', {}, '0');
     const oddsEl = h('div', { class: 'sq-pw-odds' }, h('b', {}, '?'), h('small', {}, 'ODDS OF SURVIVING'));
-    const dice = h('div', { class: 'sq-dice sq-pw-dice' });
+    const wheelBox = h('div', { class: 'sq-wheelbox' });
     const rows = members.map((m, i) => h('div', { class: `sq-pw-row tier-${m.tier}`, style: `--w:${Math.max(4, Math.round((m.power / maxPower) * 100))}%` },
       m.image ? h('img', { class: `sq-pw-pic ${worldClass(worldOf(m))}`, src: m.image, alt: '' }) : h('div', { class: 'sq-pw-pic' }, initials(m.name)),
       h('div', { class: 'sq-pw-who' },
@@ -418,7 +408,7 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
       h('div', { class: 'sq-pw-head' }, h('small', {}, 'POWER CHECK'), h('b', {}, scenario.title)),
       h('div', { class: 'sq-pw-rows' }, rows),
       h('div', { class: 'sq-pw-sum' }, h('div', { class: 'sq-pw-total' }, h('small', {}, 'SQUAD POWER'), totalEl), oddsEl),
-      dice,
+      wheelBox,
     ));
     keyHandler = (e) => { if (e.key === 'Escape') exit(); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip = true; } };
     // Each member's power fills in, the total counts up.
@@ -436,27 +426,19 @@ export async function run({ stage, settings, register, onExit, onReplay }) {
     sfx.choose();
     if (!(await pause(900))) return;
     const roll = rng.int(1, sides);
-    const need = sides - hits + 1;
-    const survived = roll >= need;
-    dice.replaceChildren(
-      h('div', { class: 'sq-need' }, `ROLLING ${/^(8|11|18)$/.test(String(sides)) ? 'AN' : 'A'} ${sides}-SIDED DIE · NEED ${hits === 1 ? `A ${sides}` : `${need} OR MORE`}`),
-      h('div', { class: 'sq-roll' }, '–'),
-    );
-    const rollEl = dice.querySelector('.sq-roll');
-    for (let t = 0; t < 14; t++) {
-      rollEl.textContent = 1 + Math.floor(Math.random() * sides);
-      if (t % 3 === 0) sfx.tick();
-      await wait(skip ? 20 : 55 + t * 7);
-      if (!alive) return;
-    }
-    rollEl.textContent = roll;
-    rollEl.classList.add(survived ? 'win' : 'lose');
+    const survived = roll > sides - hits; // the top `hits` steps of the wheel are green
+    // The wheel takes the squad's place on screen.
+    const wheel = makeWheel({ hits, sides, win: 'LIVE', lose: 'WIPED' });
+    wheelBox.replaceChildren(wheel.el);
+    wheelBox.closest('.sq-screen').classList.add('spinning');
+    if (!(await wheel.spin(roll, { ms: 3400, hold: 700, alive: () => alive, quick: () => skip }))) return;
+    wheelBox.append(h('div', { class: `sq-verdict ${survived ? 'win' : 'lose'}` }, survived ? 'THEY LIVE!' : 'WIPED!'));
     (survived ? sfx.correct : sfx.wrong)();
     let done = false;
     const next = () => { if (!alive || done) return; done = true; powerOutcome(members, total, survived, `${hits} in ${sides}`); };
     keyHandler = (e) => { if (e.key === 'Escape') exit(); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
-    dice.onclick = next;
-    later(next, 1500);
+    wheelBox.onclick = next;
+    later(next, 1600);
   }
 
   function powerOutcome(members, total, survived, odds) {
