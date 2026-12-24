@@ -21,6 +21,11 @@ A hub of Star Wars mini-games built for recording vertical (9:16) content for Ti
 
 Both games draw from one shared **archive**, which you manage in password-protected debug mode.
 
+
+## Password
+
+Both pages ask for a password once per browser (`js/gate.js`). To change it: `PASSWORD='…' node scripts/set-password.mjs`, then stamp and push. It keeps out people who find the link, but it doesn't hide the files: this repo and everything GitHub Pages serves are public.
+
 ## One-time setup
 
 1. **GitHub Pages** serves this `gh-pages` branch: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**. Everything lives on this one branch, and every commit (including saves from debug mode) goes live in about a minute.

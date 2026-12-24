@@ -1,5 +1,5 @@
 {
-  "v": "972ee226a7",
+  "v": "73fae0b2d4",
   "files": {
     "config.js": "cc8ebd2a9c",
     "css/app.css": "dff5175432",
@@ -42,6 +42,8 @@
     "js/games/whowouldwin.js": "c3885c88e6",
     "js/games/wordle.js": "9509f0ce6d",
     "js/games/zoom.js": "9bc4d230b4",
+    "js/gate-key.js": "5a8031a9c8",
+    "js/gate.js": "b1fffc7a08",
     "js/icons.js": "3927b945cb",
     "js/motion.js": "5ffae844e9",
     "js/photo.js": "001f18b1fc",
